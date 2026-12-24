@@ -38,7 +38,7 @@ async def main():
             await g.click('#zIn');await g.click('#zIn');await g.click('#zIn')
         await g.click('#recB');await W(1500);print('rec',n,await st(),await g.inner_text('#recT'))
         await g.click('[data-t=laser]');await pen(500,350)
-        if n==1:await pinch(1.4);await W(500);await pinch(.3);await W(500);print('zoom in rec',await st())
+        if n==1:await W(900);await pinch(1.4);await W(500);await pinch(.3);await W(500);print('zoom in rec',await st())
         await g.click('#recB');await W(1500);print('stopped',await st(),await g.is_visible('#clip'),await g.inner_text('#vInfo'))
         r=await g.evaluate('''async()=>{const c=__t.clip;if(!c)return null;return[c.ext,await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(c.b)})]}''')
         if r:open(f'c{n}.{r[0]}','wb').write(base64.b64decode(r[1]))

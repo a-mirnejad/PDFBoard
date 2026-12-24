@@ -352,7 +352,7 @@ let wheelT;stage.addEventListener('wheel',e=>{if(!doc||shown<0)return;e.preventD
 const tch=new Map();let penOn=false,penAt=-1e9,many=0,okAll=true,fing=null,two=null;
 stage.addEventListener('pointerdown',e=>{e.preventDefault();closePops();try{stage.setPointerCapture(e.pointerId)}catch{}
   if(e.pointerType==='touch'){if(!tch.size){many=0;okAll=true}const bad=penOn||now()-penAt<450||Math.max(e.width||0,e.height||0)>90;tch.set(e.pointerId,{x:e.clientX,y:e.clientY,nx:e.clientX,ny:e.clientY,t:now(),bad});many=Math.max(many,tch.size);if(bad)okAll=false;
-    if(!bad&&tch.size===2&&!S.zlock&&now()-penAt>1200&&doc&&shown>=0&&[...tch.values()].every(t=>!t.bad)){const[a,b]=[...tch.values()];if(fing!==null){fing=null;finish(true)}if(!pinch){const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top;two={d:Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny)),z:V.z,px:(mx-L.x)/L.s+L.ox,py:(my-L.y)/L.s+L.oy}}}
+    if(!bad&&tch.size===2&&!S.zlock&&now()-penAt>800&&doc&&shown>=0&&[...tch.values()].every(t=>!t.bad)){const[a,b]=[...tch.values()];if(fing!==null){fing=null;finish(true)}if(!pinch){const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top;two={d:Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny)),z:V.z,px:(mx-L.x)/L.s+L.ox,py:(my-L.y)/L.s+L.oy}}}
     if(S.finger&&!bad){if(tch.size===1){fing=e.pointerId;start(e)}else if(fing!==null){fing=null;finish(true)}}return}
   if(e.button>0)return;if(e.pointerType==='pen'){penOn=true;okAll=false;for(const t of tch.values())t.bad=true;two=null;pinchEnd();if(fing!==null){fing=null;finish(true)}}
   document.body.classList.remove('peek');start(e)});
@@ -464,7 +464,7 @@ let starting=false;
 const recStart=async()=>{if(starting||rec)return;starting=true;try{await recGo()}finally{starting=false;recUi()}};
 const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('This browser cannot record video. Update iPadOS and Safari.',6000);return}
   hideClip();let mic=null;if(S.mic){await save();try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}})}catch(e){toast('No microphone. If you have just allowed it, press Record again. Otherwise allow it in Settings, or turn Sound off.',9000);return}}
-  if(L.w<2)return;const zs=L.s;lock=L.pw/L.ph;const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,zs/one.s),ox:L.ox,oy:L.oy};paint();
+  paint();if(L.w<2)return;const zs=L.s;lock=L.pw/L.ph;const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,zs/one.s),ox:L.ox,oy:L.oy};paint();
   const z=1920/Math.max(L.pw,L.ph),ev=v=>Math.round(v/2)*2;rc=document.createElement('canvas');rc.style.cssText='position:fixed;left:-9999px;top:0;width:16px;height:9px';document.body.append(rc);rc.width=ev(L.pw*z);rc.height=ev(L.ph*z);rx=rc.getContext('2d',{alpha:false});compose();
   const st=rc.captureStream(30);mic?.getAudioTracks().forEach(t=>st.addTrack(t));
   const type=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
