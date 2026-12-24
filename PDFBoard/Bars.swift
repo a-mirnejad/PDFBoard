@@ -117,6 +117,7 @@ final class ToolBar: UIStackView {
         if previousButton.isHidden != narrow {
             previousButton.isHidden = narrow
             nextButton.isHidden = narrow
+            name.isHidden = narrow
         }
         super.layoutSubviews()
     }
@@ -142,7 +143,8 @@ final class ToolBar: UIStackView {
         mark.setContentCompressionResistancePriority(.required, for: .horizontal)
         arrow.setContentHuggingPriority(.required, for: .horizontal)
         arrow.setContentCompressionResistancePriority(.required, for: .horizontal)
-        name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        // Stronger than the button's own idea of its width, weaker than the 200 point limit.
+        name.setContentCompressionResistancePriority(UILayoutPriority(751), for: .horizontal)
         let button = UIButton(type: .custom)
         button.accessibilityLabel = "Files"
         button.addAction(UIAction { [weak self] _ in self?.onFiles?() }, for: .touchUpInside)

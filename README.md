@@ -20,6 +20,8 @@ You need a Mac with Xcode 16 or later, the iPad, and a cable.
 
 With a free Apple Account the app stops opening after 7 days. Run it again from Xcode with the same Bundle Identifier. The documents stay if the app is not deleted first. With a paid Apple Developer Program membership it lasts about a year.
 
+On iPadOS 26 or later, choose Settings > Multitasking & Gestures > Full Screen Apps, so that no window frame shows around the page.
+
 ## Please test on the iPad
 
 If the build stops, send back the full error text.
