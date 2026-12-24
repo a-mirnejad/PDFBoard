@@ -78,7 +78,10 @@ final class HomeScreenTests: XCTestCase {
         guard let icon = ready() else { dump(board, "fail-icon"); XCTFail("icon"); return }
         shot("03-icon")
         icon.tap()
-        sleep(4)
+        sleep(5)
+        shot("03-upright")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(1)
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(4)
         shot("04-start")
@@ -135,9 +138,11 @@ final class HomeScreenTests: XCTestCase {
         app.windows.firstMatch.pinch(withScale: 0.4, velocity: -1); sleep(1)
         shot("14-pinched")
         _ = press(app, ["Fit the page"])
-        _ = press(app, ["Sound on"], wait: 3)
         for round in 1...2 {
+            // The first time with sound, the second without.
+            if round == 2 { _ = press(app, ["Close"], wait: 3); _ = press(app, ["Sound on"], wait: 3) }
             XCTAssert(press(app, ["Record"]), "Record \(round)")
+            if round == 1 { sleep(2); if !press(app, ["Allow"], wait: 4) { _ = press(board, ["Allow", "OK"], wait: 4) }; sleep(2); _ = press(board, ["Allow", "OK"], wait: 2) }
             sleep(6)
             shot("15-recording-\(round)")
             _ = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Stop'")).firstMatch.waitForExistence(timeout: 3)
