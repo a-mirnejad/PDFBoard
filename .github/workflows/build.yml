@@ -1,0 +1,46 @@
+# Builds the app on GitHub's Mac, times it in the iPad simulator, and keeps screenshots, a test video and the timings.
+# Runs only when started by hand, as Mac minutes count tenfold on private repositories.
+name: Build and test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release build for iPad
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project PDFBoard.xcodeproj -target PDFBoard -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Self test in the simulator
+        run: |
+          set -o pipefail
+          mkdir -p out
+          xcodebuild -project PDFBoard.xcodeproj -target PDFBoard -configuration Debug -sdk iphonesimulator ARCHS=arm64 SWIFT_OPTIMIZATION_LEVEL=-O build | tail -3
+          APP=build/Debug-iphonesimulator/PDFBoard.app
+          ID=$(plutil -extract CFBundleIdentifier raw $APP/Info.plist)
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPad (Air|Pro)? ?.*11" | head -1 | grep -oE "[0-9A-F-]{36}")
+          [ -n "$DEVICE" ] || DEVICE=$(xcrun simctl list devices available | grep iPad | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot $DEVICE && xcrun simctl bootstatus $DEVICE
+          xcrun simctl install $DEVICE $APP
+          for look in light dark; do
+            xcrun simctl ui $DEVICE appearance $look
+            xcrun simctl launch --terminate-running-process $DEVICE $ID -sample
+            sleep 8
+            xcrun simctl io $DEVICE screenshot out/$look.png
+          done
+          xcrun simctl launch --terminate-running-process $DEVICE $ID -selftest
+          DATA=$(xcrun simctl get_app_container $DEVICE $ID data)
+          for i in $(seq 90); do [ -f $DATA/Documents/selftest.txt ] && break; sleep 2; done
+          cp $DATA/Documents/Recordings/* out/ || true
+          cat $DATA/Documents/selftest.txt | tee out/selftest.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: out

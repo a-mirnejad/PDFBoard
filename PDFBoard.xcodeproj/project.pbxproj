@@ -1,0 +1,407 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		23529B11D05582718769DD47 = {
+			isa = PBXBuildFile;
+			fileRef = 8AFA5FD125ACFF4127D75FFF;
+		};
+		6E2401D0A9B2F3C966D96D5B = {
+			isa = PBXBuildFile;
+			fileRef = F2F848E20EB7B7B545DBDF9C;
+		};
+		E5641194B77C6009DE88EA42 = {
+			isa = PBXBuildFile;
+			fileRef = 77A337600E4DF71416D82317;
+		};
+		22B6069C261F7B0E0C8F426A = {
+			isa = PBXBuildFile;
+			fileRef = 955064B4A0C82890E6AE8A2B;
+		};
+		9B414FAA05DF024EFCD84773 = {
+			isa = PBXBuildFile;
+			fileRef = 45385B21DA8E915607C875BF;
+		};
+		6E634450BEDDC3123213A1F3 = {
+			isa = PBXBuildFile;
+			fileRef = BFE4268CF2388584C0F767A2;
+		};
+		29BD96CFF6F6A95C09C0C6D4 = {
+			isa = PBXBuildFile;
+			fileRef = A89115F115ECE12554546EC3;
+		};
+		DC62F6E39F856B3CEFBEF932 = {
+			isa = PBXBuildFile;
+			fileRef = 9476AFB7E11FEB4A5D5C64A1;
+		};
+		F582CFBCD23764583C58DAD8 = {
+			isa = PBXBuildFile;
+			fileRef = 4F1E78C8D314FA5F09F443D9;
+		};
+		C93665A02E55D90F7EF41A5E = {
+			isa = PBXBuildFile;
+			fileRef = AB918468757E4E0E1EC71E60;
+		};
+		61D043D974340DF5ED0FE451 = {
+			isa = PBXBuildFile;
+			fileRef = 0C3D2A14BDE4B16B0A2E123F;
+		};
+		3CE9E92A18EC61DAA21A6072 = {
+			isa = PBXBuildFile;
+			fileRef = 1F0C612EF37DEF6456204642;
+		};
+		92BD27EEFD8E8B17905318D6 = {
+			isa = PBXBuildFile;
+			fileRef = 60FA72A05281DB7609019B18;
+		};
+		777BC1BC3F388DA6A2B7ECF3 = {
+			isa = PBXBuildFile;
+			fileRef = 1C391F6B7143B9AE0F7D3562;
+		};
+		ADF05338B33C5A80A5D980C8 = {
+			isa = PBXBuildFile;
+			fileRef = 3549E324432B27B9ED795286;
+		};
+		B60CB2D35E025A41CED8ADAA = {
+			isa = PBXBuildFile;
+			fileRef = 3E31DFA90E6FF559995F5434;
+		};
+		FC6A62A1CADF893D1138F47E = {
+			isa = PBXBuildFile;
+			fileRef = ED4B88F2773C3403893AEF32;
+		};
+		8AFA5FD125ACFF4127D75FFF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppDelegate.swift;
+			sourceTree = "<group>";
+		};
+		F2F848E20EB7B7B545DBDF9C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Bars.swift;
+			sourceTree = "<group>";
+		};
+		77A337600E4DF71416D82317 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = BoardView.swift;
+			sourceTree = "<group>";
+		};
+		955064B4A0C82890E6AE8A2B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Drawing.swift;
+			sourceTree = "<group>";
+		};
+		45385B21DA8E915607C875BF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MainViewController.swift;
+			sourceTree = "<group>";
+		};
+		BFE4268CF2388584C0F767A2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Model.swift;
+			sourceTree = "<group>";
+		};
+		A89115F115ECE12554546EC3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PageRenderer.swift;
+			sourceTree = "<group>";
+		};
+		9476AFB7E11FEB4A5D5C64A1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Panels.swift;
+			sourceTree = "<group>";
+		};
+		4F1E78C8D314FA5F09F443D9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Recorder.swift;
+			sourceTree = "<group>";
+		};
+		AB918468757E4E0E1EC71E60 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SelfTest.swift;
+			sourceTree = "<group>";
+		};
+		0C3D2A14BDE4B16B0A2E123F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Store.swift;
+			sourceTree = "<group>";
+		};
+		1F0C612EF37DEF6456204642 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Theme.swift;
+			sourceTree = "<group>";
+		};
+		1C391F6B7143B9AE0F7D3562 = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			path = "Geist-Regular.ttf";
+			sourceTree = "<group>";
+		};
+		3549E324432B27B9ED795286 = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			path = "Geist-Medium.ttf";
+			sourceTree = "<group>";
+		};
+		3E31DFA90E6FF559995F5434 = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			path = "Geist-SemiBold.ttf";
+			sourceTree = "<group>";
+		};
+		ED4B88F2773C3403893AEF32 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = OFL.txt;
+			sourceTree = "<group>";
+		};
+		980D14C0C85495B48B9A9134 = {
+			isa = PBXGroup;
+			children = (
+				1C391F6B7143B9AE0F7D3562,
+				3549E324432B27B9ED795286,
+				3E31DFA90E6FF559995F5434,
+				ED4B88F2773C3403893AEF32,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		60FA72A05281DB7609019B18 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		78CBAB868CBF85EDD71196C6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		D2A57DC1D883FD21FB995169 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = PDFBoard.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		25D902C24283AB8CFBAC54DF = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23529B11D05582718769DD47,
+				6E2401D0A9B2F3C966D96D5B,
+				E5641194B77C6009DE88EA42,
+				22B6069C261F7B0E0C8F426A,
+				9B414FAA05DF024EFCD84773,
+				6E634450BEDDC3123213A1F3,
+				29BD96CFF6F6A95C09C0C6D4,
+				DC62F6E39F856B3CEFBEF932,
+				F582CFBCD23764583C58DAD8,
+				C93665A02E55D90F7EF41A5E,
+				61D043D974340DF5ED0FE451,
+				3CE9E92A18EC61DAA21A6072,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F51EF3B9040A527832BEBBA = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B207167E5381C47682C6B4F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92BD27EEFD8E8B17905318D6,
+				777BC1BC3F388DA6A2B7ECF3,
+				ADF05338B33C5A80A5D980C8,
+				B60CB2D35E025A41CED8ADAA,
+				FC6A62A1CADF893D1138F47E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAE3C71672121C2397F9F81F = {
+			isa = PBXGroup;
+			children = (
+				8AFA5FD125ACFF4127D75FFF,
+				F2F848E20EB7B7B545DBDF9C,
+				77A337600E4DF71416D82317,
+				955064B4A0C82890E6AE8A2B,
+				45385B21DA8E915607C875BF,
+				BFE4268CF2388584C0F767A2,
+				A89115F115ECE12554546EC3,
+				9476AFB7E11FEB4A5D5C64A1,
+				4F1E78C8D314FA5F09F443D9,
+				AB918468757E4E0E1EC71E60,
+				0C3D2A14BDE4B16B0A2E123F,
+				1F0C612EF37DEF6456204642,
+				60FA72A05281DB7609019B18,
+				78CBAB868CBF85EDD71196C6,
+				980D14C0C85495B48B9A9134,
+			);
+			path = PDFBoard;
+			sourceTree = "<group>";
+		};
+		D6E4A9B6646C62FC48BAA6DD = {
+			isa = PBXGroup;
+			children = (
+				D2A57DC1D883FD21FB995169,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		63A9F0EA7BB98050796B649E = {
+			isa = PBXGroup;
+			children = (
+				AAE3C71672121C2397F9F81F,
+				D6E4A9B6646C62FC48BAA6DD,
+			);
+			sourceTree = "<group>";
+		};
+		058DE92451763E137316DF3A = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 313A21D5BADC6F5632238EBF;
+			buildPhases = (
+				25D902C24283AB8CFBAC54DF,
+				8F51EF3B9040A527832BEBBA,
+				9B207167E5381C47682C6B4F,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PDFBoard;
+			productName = PDFBoard;
+			productReference = D2A57DC1D883FD21FB995169;
+			productType = "com.apple.product-type.application";
+		};
+		CB6DAE4AACED8B05A8E421DF = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 288404204E3D452229308317;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 63A9F0EA7BB98050796B649E;
+			productRefGroup = D6E4A9B6646C62FC48BAA6DD;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				058DE92451763E137316DF3A,
+			);
+		};
+		B69466B536F8CE43B6356EC1 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		64E1E1CBE1CA8E88EF3A838A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		626726E60BD1215F36719A30 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PDFBoard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.pdfboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		E7D707A26E7F7B6FF52C489C = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PDFBoard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.pdfboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		288404204E3D452229308317 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B69466B536F8CE43B6356EC1,
+				64E1E1CBE1CA8E88EF3A838A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		313A21D5BADC6F5632238EBF = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				626726E60BD1215F36719A30,
+				E7D707A26E7F7B6FF52C489C,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = CB6DAE4AACED8B05A8E421DF;
+}
