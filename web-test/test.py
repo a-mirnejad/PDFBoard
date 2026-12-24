@@ -31,7 +31,7 @@ async def main():
     await tap(1000,400);await W(400);print('next',await st());await tap(100,400);await W(300);await tap(100,400);await W(400);print('back x2',await st());await shot('h2')
     await g.click('#zFit');await W(400);print('fit',await st());await shot('h3')
     await g.click('#zIn');await g.click('#zIn');print('+ +',await st());await g.click('#zFit')
-    await g.click('#fullB');await W(300);print('full:',await g.evaluate('document.body.className'));await tap(560,400);print('middle tap:',await g.evaluate('document.body.className'));await g.click('#fullB');print('left:',repr(await g.evaluate('document.body.className')))
+    await g.click('#fullB');await W(300);print('full:',await g.evaluate('document.body.className'));await tap(560,400);await W(450);print('middle tap:',await g.evaluate('document.body.className'));await g.click('#fullB');print('left:',repr(await g.evaluate('document.body.className')))
     if kind!='chromium':await g.click('#micB')
     for n in range(3):
         if n==1:

@@ -26,7 +26,7 @@ body{background:var(--stage);color:var(--ink);font:500 15px/1.5 Geist,system-ui,
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;background:none;border:0;border-radius:10px;min-width:44px;height:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;flex:none;touch-action:manipulation}
 @media(max-width:1240px){#ui button{padding:0 6px;min-width:40px}#ui .sep{margin:0 2px}#ui .row{gap:2px;padding-inline:8px}#filesB{max-width:150px}#pno{min-width:48px}#ui #recB{padding:0 13px}#ui .seg button{padding:0 11px}#tools button[aria-pressed=true]{padding:0 12px!important}}
-@media(max-width:1100px){#zOut,#zIn,#prevB,#nextB,#docN,#ui .sep,#filesB svg{display:none}#tools button[aria-pressed=true] span{display:none!important}#tools button[aria-pressed=true]{padding:0 11px!important}#ui .sp{flex-basis:0}}
+@media(max-width:1100px){#zOut,#zIn,#prevB,#nextB,#docN,#ui .sep,#filesB svg{display:none}#tools button[aria-pressed=true] span{display:none!important}#tools button[aria-pressed=true]{padding:0 11px!important}#ui .sp{flex-basis:0}#opts{gap:3px!important}#opts .seg button{padding:0 9px!important;min-width:0}#opts .sw{min-width:29px!important;width:29px;padding:0!important}#opts label{gap:6px;margin-left:5px}#opts input[type=range]{width:72px}#opts output{min-width:2.7em}}
 @media(hover:hover){button:hover{background:var(--soft)}button.solid:hover,button[aria-pressed=true]:hover{background:var(--acc)}}button:active{opacity:.6}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}#micB[aria-pressed=true]{background:none;color:var(--acc)}#micB[aria-pressed=false]{color:var(--mut)}button:disabled{opacity:.35}
 button.solid{background:var(--acc);color:var(--onacc);padding:0 16px}button.edge{background:var(--soft)}
@@ -191,8 +191,9 @@ pdfjsLib.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.js',document.base
 
 /* ---------- settings ---------- */
 const NORMAL=['#17181c','#e5342a','#2563eb','#12905a','#f08a00','#7c3aed','#ffffff'], NEON=['#ff1744','#00e676','#00b0ff','#d500f9','#ff9100','#ffea00'];
-let S={tool:'pen',finger:false,mic:true,pen:{c:'#2563eb',w:2.5,n:false},hl:{c:'#ffd400',w:16,n:false},laser:{c:'#ff1744',w:5,n:true,mode:'trail',t:3},er:{w:14}};
+let S={tool:'pen',finger:false,mic:true,pen:{c:'#2563eb',w:2.5,n:false},hl:{c:'#ffd400',w:16,n:false},laser:{c:'#ff1744',w:5,n:true,mode:'trail',t:.5},er:{w:14}};
 try{const o=JSON.parse(localStorage.getItem('pdfboard')||'{}');for(const k in o)S[k]=typeof S[k]==='object'?{...S[k],...o[k]}:o[k]}catch{}
+if(!(S.v>=2)){if(S.laser.t===3)S.laser.t=.5;S.v=2}
 const keep=()=>{try{localStorage.setItem('pdfboard',JSON.stringify(S))}catch{}};
 
 /* ---------- storage (IndexedDB; memory if blocked) ---------- */
@@ -249,15 +250,15 @@ const paper=(c,p)=>{const dark=p.bg==='board';c.fillStyle=dark?'#1b1d22':'#fff';
   if(p.bg==='grid')for(let x=g/2;x<p.w;x+=g){c.beginPath();c.moveTo(x,0);c.lineTo(x,p.h);c.stroke()}};
 const help=(c,p)=>{const T=(t,x,y,s,w=600,f='#17181c',al='left')=>{c.font=`${w} ${s}px Geist,system-ui,sans-serif`;c.fillStyle=f;c.textAlign=al;c.fillText(t,x,y)};
   c.fillStyle='#fff';c.fillRect(0,0,960,640);
-  if(p.i===0){c.fillStyle='#17181c';c.fillRect(480,0,480,640);c.fillStyle='#ff4f2e';c.beginPath();c.arc(720,205,26,0,7);c.fill();c.fillStyle='#f1f2f4';c.fillRect(0,0,336,640);
-    T('Tap here',720,305,56,600,'#fff','center');T('with a finger for the next page',720,352,24,400,'#fff','center');T('Previous page',168,310,32,600,'#17181c','center');T('left third',168,346,22,400,'#646772','center')}
+  if(p.i===0){c.fillStyle='#17181c';c.fillRect(640,0,320,640);c.fillStyle='#f1f2f4';c.fillRect(0,0,320,640);c.fillStyle='#ff4f2e';c.beginPath();c.arc(800,215,22,0,7);c.fill();
+    T('Next page',800,310,38,600,'#fff','center');T('tap this third',800,350,22,400,'#fff','center');T('Previous page',160,310,34,600,'#17181c','center');T('tap this third',160,350,22,400,'#646772','center');T('Zoom',480,310,34,600,'#17181c','center');T('double tap, and again',480,350,22,400,'#646772','center');T('to go back',480,380,22,400,'#646772','center')}
   if(p.i===1){T('Write on this page with the Pencil',40,70,36,600);T('Rest your palm on it. Only the Pencil writes and the page stays still.',40,112,22,400,'#646772');
     c.strokeStyle='#17181c';c.lineWidth=2.5;c.beginPath();c.moveTo(120,400);c.lineTo(840,400);c.moveTo(180,580);c.lineTo(180,170);c.stroke();
     c.strokeStyle='#17181c';c.lineWidth=5;c.beginPath();for(let x=230;x<=780;x+=5){const u=(x-505)/275,y=400-130*(u*u*u+.45*u+.12);x===230?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();
     c.setLineDash([7,7]);c.lineWidth=2;c.strokeStyle='#8a989f';c.beginPath();c.moveTo(230,400);c.lineTo(230,573);c.moveTo(780,400);c.lineTo(780,196);c.stroke();c.setLineDash([]);
     c.textAlign='center';c.fillStyle='#17181c';c.font='italic 26px Georgia,serif';c.fillText('a',230,390);c.fillText('b',780,430);c.fillText('f(b) > 0',800,180);c.fillText('f(a) < 0',310,585);T('Where is the root? Mark it with the pen.',450,480,22,600,'#ff4f2e')}
   if(p.i===2){T('For recording lessons',40,80,38,600);
-    [['Pointer','Dot or trail. It stays for a few seconds after you lift the Pencil.','#ff4f2e'],['Full screen','Only the page shows. Swipe up to leave it. A tap in the middle shows the tools.','#17181c'],['Record','The video is made from the page alone. Sound is on or off, as you choose.','#17181c'],['Pages','Add a blank, lined or grid page, or another PDF.','#17181c'],['Zoom','Pinch with two fingers, then move the page with one. The menu can lock it.','#17181c']].forEach(([a,b,f],i)=>{const y=165+i*92;c.fillStyle=f;c.beginPath();c.arc(54,y-14,8,0,7);c.fill();T(a,90,y-6,27,600);T(b,90,y+26,21,400,'#646772')})}};
+    [['Pointer','Dot or trail. It stays for a few seconds after you lift the Pencil.','#ff4f2e'],['Full screen','Only the page shows. Swipe up to leave it. A tap in the middle shows the tools.','#17181c'],['Record','The video is made from the page alone. Sound is on or off, as you choose.','#17181c'],['Pages','Add a blank, lined or grid page, or another PDF.','#17181c'],['Zoom','Double tap the middle, or pinch. Move the page with one finger.','#17181c']].forEach(([a,b,f],i)=>{const y=165+i*92;c.fillStyle=f;c.beginPath();c.arc(54,y-14,8,0,7);c.fill();T(a,90,y-6,27,600);T(b,90,y+26,21,400,'#646772')})}};
 /* a page edge that ends inside a pixel lets the white below show as a thin line: repeat the last full row or column */
 const edges=(c,l,p)=>{const W=c.canvas.width,H=c.canvas.height,near=(a,b)=>Math.abs(a-b)<2.5,R=(p.w-l.ox)*l.k,B=(p.h-l.oy)*l.k;c.setTransform(1,0,0,1,0,0);
   if(near(B,H)&&H>8)c.drawImage(c.canvas,0,H-4,W,1,0,H-3,W,3);if(near(R,W)&&W>8)c.drawImage(c.canvas,W-4,0,1,H,W-3,0,3,H);
@@ -373,6 +374,9 @@ $('zLock').onclick=()=>{S.zlock=!S.zlock;keep();moreUi();toast(S.zlock?'Two fing
 let wheelT;stage.addEventListener('wheel',e=>{if(!doc||shown<0)return;e.preventDefault();if(e.ctrlKey||e.metaKey)zoomTo(V.z*Math.exp(-e.deltaY/300),e.clientX,e.clientY);else if(V.z>1){V={z:V.z,ox:V.ox+e.deltaX/L.s,oy:V.oy+e.deltaY/L.s};paint()}},{passive:false});
 
 /* Pencil draws, fingers turn pages. Any touch that overlaps the pencil, comes just after it, or is palm-sized never counts. */
+let mid=null,midT;
+const midTap=e=>{const n=now();clearTimeout(midT);if(mid&&n-mid.t<330&&Math.hypot(e.clientX-mid.x,e.clientY-mid.y)<50&&!S.zlock){mid=null;V.z>1?zoomTo(1):zoomTo(2,e.clientX,e.clientY);return}
+  mid={t:n,x:e.clientX,y:e.clientY};if(document.body.classList.contains('full'))midT=setTimeout(()=>document.body.classList.contains('full')&&document.body.classList.add('peek'),340)};
 const tch=new Map();let penOn=false,penAt=-1e9,many=0,okAll=true,fing=null,two=null;
 stage.addEventListener('pointerdown',e=>{e.preventDefault();closePops();try{stage.setPointerCapture(e.pointerId)}catch{}
   if(e.pointerType==='touch'){if(!tch.size){many=0;okAll=true}const bad=penOn||now()-penAt<450||Math.max(e.width||0,e.height||0)>170;tch.set(e.pointerId,{x:e.clientX,y:e.clientY,nx:e.clientX,ny:e.clientY,t:now(),bad});many=Math.max(many,tch.size);if(bad)okAll=false;
@@ -391,7 +395,7 @@ const end=e=>{const c=e.type==='pointercancel';if(e.pointerType==='pen'){penOn=f
   if(!c&&!t.bad&&many===1&&V.z===1&&!pinch&&document.body.classList.contains('full')){const dx=e.clientX-t.x,dy=e.clientY-t.y;if(dy<-80&&Math.abs(dx)<-dy*.6&&t.y>innerHeight*.5&&now()-t.t<900){okAll=false;setFull(false);return}}
   if(two||!tch.size){two=null;pinchEnd()}if(c||t.bad||t.moved||now()-t.t>(many>1?700:450))okAll=false;if(tch.size||!okAll)return;
   if(many===2){if(document.body.classList.contains('full'))document.body.classList.toggle('peek')}
-  else if(many===1&&!S.finger){if(document.body.classList.contains('peek')){document.body.classList.remove('peek');return}const x=(e.clientX-stage.getBoundingClientRect().left)/stage.clientWidth;if(x>=.6)go(cur+1);else if(x<=.3)go(cur-1);else if(document.body.classList.contains('full'))document.body.classList.add('peek');else if(x>=.5)go(cur+1)}};
+  else if(many===1&&!S.finger){if(document.body.classList.contains('peek')){document.body.classList.remove('peek');return}const q=sheet.getBoundingClientRect(),x=(e.clientX-q.left)/q.width;if(x>=2/3)go(cur+1);else if(x<=1/3)go(cur-1);else midTap(e)}};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
 for(const n of['touchend','touchcancel'])addEventListener(n,e=>{if(!e.touches.length)setTimeout(()=>{if(tch.size||penOn){tch.clear();penOn=false;two=null;pinchEnd()}},60)},{capture:true,passive:true});
 for(const n of['touchstart','touchmove','touchend'])stage.addEventListener(n,e=>e.cancelable&&e.preventDefault(),{passive:false});
