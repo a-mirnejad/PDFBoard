@@ -1,0 +1,8 @@
+// Cloudflare serves the web app from the web folder. There is no server code.
+{
+  "name": "pdfboard",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./web" },
+  "workers_dev": true,
+  "preview_urls": false
+}
