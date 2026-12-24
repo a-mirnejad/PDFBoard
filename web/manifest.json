@@ -4,13 +4,9 @@
  "description": "Write on PDFs, point with a laser and record only the page.",
  "start_url": "./",
  "scope": "./",
- "display": "fullscreen",
- "display_override": [
-  "fullscreen",
-  "standalone"
- ],
- "background_color": "#17181c",
- "theme_color": "#17181c",
+ "display": "standalone",
+ "background_color": "#dfe1e6",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",

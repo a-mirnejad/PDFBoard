@@ -54,6 +54,7 @@ If the build stops, send back the full error text.
 | `Bars.swift`, `Panels.swift` | Toolbar, options, files and pages |
 | `Theme.swift` | Colours, font and logo |
 | `Model.swift`, `Store.swift` | Data and saving |
+| `web-test/` | Browser test of the web app |
 | `SelfTest.swift` | Timings and a test video; Debug builds only |
 
 ## Licences

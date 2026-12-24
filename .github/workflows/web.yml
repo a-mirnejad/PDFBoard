@@ -1,0 +1,16 @@
+# Tries the web app in WebKit, the engine of Safari. Started by hand.
+name: Web app in WebKit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv v && . v/bin/activate
+          pip -q install playwright && playwright install webkit | tail -1
+          cd web-test && python -u test.py webkit ../web
