@@ -56,9 +56,11 @@ final class HomeScreenTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         sleep(3)
         shot("03-home")
-        let icon = board.icons["PDF Board"]
-        if !icon.waitForExistence(timeout: 8) { board.swipeLeft(); sleep(2) }
-        guard icon.exists else { dump(board, "fail-icon"); XCTFail("icon"); return }
+        let icons = board.icons.matching(NSPredicate(format: "label == 'PDF Board'"))
+        func ready() -> XCUIElement? { (0..<icons.count).map { icons.element(boundBy: $0) }.first { $0.isHittable } }
+        for _ in 0..<4 where ready() == nil { board.swipeLeft(); sleep(2) }
+        guard let icon = ready() else { dump(board, "fail-icon"); XCTFail("icon"); return }
+        shot("03-icon")
         icon.tap()
         sleep(4)
         XCUIDevice.shared.orientation = .landscapeLeft
