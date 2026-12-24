@@ -2,6 +2,10 @@
 name: Web app on an iPad
 on:
   workflow_dispatch:
+    inputs:
+      old:
+        description: Install from this earlier commit first, then compare layouts of the top edge
+        default: ''
 permissions:
   contents: write # only for the ipad-results branch
 jobs:
@@ -10,9 +14,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - run: |
           mkdir -p /tmp/ipad && brew install xcodegen >/dev/null 2>&1
-          python3 web-test/serve.py "$PWD/web" > /tmp/ipad/page.log 2>&1 &
+          OLD="${{ inputs.old }}"; if [ -n "$OLD" ]; then git worktree add -q /tmp/old "$OLD"; export TEST_RUNNER_TOP_ONLY=1; fi
+          python3 web-test/serve.py "$PWD/web" ${OLD:+/tmp/old/web} > /tmp/ipad/page.log 2>&1 &
           cd web-test/ipad && xcodegen >/dev/null
           DEVICE=$(xcrun simctl list devices available | grep -E "iPad.*11" | head -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl list devices available | grep $DEVICE; xcodebuild -version | head -1

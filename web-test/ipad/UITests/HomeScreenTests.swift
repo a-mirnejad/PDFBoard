@@ -31,6 +31,22 @@ final class HomeScreenTests: XCTestCase {
         return true
     }
 
+    /// XCTest waits a minute for Safari to stand still, which it never does; this skips that wait.
+    override class func setUp() {
+        guard let type = NSClassFromString("XCUIApplicationProcess") else { return }
+        let one: @convention(block) (AnyObject, Bool) -> Void = { _, _ in }
+        let two: @convention(block) (AnyObject, Bool, Bool) -> Void = { _, _, _ in }
+        for (name, block) in [("waitForQuiescenceIncludingAnimationsIdle:", one as Any), ("waitForQuiescenceIncludingAnimationsIdle:isPreEvent:", two as Any)] {
+            if let method = class_getInstanceMethod(type, NSSelectorFromString(name)) { method_setImplementation(method, imp_implementationWithBlock(block)) }
+        }
+    }
+
+    func tell(_ path: String) {
+        let done = expectation(description: path)
+        URLSession.shared.dataTask(with: URL(string: "http://localhost:8200/" + path)!) { _, _, _ in done.fulfill() }.resume()
+        wait(for: [done], timeout: 10)
+    }
+
     func testInstalledApp() {
         continueAfterFailure = true
         XCUIDevice.shared.orientation = .landscapeLeft
@@ -66,6 +82,25 @@ final class HomeScreenTests: XCTestCase {
         XCUIDevice.shared.orientation = .landscapeLeft
         sleep(4)
         shot("04-start")
+        if ProcessInfo.processInfo.environment["TOP_ONLY"] != nil {
+            // An app installed from the old version, then updated: which layout keeps its top clear?
+            for look in ["now", "gap", "scroll", "sticky", "strip"] {
+                tell("use/" + look)
+                let web = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+                web.terminate()
+                sleep(1)
+                XCUIDevice.shared.press(.home)
+                sleep(2)
+                guard let again = ready() else { dump(board, "fail-again-" + look); continue }
+                again.tap()
+                sleep(5)
+                shot("top-\(look)-start")
+                _ = press(web, ["Guide"])
+                sleep(3)
+                shot("top-\(look)")
+            }
+            return
+        }
 
         // Touches go through the screen itself.
         let web = XCUIApplication(bundleIdentifier: "com.apple.webapp")
