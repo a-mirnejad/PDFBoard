@@ -18,11 +18,12 @@ final class HomeScreenTests: XCTestCase {
         try? app.debugDescription.write(toFile: "/tmp/ipad/\(name).txt", atomically: true, encoding: .utf8)
     }
 
-    func press(_ app: XCUIApplication, _ labels: [String], wait: TimeInterval = 8) -> Bool {
+    func press(_ app: XCUIApplication, _ labels: [String], wait: TimeInterval = 8, last: Bool = false) -> Bool {
         let any = NSPredicate(format: "label IN %@ OR identifier IN %@", labels, labels)
         let found = app.descendants(matching: .any).matching(any)
         guard found.firstMatch.waitForExistence(timeout: wait) else { return false }
-        for i in 0..<found.count where found.element(boundBy: i).isHittable {
+        let order = last ? Array((0..<found.count).reversed()) : Array(0..<found.count)
+        for i in order where found.element(boundBy: i).isHittable {
             found.element(boundBy: i).tap()
             return true
         }
@@ -40,9 +41,10 @@ final class HomeScreenTests: XCTestCase {
         if !press(safari, ["ShareButton", "Share"]) { dump(safari, "fail-share"); XCTFail("share"); return }
         sleep(3)
         if !press(safari, ["Add to Home Screen"], wait: 4) {
-            _ = press(safari, ["More", "View More"], wait: 3)
+            _ = press(safari, ["More", "View More"], wait: 3, last: true)
             sleep(2)
             if !press(safari, ["Add to Home Screen"], wait: 4) {
+                dump(safari, "02-more")
                 safari.swipeUp()
                 if !press(safari, ["Add to Home Screen"], wait: 4) { dump(safari, "fail-add"); XCTFail("add"); return }
             }
@@ -58,7 +60,9 @@ final class HomeScreenTests: XCTestCase {
         if !icon.waitForExistence(timeout: 8) { board.swipeLeft(); sleep(2) }
         guard icon.exists else { dump(board, "fail-icon"); XCTFail("icon"); return }
         icon.tap()
-        sleep(7)
+        sleep(4)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(4)
         shot("04-start")
 
         // Touches go through the screen itself.
