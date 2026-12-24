@@ -35,8 +35,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 </head>
 <body>
 <!-- icons: Lucide, ISC licence -->
-<svg style="position:absolute;width:0;height:0"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d36"/><stop offset="1" stop-color="#101114"/></linearGradient><symbol id="i-logo" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="url(#lg)"/><rect x="232" y="252" width="470" height="560" rx="92" fill="#fff"/><g transform="translate(66 -36) rotate(42 512 512)"><path d="M466 690V206A46 46 0 0 1 558 206V690L525 838Q512 852 499 838Z" fill="#1b1d22" stroke="#1b1d22" stroke-width="48" stroke-linejoin="round"/><path d="M466 690V206A46 46 0 0 1 558 206V690L541.5 768.0H482.5Z" fill="#fff"/><path d="M482.5 782.4H541.5L525 838Q512 852 499 838Z" fill="#ff5a36"/></g></symbol>
-
+<svg style="position:absolute;width:0;height:0"><defs>
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
 <symbol id="i-pages" viewBox="0 0 24 24"><path d="M7 2h10" /><path d="M5 6h14" /><rect width="18" height="12" x="3" y="10" rx="2" /></symbol>
 <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
@@ -64,12 +63,12 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21" /><path d="m14 19 3 3v-5.5" /><path d="m17 22 3-3" /><circle cx="9" cy="9" r="2" /></symbol>
 </defs></svg>
 <style>
-#ui{background:var(--bar);flex:none;z-index:5;position:relative;border-bottom:1px solid var(--line);padding:var(--top) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+#ui{background:var(--bar);z-index:5;position:fixed;top:0;left:0;right:0;border-bottom:1px solid var(--line);padding:var(--top) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 .row{display:flex;align-items:center;gap:4px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .row+.row{padding-top:0;min-height:46px;gap:8px}
 .sp{flex:1 0 8px}.sep{width:1px;height:22px;background:var(--line);flex:none;margin:0 6px}
-#filesB{padding:0 10px 0 6px;max-width:210px}#filesB svg.logo{width:30px;height:30px;stroke:none}#docN{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#filesB{padding:0 10px 0 6px;max-width:210px}.logo{border-radius:22.5%;flex:none;display:block}#filesB .logo{width:30px;height:30px}#docN{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 #pno{min-width:58px;text-align:center;white-space:nowrap;color:var(--mut)}
 .nav{display:flex;direction:ltr;align-items:center;flex:none}
 #tools{display:flex;gap:2px;flex:none;background:var(--soft);border-radius:14px;padding:3px}
@@ -89,17 +88,21 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:7px}input[type=color]::-
 output{min-width:3em;color:var(--ink)}
 #hint{color:var(--mut);font-size:14px;white-space:nowrap}
 #recB{border-radius:22px;padding:0 16px}#recB svg{fill:var(--rec);stroke:none;width:18px;height:18px}#recB.on{background:var(--rec);color:#fff}#recB.on svg{fill:#fff}
-#stage{flex:1;position:relative;background:var(--stage);touch-action:none;overflow:hidden;cursor:crosshair}
-#sheet{position:absolute;background:#fff;box-shadow:0 1px 2px #0000001f,0 10px 30px #0000001c}
+#stage{position:fixed;inset:var(--uih,104px) 0 0;background:var(--stage);touch-action:none;overflow:hidden;cursor:crosshair}
+#sheet{position:absolute;box-shadow:0 1px 2px #0000001f,0 10px 30px #0000001c}
 #sheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #wait{position:absolute;font-weight:500;inset:auto 0 14px;margin:auto;width:max-content;background:#000b;color:#fff;border-radius:20px;padding:4px 16px;font-size:14px;pointer-events:none}
-body.full,body.full #stage{background:#000}body.full #sheet{box-shadow:none}body.full #stage{margin-top:var(--top)}#micB[aria-pressed=false] svg{color:var(--rec)}
-body.full #ui{display:none}body.full.peek #ui{display:block;position:fixed;inset:0 0 auto;box-shadow:0 6px 24px #0006}
+body.full,body.full #stage{background:#000}body.full #sheet{box-shadow:none}body.full #stage{top:max(var(--top),var(--edge,0px))}#micB[aria-pressed=false] svg{color:var(--rec)}
+body.full #ui{display:none}body.full.peek #ui{display:block;box-shadow:0 6px 24px #0006}
+/* iPadOS 26 blurs the top of an installed web app unless a fixed, solid box over 10px high lies there */
+#edge{position:fixed;top:0;left:0;right:0;height:12px;z-index:16;background:var(--stage);display:none}
+.inst #edge{display:block}.inst body:has(#home[hidden]) #edge{display:none}.inst body.full:not(.peek) #edge{display:block;background:#000}.inst{--edge:12px}
+#outB{position:fixed;top:calc(max(var(--top),var(--edge,0px)) + 10px);right:12px;z-index:6;width:44px;height:44px;border-radius:50%;padding:0;background:#7f838f66;color:#fff;display:none}body.full:not(.peek) #outB{display:inline-flex}
 </style>
 <style>
 #home{position:fixed;inset:0;z-index:15;background:var(--stage);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--top) + 28px) max(28px,env(safe-area-inset-right,0px)) 40px max(28px,env(safe-area-inset-left,0px));touch-action:pan-y}
 #home>*{max-width:1120px;margin-inline:auto}
-#home header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#home header svg.logo{width:46px;height:46px;stroke:none}#home h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;flex:1 0 160px}
+#home header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#home header .logo{width:48px;height:48px}#home h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;flex:1 0 160px}
 #home h2{font-size:17px;font-weight:600;margin:34px auto 14px}
 #home header button{height:46px;padding:0 18px;border-radius:23px}#home header button.edge{background:var(--bar)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
@@ -112,14 +115,15 @@ body.full #ui{display:none}body.full.peek #ui{display:block;position:fixed;inset
 #none{background:var(--bar);border-radius:20px;padding:56px 24px;text-align:center;margin-top:34px}#none p{color:var(--mut);margin:6px 0 20px}#none button{height:50px;border-radius:25px;padding:0 26px}
 #storeNote{color:var(--mut);font-size:14px;margin-top:30px}
 </style>
-<section id="home"><header><svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#i-logo"/></svg><h1>PDF Board</h1><button id="helpB" class="edge"><svg><use href="#i-help"/></svg>Guide</button><button id="n43" class="edge"><svg><use href="#i-note"/></svg>4:3 notebook</button><button id="n169" class="edge"><svg><use href="#i-note"/></svg>16:9 notebook</button><button id="openB" class="solid"><svg><use href="#i-open"/></svg>Open PDF</button></header>
+<section id="home"><header><img class="logo" src="icon-180.png" alt=""><h1>PDF Board</h1><button id="helpB" class="edge"><svg><use href="#i-help"/></svg>Guide</button><button id="n43" class="edge"><svg><use href="#i-note"/></svg>4:3 notebook</button><button id="n169" class="edge"><svg><use href="#i-note"/></svg>16:9 notebook</button><button id="openB" class="solid"><svg><use href="#i-open"/></svg>Open PDF</button></header>
 <div id="none" hidden><h2 style="margin:0">No PDFs yet</h2><p>Open one and it stays here for next time.</p><button id="openB2" class="solid"><svg><use href="#i-open"/></svg>Open PDF</button></div>
 <h2 id="docsH" hidden>Your PDFs</h2><div class="cards" id="docs"></div>
 <h2 id="recsH" hidden>Recordings</h2><div class="cards" id="recs"></div>
 <p id="storeNote">Everything stays on this device only. Save recordings to Photos and export important work as PDF.</p></section>
+<div id="edge"></div><button id="outB" aria-label="Leave full screen"><svg><use href="#i-min"/></svg></button>
 <div id="ui">
  <div class="row">
-  <button id="filesB" aria-label="All files"><svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#i-logo"/></svg><span id="docN">Files</span><svg style="width:14px;height:14px"><use href="#i-down"/></svg></button>
+  <button id="filesB" aria-label="All files"><img class="logo" src="icon-180.png" alt=""><span id="docN">Files</span><svg style="width:14px;height:14px"><use href="#i-down"/></svg></button>
   <span class="sep"></span>
   <button id="pagesB" aria-label="Pages" aria-pressed="false"><svg><use href="#i-pages"/></svg></button>
   <div class="nav"><button id="prevB" aria-label="Previous page"><svg><use href="#i-prev"/></svg></button><span id="pno">1 / 1</span><button id="nextB" aria-label="Next page"><svg><use href="#i-next"/></svg></button></div>
@@ -249,13 +253,17 @@ const help=(c,p)=>{const T=(t,x,y,s,w=600,f='#17181c',al='left')=>{c.font=`${w} 
     c.setLineDash([7,7]);c.lineWidth=2;c.strokeStyle='#8a989f';c.beginPath();c.moveTo(230,400);c.lineTo(230,573);c.moveTo(780,400);c.lineTo(780,196);c.stroke();c.setLineDash([]);
     c.textAlign='center';c.fillStyle='#17181c';c.font='italic 26px Georgia,serif';c.fillText('a',230,390);c.fillText('b',780,430);c.fillText('f(b) > 0',800,180);c.fillText('f(a) < 0',310,585);T('Where is the root? Mark it with the pen.',450,480,22,600,'#ff4f2e')}
   if(p.i===2){T('For recording lessons',40,80,38,600);
-    [['Pointer','Dot or trail. It stays for a few seconds after you lift the Pencil.','#ff4f2e'],['Full screen','Only the page shows. Tap the middle of the page to bring the tools back.','#17181c'],['Record','The video is made from the page alone. Sound is on or off, as you choose.','#17181c'],['Pages','Add a blank, lined or grid page, or another PDF.','#17181c'],['Zoom','Pinch with two fingers. Lock it in the menu if it gets in the way.','#17181c']].forEach(([a,b,f],i)=>{const y=165+i*92;c.fillStyle=f;c.beginPath();c.arc(54,y-14,8,0,7);c.fill();T(a,90,y-6,27,600);T(b,90,y+26,21,400,'#646772')})}};
+    [['Pointer','Dot or trail. It stays for a few seconds after you lift the Pencil.','#ff4f2e'],['Full screen','Only the page shows. Tap the middle of the page to bring the tools back.','#17181c'],['Record','The video is made from the page alone. Sound is on or off, as you choose.','#17181c'],['Pages','Add a blank, lined or grid page, or another PDF.','#17181c'],['Zoom','Pinch with two fingers, then move the page with one. The menu can lock it.','#17181c']].forEach(([a,b,f],i)=>{const y=165+i*92;c.fillStyle=f;c.beginPath();c.arc(54,y-14,8,0,7);c.fill();T(a,90,y-6,27,600);T(b,90,y+26,21,400,'#646772')})}};
+/* a page edge that ends inside a pixel lets the white below show as a thin line: repeat the last full row or column */
+const edges=(c,l,p)=>{const W=c.canvas.width,H=c.canvas.height,near=(a,b)=>Math.abs(a-b)<2.5,R=(p.w-l.ox)*l.k,B=(p.h-l.oy)*l.k;c.setTransform(1,0,0,1,0,0);
+  if(near(B,H)&&H>8)c.drawImage(c.canvas,0,H-4,W,1,0,H-3,W,3);if(near(R,W)&&W>8)c.drawImage(c.canvas,W-4,0,1,H,W-3,0,3,H);
+  if(near(-l.oy*l.k,0)&&H>8)c.drawImage(c.canvas,0,2,W,1,0,0,W,2);if(near(-l.ox*l.k,0)&&W>8)c.drawImage(c.canvas,2,0,1,H,0,0,2,H)};
 const renderTo=async(cv,p,pw,ph)=>{cv.width=pw;cv.height=ph;const c=cv.getContext('2d',{alpha:false});
-  if(p.k==='pdf'){const pg=await(await loadPdf(p.s)).getPage(p.i+1);await pg.render({canvasContext:c,viewport:pg.getViewport({scale:pw/p.w})}).promise}
+  if(p.k==='pdf'){const pg=await(await loadPdf(p.s)).getPage(p.i+1);await pg.render({canvasContext:c,viewport:pg.getViewport({scale:pw/p.w})}).promise;edges(c,{k:pw/p.w,ox:0,oy:0},p)}
   else{c.setTransform(pw/p.w,0,0,ph/p.h,0,0);(p.k==='help'?help:paper)(c,p);c.setTransform(1,0,0,1,0,0)}};
 /* the part of a page that a zoomed view shows, at full sharpness */
 const renderView=async(p,l)=>{const cv=document.createElement('canvas');cv.width=l.pw;cv.height=l.ph;const c=cv.getContext('2d',{alpha:false});c.fillStyle='#fff';c.fillRect(0,0,l.pw,l.ph);
-  if(p.k==='pdf'){const pg=await(await loadPdf(p.s)).getPage(p.i+1);await pg.render({canvasContext:c,viewport:pg.getViewport({scale:l.k,offsetX:-l.ox*l.k,offsetY:-l.oy*l.k})}).promise}
+  if(p.k==='pdf'){const pg=await(await loadPdf(p.s)).getPage(p.i+1);await pg.render({canvasContext:c,viewport:pg.getViewport({scale:l.k,offsetX:-l.ox*l.k,offsetY:-l.oy*l.k})}).promise;edges(c,l,p)}
   else{to(c,l);(p.k==='help'?help:paper)(c,p)}return cv};
 const free=e=>{for(const c of[e.cv,e.ik,e.cr])if(c)c.width=0};
 const sharpen=async(p,e,l)=>{if(l.whole||e.crKey===l.key)return;const cv=await renderView(p,l);if(e.dead){cv.width=0;return}if(e.cr)e.cr.width=0;e.cr=cv;e.crKey=l.key};
@@ -288,7 +296,7 @@ const pass=(c,p,col,w,a)=>{c.globalAlpha=a;c.strokeStyle=col;c.lineWidth=w;c.str
 const NP=[[3.6,.16],[2.2,.32],[1.25,1]];
 const seg=(c,s,i)=>{const p=s.p,j=i-3,h=i-6;c.lineWidth=s.w*p[j+2];c.beginPath();if(h<0)c.moveTo(p[j],p[j+1]);else c.moveTo((p[h]+p[j])/2,(p[h+1]+p[j+1])/2);c.quadraticCurveTo(p[j],p[j+1],(p[j]+p[i])/2,(p[j+1]+p[i+1])/2);c.stroke()};
 const tail=(c,s)=>{const p=s.p,i=p.length-3;c.lineWidth=s.w*p[i+2];c.beginPath();if(i<3){c.moveTo(p[0],p[1]);c.lineTo(p[0]+.01,p[1])}else{c.moveTo((p[i-3]+p[i])/2,(p[i-2]+p[i+1])/2);c.lineTo(p[i],p[i+1])}c.stroke()};
-const drawS=(c,s,al=1)=>{c.lineCap=c.lineJoin='round';if(s.n&&s.t==='laser'){smooth(c,s.p);pass(c,0,s.c,s.w*1.3,al);pass(c,0,'#fff',s.w*.45,al)}
+const drawS=(c,s,al=1)=>{c.lineCap=c.lineJoin='round';if(s.n&&s.t==='laser'){smooth(c,s.p);pass(c,0,s.c,s.w*2.3,al);pass(c,0,'#fff',s.w*.5,al)}
   else if(s.n&&s.t!=='hl'){smooth(c,s.p);for(const[w,a]of NP)pass(c,0,s.c,s.w*w,a*al);pass(c,0,'#fff',s.w*.45,.92*al)}
   else if(s.t!=='pen'){smooth(c,s.p);pass(c,0,s.c,s.w,(s.t==='hl'?.38:1)*al)}
   else{c.strokeStyle=s.c;for(let i=3;i<s.p.length;i+=3)seg(c,s,i);tail(c,s)}c.globalAlpha=1};
@@ -304,7 +312,7 @@ const preInk=async(p,e,l)=>{if(!p.st.length||e.inkOf===p.st&&e.ikKey===l.key)ret
 
 /* laser */
 const laser={s:[],up:0};
-const dot=(c,s,al)=>{const n=s.p.length-3,x=s.p[n],y=s.p[n+1],r=s.w*1.5;const D=(R,col,a)=>{c.globalAlpha=a*al;c.fillStyle=col;c.beginPath();c.arc(x,y,R,0,7);c.fill()};if(s.n){D(r,s.c,1);D(r*.45,'#fff',1)}else D(r,s.c,1);c.globalAlpha=1};
+const dot=(c,s,al)=>{const n=s.p.length-3,x=s.p[n],y=s.p[n+1],r=s.w*1.5;const D=(R,col,a)=>{c.globalAlpha=a*al;c.fillStyle=col;c.beginPath();c.arc(x,y,R,0,7);c.fill()};if(s.n){D(r*1.35,s.c,1);D(r*.4,'#fff',1)}else D(r,s.c,1);c.globalAlpha=1};
 let act=null,erAt=null;
 const drawLive=()=>{lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,live.width,live.height);if(!L)return;to(lx,L);
   if(laser.s.length){let a=1;if(laser.up){const over=now()-laser.up-S.laser.t*1000;if(over>0)a=1-over/200}if(a<=0)laser.s=[];else for(const s of laser.s)s.mode==='dot'?dot(lx,s,a):drawS(lx,s,a)}
@@ -352,19 +360,22 @@ let wheelT;stage.addEventListener('wheel',e=>{if(!doc||shown<0)return;e.preventD
 const tch=new Map();let penOn=false,penAt=-1e9,many=0,okAll=true,fing=null,two=null;
 stage.addEventListener('pointerdown',e=>{e.preventDefault();closePops();try{stage.setPointerCapture(e.pointerId)}catch{}
   if(e.pointerType==='touch'){if(!tch.size){many=0;okAll=true}const bad=penOn||now()-penAt<450||Math.max(e.width||0,e.height||0)>90;tch.set(e.pointerId,{x:e.clientX,y:e.clientY,nx:e.clientX,ny:e.clientY,t:now(),bad});many=Math.max(many,tch.size);if(bad)okAll=false;
-    if(!bad&&tch.size===2&&!S.zlock&&now()-penAt>800&&doc&&shown>=0&&[...tch.values()].every(t=>!t.bad)){const[a,b]=[...tch.values()];if(fing!==null){fing=null;finish(true)}if(!pinch){const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top;two={d:Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny)),z:V.z,px:(mx-L.x)/L.s+L.ox,py:(my-L.y)/L.s+L.oy}}}
+    if(!bad&&tch.size===2&&!S.zlock&&now()-penAt>800&&doc&&shown>=0&&[...tch.values()].every(t=>!t.bad)){const[a,b]=[...tch.values()];if(fing!==null){fing=null;finish(true)}if(pinch&&pinch.one)pinch.one=null;{const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top;two={d:Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny)),z:V.z,px:(mx-L.x)/L.s+L.ox,py:(my-L.y)/L.s+L.oy}}}
     if(S.finger&&!bad){if(tch.size===1){fing=e.pointerId;start(e)}else if(fing!==null){fing=null;finish(true)}}return}
   if(e.button>0)return;if(e.pointerType==='pen'){penOn=true;okAll=false;for(const t of tch.values())t.bad=true;two=null;pinchEnd();if(fing!==null){fing=null;finish(true)}}
   document.body.classList.remove('peek');start(e)});
 stage.addEventListener('pointermove',e=>{const t=tch.get(e.pointerId);if(t){t.nx=e.clientX;t.ny=e.clientY;if(Math.hypot(t.nx-t.x,t.ny-t.y)>(many>1?26:18))t.moved=true;
+    if(tch.size===1&&!two&&!t.bad&&t.moved&&V.z>1&&!S.finger&&!S.zlock&&!penOn&&now()-penAt>600&&!pinch){pinch=pinchStart();pinch.one={x:t.nx,y:t.ny,ox:V.ox,oy:V.oy};okAll=false}
+    if(pinch&&pinch.one&&tch.size===1){V={z:V.z,ox:pinch.one.ox-(t.nx-pinch.one.x)/L.s,oy:pinch.one.oy-(t.ny-pinch.one.y)/L.s};pinch.dirty=true;wake();return}
     if(two&&tch.size===2){const[a,b]=[...tch.values()],d=Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny));if(!pinch&&(Math.abs(d-two.d)>16||a.moved||b.moved)){pinch=pinchStart();okAll=false}
       if(pinch){const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top,z=Math.max(1,Math.min(ZMAX,two.z*d/two.d)),n=layout(P(),{z,ox:0,oy:0});V={z,ox:two.px-(mx-n.x)/n.s,oy:two.py-(my-n.y)/n.s};pinch.dirty=true;wake()}return}}
   if(!act||act.id!==e.pointerId)return;let l=e.getCoalescedEvents?.();if(!l||!l.length)l=[e];if(act.er)l.forEach(erase);else if(act.s.mode==='dot'){act.s.p=[];add(e)}else l.forEach(add);wake()});
 const end=e=>{const c=e.type==='pointercancel';if(e.pointerType==='pen'){penOn=false;penAt=now()}if(act&&act.id===e.pointerId)finish(c&&e.pointerType==='touch');if(fing===e.pointerId)fing=null;
-  const t=tch.get(e.pointerId);if(!t)return;tch.delete(e.pointerId);if(tch.size<2){two=null;pinchEnd()}if(c||t.bad||t.moved||now()-t.t>(many>1?700:450))okAll=false;if(tch.size||!okAll)return;
+  const t=tch.get(e.pointerId);if(!t)return;tch.delete(e.pointerId);if(two||!tch.size){two=null;pinchEnd()}if(c||t.bad||t.moved||now()-t.t>(many>1?700:450))okAll=false;if(tch.size||!okAll)return;
   if(many===2){if(document.body.classList.contains('full'))document.body.classList.toggle('peek')}
   else if(many===1&&!S.finger){if(document.body.classList.contains('peek')){document.body.classList.remove('peek');return}const x=(e.clientX-stage.getBoundingClientRect().left)/stage.clientWidth;if(x>=.6)go(cur+1);else if(x<=.3)go(cur-1);else if(document.body.classList.contains('full'))document.body.classList.add('peek');else if(x>=.5)go(cur+1)}};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+for(const n of['touchend','touchcancel'])addEventListener(n,e=>{if(!e.touches.length)setTimeout(()=>{if(tch.size||penOn){tch.clear();penOn=false;two=null;pinchEnd()}},60)},{capture:true,passive:true});
 for(const n of['touchstart','touchmove','touchend'])stage.addEventListener(n,e=>e.cancelable&&e.preventDefault(),{passive:false});
 for(const n of['gesturestart','dblclick','contextmenu','selectstart'])document.addEventListener(n,e=>e.preventDefault());
 
@@ -390,7 +401,9 @@ const installed=matchMedia('(display-mode: standalone),(display-mode: fullscreen
 const fullUi=on=>{$('fullB').ariaLabel=on?'Leave full screen':'Full screen';$('fullB').innerHTML='<svg><use href="#i-'+(on?'min':'full')+'"/></svg>'};
 const setFull=on=>{closePops();const b=document.body,r=document.documentElement;b.classList.toggle('full',on);b.classList.remove('peek');fullUi(on);
   if(!installed)try{if(on){const p=(r.requestFullscreen||r.webkitRequestFullscreen)?.call(r);p?.catch?.(()=>{})}else if(document.fullscreenElement||document.webkitFullscreenElement){const p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);p?.catch?.(()=>{})}}catch{}
-  if(on)toast('Tap the middle of the page to show the tools',2600)};
+  if(on)toast('Tap the middle for the tools. The round button leaves full screen.',2600)};
+document.documentElement.classList.toggle('inst',installed);$('outB').onclick=()=>setFull(false);
+const uio=new ResizeObserver(()=>{const h=$('ui').offsetHeight;if(h)document.documentElement.style.setProperty('--uih',h+'px')});uio.observe($('ui'));
 $('fullB').onclick=()=>setFull(!document.body.classList.contains('full'));
 addEventListener('keydown',e=>{if(!$('home').hidden||/INPUT|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;const z=e.key.toLowerCase();if(['ArrowRight','PageDown',' '].includes(e.key)&&e.target.tagName!=='BUTTON'){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Escape')document.body.classList.contains('full')?setFull(false):closePops();else if((e.metaKey||e.ctrlKey)&&z==='z'){e.preventDefault();e.shiftKey?step(redo,undo,'r'):step(undo,redo,'u')}else if((e.metaKey||e.ctrlKey)&&'=+-0'.includes(e.key)){e.preventDefault();zoomTo(e.key==='0'?1:e.key==='-'?V.z/1.25:V.z*1.25)}});
 
@@ -460,22 +473,25 @@ let rec=null,clip=null;/* a new canvas for every recording: Safari does not reli
 let rc=null,rx=null;
 const compose=()=>{if(shown<0||!rx)return;for(const c of[base,ink,live])rx.drawImage(c,0,0,rc.width,rc.height)};
 const mmss=s=>fa(String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0'));
+const DEAD='The microphone gives no sound. A phone call may be using it. End the call, or turn Sound off, then record again.';
 let starting=false;
 const recStart=async()=>{if(starting||rec)return;starting=true;try{await recGo()}finally{starting=false;recUi()}};
 const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('This browser cannot record video. Update iPadOS and Safari.',6000);return}
   hideClip();let mic=null;if(S.mic){await save();try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}})}catch(e){toast('No microphone. If you have just allowed it, press Record again. Otherwise allow it in Settings, or turn Sound off.',9000);return}}
-  paint();if(L.w<2)return;const zs=L.s;lock=L.pw/L.ph;const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,zs/one.s),ox:L.ox,oy:L.oy};paint();
+  paint();if(L.w<2){mic?.getTracks().forEach(t=>t.stop());return}
+  if(mic){const t=mic.getAudioTracks()[0];if(t.muted)await new Promise(r=>{t.onunmute=r;setTimeout(r,1200)});if(t.muted||t.readyState==='ended'){mic.getTracks().forEach(t=>t.stop());toast(DEAD,12000);return}}
+  const zs=L.s;lock=L.pw/L.ph;const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,zs/one.s),ox:L.ox,oy:L.oy};paint();
   const z=1920/Math.max(L.pw,L.ph),ev=v=>Math.round(v/2)*2;rc=document.createElement('canvas');rc.style.cssText='position:fixed;left:-9999px;top:0;width:16px;height:9px';document.body.append(rc);rc.width=ev(L.pw*z);rc.height=ev(L.ph*z);rx=rc.getContext('2d',{alpha:false});compose();
   const st=rc.captureStream(30);mic?.getAudioTracks().forEach(t=>st.addTrack(t));
   const type=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
   let m;try{m=new MediaRecorder(st,{...(type&&{mimeType:type}),videoBitsPerSecond:8e6,audioBitsPerSecond:16e4})}catch{mic?.getTracks().forEach(t=>t.stop());unlock();toast('Recording did not start.');return}
   const parts=[],me=rec={m,ms:0,t:now()};let done=false;m.ondataavailable=e=>e.data.size&&parts.push(e.data);
-  const end=async()=>{if(done)return;done=true;clearInterval(me.iv);clearTimeout(me.late);st.getTracks().forEach(t=>t.stop());mic?.getTracks().forEach(t=>t.stop());me.lock?.release?.().catch(()=>{});rec=null;unlock();recUi();if(document.body.classList.contains('full'))document.body.classList.add('peek');
-    if(!parts.length){toast('Nothing was recorded.');return}const ty=(m.mimeType||type||'video/mp4').split(';')[0],b=new Blob(parts,{type:ty}),d=new Date(),v={id:uid(),at:+d,name:doc.name+' '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0'),ext:ty.includes('webm')?'webm':'mp4',blob:b};showClip(v);try{await put('rec',v)}catch{toast('No room to keep the video here. Save it to Photos now.',7000)}};
+  const end=async()=>{if(done)return;done=true;clearInterval(me.iv);clearTimeout(me.late);clearTimeout(me.dog);st.getTracks().forEach(t=>t.stop());mic?.getTracks().forEach(t=>t.stop());me.lock?.release?.().catch(()=>{});rec=null;unlock();recUi();if(document.body.classList.contains('full'))document.body.classList.add('peek');
+    if(!parts.length){toast(mic?DEAD:'Nothing was recorded.',12000);return}$('toast').hidden=true;const ty=(m.mimeType||type||'video/mp4').split(';')[0],b=new Blob(parts,{type:ty}),d=new Date(),v={id:uid(),at:+d,name:doc.name+' '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0'),ext:ty.includes('webm')?'webm':'mp4',blob:b};showClip(v);try{await put('rec',v)}catch{toast('No room to keep the video here. Save it to Photos now.',7000)}};
   me.end=end;m.onstop=end;m.onerror=()=>{toast('Recording stopped with an error.');stopRec()};
-  m.start(1000);me.iv=setInterval(recUi,250);navigator.wakeLock?.request('screen').then(l=>rec===me?me.lock=l:l.release()).catch(()=>{});recUi();wake();const lb=mic?.getAudioTracks()[0]?.label;toast(lb?'Recording. Microphone: '+lb:'Recording without sound.',2500)};
+  m.start(1000);if(mic){me.dog=setTimeout(()=>{if(rec===me&&!parts.length&&mic.getAudioTracks()[0]?.muted&&m.state==='recording'){me.late=setTimeout(me.end,1500);try{m.stop()}catch{}}},6000);mic.getAudioTracks()[0].onmute=()=>rec===me&&toast('The microphone was cut off. A phone call may be using it.',9000)}me.iv=setInterval(recUi,250);navigator.wakeLock?.request('screen').then(l=>rec===me?me.lock=l:l.release()).catch(()=>{});recUi();wake();const lb=mic?.getAudioTracks()[0]?.label;toast(lb?'Recording. Microphone: '+lb:'Recording without sound.',2500)};
 /* if the browser never reports the end, finish with what there is */
-const stopRec=()=>{const me=rec;if(!me)return;me.late??=setTimeout(me.end,3000);try{me.m.state!=='inactive'?me.m.stop():me.end()}catch{me.end()}};
+const stopRec=()=>{const me=rec;if(!me)return;if(!me.late){me.late=setTimeout(me.end,15000);toast('Finishing the video…',15000)}try{me.m.state!=='inactive'?me.m.stop():me.end()}catch{me.end()}};
 const unlock=()=>{const zs=L?.s;lock=0;if(rc){rc.remove();rc.width=0;rc=rx=null}if(doc&&shown>=0&&zs){const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,Math.min(ZMAX,zs/one.s)),ox:V.ox,oy:V.oy};if(V.z<1.04)V={z:1,ox:0,oy:0};paint()}};
 const showClip=v=>{hideClip();clip={...v,b:v.blob,u:URL.createObjectURL(v.blob)};$('vid').src=clip.u;$('vInfo').textContent=(v.blob.size/1048576).toFixed(1)+' MB';$('clip').hidden=false};
 const hideClip=()=>{if($('clip').hidden)return;$('clip').hidden=true;$('vid').pause();$('vid').removeAttribute('src');$('vid').load();if(clip)URL.revokeObjectURL(clip.u);clip=null};

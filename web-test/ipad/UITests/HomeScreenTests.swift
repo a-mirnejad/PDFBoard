@@ -1,0 +1,114 @@
+import XCTest
+
+/// Installs the web app on the simulator's Home Screen the way a person does, then uses it with real touches.
+final class HomeScreenTests: XCTestCase {
+    let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+
+    func shot(_ name: String) {
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/ipad/\(name).png"))
+    }
+
+    func note(_ text: String) {
+        print("NOTE " + text)
+    }
+
+    func dump(_ app: XCUIApplication, _ name: String) {
+        shot(name)
+        try? app.debugDescription.write(toFile: "/tmp/ipad/\(name).txt", atomically: true, encoding: .utf8)
+    }
+
+    func press(_ app: XCUIApplication, _ labels: [String], wait: TimeInterval = 8) -> Bool {
+        let any = NSPredicate(format: "label IN %@ OR identifier IN %@", labels, labels)
+        let found = app.descendants(matching: .any).matching(any)
+        guard found.firstMatch.waitForExistence(timeout: wait) else { return false }
+        for i in 0..<found.count where found.element(boundBy: i).isHittable {
+            found.element(boundBy: i).tap()
+            return true
+        }
+        found.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        return true
+    }
+
+    func testInstalledApp() {
+        continueAfterFailure = true
+        XCUIDevice.shared.orientation = .landscapeLeft
+        XCUIDevice.shared.system.open(URL(string: "http://localhost:8200/")!)
+        sleep(8)
+        _ = press(safari, ["Continue", "Not Now"], wait: 2)
+        shot("01-safari")
+        if !press(safari, ["ShareButton", "Share"]) { dump(safari, "fail-share"); XCTFail("share"); return }
+        sleep(3)
+        if !press(safari, ["Add to Home Screen"], wait: 4) {
+            _ = press(safari, ["More", "View More"], wait: 3)
+            sleep(2)
+            if !press(safari, ["Add to Home Screen"], wait: 4) {
+                safari.swipeUp()
+                if !press(safari, ["Add to Home Screen"], wait: 4) { dump(safari, "fail-add"); XCTFail("add"); return }
+            }
+        }
+        sleep(3)
+        shot("02-add")
+        if !press(safari, ["Add"]) && !press(board, ["Add"], wait: 3) { dump(safari, "fail-add2"); XCTFail("add2"); return }
+        sleep(4)
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        shot("03-home")
+        let icon = board.icons["PDF Board"]
+        if !icon.waitForExistence(timeout: 8) { board.swipeLeft(); sleep(2) }
+        guard icon.exists else { dump(board, "fail-icon"); XCTFail("icon"); return }
+        icon.tap()
+        sleep(7)
+        shot("04-start")
+
+        // Touches go through the screen itself.
+        let web = XCUIApplication(bundleIdentifier: "com.apple.webapp")
+        let app = web.state == .runningForeground ? web : board
+        note("web app process: \(web.state.rawValue)")
+        dump(app, "05-tree")
+        func at(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
+            app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
+        }
+        XCTAssert(press(app, ["Guide"]), "Guide")
+        sleep(3)
+        shot("06-guide")
+        at(0.8, 0.6).tap(); sleep(1)
+        shot("07-after-right-tap")
+        XCTAssert(press(app, ["Full screen"]), "Full screen")
+        sleep(5)
+        shot("08-full")
+        at(0.45, 0.6).tap(); sleep(1)
+        shot("09-full-middle-tap")
+        at(0.45, 0.7).tap(); sleep(1)
+        shot("10-full-tools-gone")
+        XCTAssert(press(app, ["Leave full screen"]), "Leave full screen")
+        sleep(1)
+        shot("11-left-full")
+        for _ in 0..<4 { _ = press(app, ["Zoom in"]) }
+        sleep(1)
+        shot("12-zoomed")
+        at(0.6, 0.8).press(forDuration: 0.05, thenDragTo: at(0.3, 0.4)); sleep(1)
+        shot("13-moved")
+        app.windows.firstMatch.pinch(withScale: 0.4, velocity: -1); sleep(1)
+        shot("14-pinched")
+        _ = press(app, ["Fit the page"])
+        _ = press(app, ["Sound on"], wait: 3)
+        for round in 1...2 {
+            XCTAssert(press(app, ["Record"]), "Record \(round)")
+            sleep(6)
+            shot("15-recording-\(round)")
+            _ = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Stop'")).firstMatch.waitForExistence(timeout: 3)
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Stop'")).firstMatch.tap()
+            sleep(5)
+            shot("16-recorded-\(round)")
+        }
+        XCTAssert(press(app, ["Save to Photos"]), "Save")
+        sleep(4)
+        dump(app, "17-share")
+        if !press(app, ["Save Video"], wait: 5) { _ = press(board, ["Save Video"], wait: 3) }
+        sleep(3)
+        _ = press(board, ["Allow", "OK", "Allow Full Access"], wait: 3)
+        sleep(2)
+        shot("18-saved")
+    }
+}

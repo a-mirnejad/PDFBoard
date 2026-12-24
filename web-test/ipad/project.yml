@@ -1,0 +1,12 @@
+name: WebAppTest
+options: { bundleIdPrefix: com.example.webapptest, deploymentTarget: { iOS: "18.0" } }
+targets:
+  Host: { type: application, platform: iOS, sources: [Host], settings: { GENERATE_INFOPLIST_FILE: YES, TARGETED_DEVICE_FAMILY: 2 } }
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings: { GENERATE_INFOPLIST_FILE: YES, TARGETED_DEVICE_FAMILY: 2 }
+    dependencies: [{ target: Host }]
+schemes:
+  UITests: { build: { targets: { Host: all, UITests: [test] } }, test: { targets: [UITests] } }

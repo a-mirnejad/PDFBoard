@@ -1,0 +1,25 @@
+# Adds the web app to the Home Screen of an iPad simulator and uses it with real touches. Started by hand.
+name: Web app on an iPad
+on:
+  workflow_dispatch:
+permissions:
+  contents: write # only for the ipad-results branch
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/ipad && brew install xcodegen >/dev/null 2>&1
+          python3 web-test/serve.py "$PWD/web" > /tmp/ipad/page.log 2>&1 &
+          cd web-test/ipad && xcodegen >/dev/null
+          DEVICE=$(xcrun simctl list devices available | grep -E "iPad.*11" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl list devices available | grep $DEVICE; xcodebuild -version | head -1
+          xcrun simctl boot $DEVICE; xcrun simctl bootstatus $DEVICE >/dev/null
+          xcrun simctl ui $DEVICE appearance dark
+          xcodebuild test -project WebAppTest.xcodeproj -scheme UITests -destination id=$DEVICE CODE_SIGNING_ALLOWED=NO > /tmp/ipad/xcode.log 2>&1 || true
+          grep -E "NOTE|error:|passed|failed" /tmp/ipad/xcode.log | head -40
+          cd /tmp/ipad && for f in *.png; do sips -Z 1400 "$f" >/dev/null; done
+          git init -q -b ipad-results && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "iPad results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ipad-results
