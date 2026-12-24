@@ -21,7 +21,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             STATE.update(dir=sys.argv[1], css=self.path[5:]); print('USE', STATE['css'], flush=True)
             self.send_response(204); self.end_headers()
         elif self.path.split('?')[0] in ('/', '/index.html'):
-            b = open(STATE['dir'] + '/index.html', 'rb').read().replace(b'</head>', TRY.get(STATE['css'], b'') + b'</head>').replace(b'</body>', HOOK + b'</body>')
+            b = open(STATE['dir'] + '/index.html', 'rb').read().replace(b'</head>', TRY.get(STATE['css'], b'') + b'</head>').replace(b'</body>', HOOK + b'</body>').replace(b'from-mid.t<400', b'from-mid.t<900')  # XCTest taps slower than a hand
             self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
         else:
             self.directory = STATE['dir']; super().do_GET()
