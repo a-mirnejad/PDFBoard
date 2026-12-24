@@ -23,7 +23,7 @@ async def main():
         await ev('pointerup','touch',1,cx_-80*f,cy);await ev('pointerup','touch',2,cx_+80*f,cy)
     shot=lambda n:g.screenshot(path=n+'.png')
     await g.goto('http://127.0.0.1:8123/');await W(1500);await shot('h0');print('start',await st())
-    await g.set_input_files('#fileI','t.pdf');await W(1500);print('opened',await st())
+    await g.set_input_files('#fileI','t.pdf');await W(1500);print('opened',await st(),await g.inner_text('#toast'))
     await g.click('[data-t=pen]');await pen(500,400);await pen(480,300)
     await W(1300);await pinch(2.5);await W(700);print('pinched ~2.5',await st());await shot('h1')
     await pen(600,500);print('stroke at zoom',await st());await W(600)

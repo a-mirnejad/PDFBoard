@@ -192,9 +192,11 @@ const keep=()=>{try{localStorage.setItem('pdfboard',JSON.stringify(S))}catch{}};
 let idb=null; const mem={docs:new Map(),src:new Map(),rec:new Map()};
 const openDb=()=>new Promise(r=>{try{const q=indexedDB.open('pdfboard',2);q.onupgradeneeded=()=>{for(const n of['docs','src','rec'])if(!q.result.objectStoreNames.contains(n))q.result.createObjectStore(n,{keyPath:'id'})};q.onsuccess=()=>{q.result.onversionchange=()=>q.result.close();r(q.result)};q.onerror=()=>r(null);q.onblocked=()=>toast('Close other tabs of PDF Board to finish the update.',9000)}catch{r(null)}});
 const run=(st,mode,f)=>new Promise((r,j)=>{const t=idb.transaction(st,mode),q=f(t.objectStore(st));t.oncomplete=()=>r(q.result);t.onerror=t.onabort=()=>j(t.error)});
-const put=(st,v)=>idb?run(st,'readwrite',s=>s.put(v)):(mem[st].set(v.id,v),Promise.resolve());
-const get=(st,id)=>idb?run(st,'readonly',s=>s.get(id)):Promise.resolve(mem[st].get(id));
-const all=st=>idb?run(st,'readonly',s=>s.getAll()):Promise.resolve([...mem[st].values()]);
+/* Safari's private windows cannot keep a Blob, only its bytes */
+const put=async(st,v)=>{if(!idb){mem[st].set(v.id,v);return}try{await run(st,'readwrite',s=>s.put(v))}catch(e){if(!v.blob||e?.name==='QuotaExceededError')throw e;const buf=await v.blob.arrayBuffer();await run(st,'readwrite',s=>s.put({...v,blob:null,buf,type:v.blob.type}))}};
+const whole=v=>v&&v.buf?{...v,blob:new Blob([v.buf],{type:v.type}),buf:null}:v;
+const get=(st,id)=>idb?run(st,'readonly',s=>s.get(id)).then(whole):Promise.resolve(mem[st].get(id));
+const all=st=>idb?run(st,'readonly',s=>s.getAll()).then(l=>l.map(whole)):Promise.resolve([...mem[st].values()]);
 const del=(st,id)=>idb?run(st,'readwrite',s=>s.delete(id)):(mem[st].delete(id),Promise.resolve());
 
 /* ---------- document ---------- */
