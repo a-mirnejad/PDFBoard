@@ -80,9 +80,12 @@ final class HomeScreenTests: XCTestCase {
         icon.tap()
         sleep(5)
         shot("03-upright")
-        XCUIDevice.shared.orientation = .portrait
-        sleep(1)
-        XCUIDevice.shared.orientation = .landscapeLeft
+        for _ in 0..<4 where board.frame.width < board.frame.height {
+            XCUIDevice.shared.orientation = .portrait
+            sleep(1)
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(3)
+        }
         sleep(4)
         shot("04-start")
         if ProcessInfo.processInfo.environment["TOP_ONLY"] != nil {
@@ -118,9 +121,14 @@ final class HomeScreenTests: XCTestCase {
         shot("06-guide")
         at(0.8, 0.6).tap(); sleep(1)
         shot("07-after-right-tap")
+        note("frame \(app.frame)")
         at(0.5, 0.6).doubleTap(); sleep(1)
         shot("07-double-tap")
-        at(0.5, 0.6).doubleTap(); sleep(1)
+        at(0.5, 0.6).doubleTap(); sleep(2)
+        let spot = at(0.5, 0.6)
+        spot.tap(); spot.tap(); sleep(2)
+        spot.press(forDuration: 0.01); spot.press(forDuration: 0.01); sleep(2)
+        app.windows.firstMatch.tap(withNumberOfTaps: 2, numberOfTouches: 1); sleep(2)
         XCTAssert(press(app, ["Full screen"]), "Full screen")
         sleep(5)
         shot("08-full")
