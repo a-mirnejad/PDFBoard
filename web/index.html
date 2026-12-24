@@ -359,7 +359,7 @@ let wheelT;stage.addEventListener('wheel',e=>{if(!doc||shown<0)return;e.preventD
 /* Pencil draws, fingers turn pages. Any touch that overlaps the pencil, comes just after it, or is palm-sized never counts. */
 const tch=new Map();let penOn=false,penAt=-1e9,many=0,okAll=true,fing=null,two=null;
 stage.addEventListener('pointerdown',e=>{e.preventDefault();closePops();try{stage.setPointerCapture(e.pointerId)}catch{}
-  if(e.pointerType==='touch'){if(!tch.size){many=0;okAll=true}const bad=penOn||now()-penAt<450||Math.max(e.width||0,e.height||0)>90;tch.set(e.pointerId,{x:e.clientX,y:e.clientY,nx:e.clientX,ny:e.clientY,t:now(),bad});many=Math.max(many,tch.size);if(bad)okAll=false;
+  if(e.pointerType==='touch'){if(!tch.size){many=0;okAll=true}const bad=penOn||now()-penAt<450||Math.max(e.width||0,e.height||0)>170;tch.set(e.pointerId,{x:e.clientX,y:e.clientY,nx:e.clientX,ny:e.clientY,t:now(),bad});many=Math.max(many,tch.size);if(bad)okAll=false;
     if(!bad&&tch.size===2&&!S.zlock&&now()-penAt>800&&doc&&shown>=0&&[...tch.values()].every(t=>!t.bad)){const[a,b]=[...tch.values()];if(fing!==null){fing=null;finish(true)}if(pinch&&pinch.one)pinch.one=null;{const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top;two={d:Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny)),z:V.z,px:(mx-L.x)/L.s+L.ox,py:(my-L.y)/L.s+L.oy}}}
     if(S.finger&&!bad){if(tch.size===1){fing=e.pointerId;start(e)}else if(fing!==null){fing=null;finish(true)}}return}
   if(e.button>0)return;if(e.pointerType==='pen'){penOn=true;okAll=false;for(const t of tch.values())t.bad=true;two=null;pinchEnd();if(fing!==null){fing=null;finish(true)}}

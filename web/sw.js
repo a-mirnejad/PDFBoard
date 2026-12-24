@@ -1,5 +1,5 @@
 // Keeps a copy of the app so it opens without internet. The page itself is asked for first, so updates show at once.
-const NAME = 'pdf-board-5';
+const NAME = 'pdf-board-6';
 const FILES = ['./', 'pdf.min.js', 'pdf.worker.min.js', 'pdf-lib.min.js', 'geist.woff2', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));

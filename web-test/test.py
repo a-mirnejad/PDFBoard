@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8123),functools.partial(H,directory=sys.argv[2] if len(sys.argv)>2 else 'app'));threading.Thread(target=srv.serve_forever,daemon=True).start()
-EV='''([type,pt,id,x,y])=>document.getElementById('stage').dispatchEvent(new PointerEvent(type,{pointerType:pt,pointerId:id,clientX:x,clientY:y,width:20,height:20,pressure:.5,bubbles:true,cancelable:true}))'''
+EV='''([type,pt,id,x,y])=>document.getElementById('stage').dispatchEvent(new PointerEvent(type,{pointerType:pt,pointerId:id,clientX:x,clientY:y,width:pt==='touch'?110:20,height:pt==='touch'?110:20,pressure:.5,bubbles:true,cancelable:true}))'''
 kind=sys.argv[1] if len(sys.argv)>1 else 'chromium'
 async def main():
   async with async_playwright() as p:
