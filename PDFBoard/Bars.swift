@@ -107,6 +107,18 @@ final class ToolBar: UIStackView {
         setCustomSpacing(8, after: record)
         left.widthAnchor.constraint(equalTo: right.widthAnchor).isActive = true
         record.layer.cornerRadius = 22
+        record.setContentCompressionResistancePriority(.required, for: .horizontal)
+        palette.setContentCompressionResistancePriority(.required, for: .horizontal)
+    }
+
+    /// Held upright, the iPad has no room for the page arrows; a tap on the page does the same.
+    override func layoutSubviews() {
+        let narrow = bounds.width < 900
+        if previousButton.isHidden != narrow {
+            previousButton.isHidden = narrow
+            nextButton.isHidden = narrow
+        }
+        super.layoutSubviews()
     }
 
     private static let list: [(Tool, String, String)] = [

@@ -649,7 +649,11 @@ final class MainViewController: UIViewController, BoardViewDelegate, UIDocumentP
     }
 
     /// A page worth looking at, for screenshots.
-    func showSample() {
+    func showSample(landscape: Bool, full: Bool) {
+        if landscape { view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) }
+        if full { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.setFull(true) } }
+        settings.tool = full ? .pen : .laser
+        change { _ in }
         var page = Page(width: 960, height: 640, paper: .grid)
         page.strokes = [
             Stroke(tool: .highlighter, color: "#FFD400", width: 26, neon: false, points: [InkPoint(x: 120, y: 130, m: 1), InkPoint(x: 520, y: 130, m: 1)]),

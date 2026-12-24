@@ -30,7 +30,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let arguments = ProcessInfo.processInfo.arguments
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [main] in
             if arguments.contains("-selftest") { Task { await main.runSelfTest() } }
-            if arguments.contains("-sample") { main.showSample() }
+            if arguments.contains("-sample") { main.showSample(landscape: !arguments.contains("-upright"), full: arguments.contains("-full")) }
         }
         #endif
     }
