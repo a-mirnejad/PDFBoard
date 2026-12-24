@@ -36,6 +36,10 @@ If the build stops, send back the full error text.
 | Hold the microphone button | A list of microphones, with AirPods if connected |
 | Pause, then resume | No gap, and the voice stays in step |
 
+## Web app
+
+`web/` is the same tool for a browser. It needs no Mac. Host the folder on any HTTPS address, open it in Safari on the iPad, then tap Share > Add to Home Screen. After that it opens like an app and works offline. Files and ink stay on that iPad.
+
 ## Where things are
 
 | File | Job |
@@ -52,4 +56,4 @@ If the build stops, send back the full error text.
 
 ## Licences
 
-The Geist typeface is under the SIL Open Font License; see `PDFBoard/Fonts/OFL.txt`.
+The Geist typeface is under the SIL Open Font License; see `PDFBoard/Fonts/OFL.txt`. The web app also uses pdf.js (Apache 2.0), pdf-lib (MIT) and Lucide icons (ISC).

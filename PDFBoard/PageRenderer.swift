@@ -26,7 +26,7 @@ final class PageRenderer {
             guard let name = page.source else { return nil }
             if let ready = open[name] { return ready }
             guard let file = CGPDFDocument(folder.appendingPathComponent(name) as CFURL) else { return nil }
-            if !file.isUnlocked { _ = file.unlockWithUserPassword("") }
+            if !file.isUnlocked { _ = file.unlockWithPassword("") }
             open[name] = file
             return file
         }

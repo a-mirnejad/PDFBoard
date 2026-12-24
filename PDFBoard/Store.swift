@@ -116,7 +116,7 @@ final class Store {
             try? files.removeItem(at: target)
             throw ImportError.unreadable
         }
-        if !pdf.isUnlocked && !pdf.unlockWithUserPassword("") {
+        if !pdf.isUnlocked && !pdf.unlockWithPassword("") {
             try? files.removeItem(at: target)
             throw ImportError.locked
         }
