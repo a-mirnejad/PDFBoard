@@ -1,6 +1,7 @@
 package io.github.a_mirnejad.pdfboard;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
@@ -168,6 +169,7 @@ public final class MainActivity extends Activity {
     }
 
     /** Before Android 13. Later versions use the callback set in onCreate; an app made for Android 16 is no longer asked here. */
+    @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         back();
