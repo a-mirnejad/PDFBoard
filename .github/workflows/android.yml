@@ -28,8 +28,7 @@ jobs:
           api-level: ${{ inputs.api }}
           target: google_apis
           arch: x86_64
-          cores: 4
-          ram-size: 4096M
+          ram-size: 3072M
           profile: ${{ inputs.profile }}
           disable-animations: true
           script: python3 -u android/test.py android/app/build/outputs/apk/debug/app-debug.apk web-test/t.pdf /tmp/out 2>&1 | tee /tmp/out/log.txt
