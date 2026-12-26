@@ -1,8 +1,10 @@
 # Makes a release: a signed APK, an AAB for Google Play, an unsigned IPA for sideloading, and the web app as a zip.
 # Needs two repository secrets: PDFBOARD_KEYSTORE_B64 (the signing key, base64) and PDFBOARD_KEY_PASSWORD.
 name: Release
+# Started by hand it only builds and checks the signature; nothing is published.
 on:
   push: { tags: ['v*'] }
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -20,12 +22,13 @@ jobs:
         run: |
           [ -n "$KEY" ] || { echo "The signing secrets are missing."; exit 1; }
           echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.jks"; export PDFBOARD_KEYSTORE="$RUNNER_TEMP/key.jks"
-          grep -q "versionName '${GITHUB_REF_NAME#v}'" android/app/build.gradle || { echo "The tag and versionName differ."; exit 1; }
+          VERSION=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
+          [ "$GITHUB_REF_TYPE" != tag ] || [ "$GITHUB_REF_NAME" = "v$VERSION" ] || { echo "The tag and versionName differ."; exit 1; }
           cd android && gradle --no-daemon -q assembleRelease bundleRelease; rm "$RUNNER_TEMP/key.jks"
           "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk
-          mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk ../out/PDFBoard-${GITHUB_REF_NAME#v}.apk
-          cp app/build/outputs/bundle/release/app-release.aab ../out/PDFBoard-${GITHUB_REF_NAME#v}-google-play.aab
-          cd ../web && zip -qr ../out/PDFBoard-web-${GITHUB_REF_NAME#v}.zip .
+          mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk ../out/PDFBoard-$VERSION.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../out/PDFBoard-$VERSION-google-play.aab
+          cd ../web && zip -qr ../out/PDFBoard-web-$VERSION.zip .
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out }
   ipad:
@@ -33,15 +36,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          VERSION=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
           xcodebuild -project PDFBoard.xcodeproj -target PDFBoard -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build | tail -2
-          mkdir -p Payload out && cp -R build/Release-iphoneos/PDFBoard.app Payload/ && zip -qr out/PDFBoard-${GITHUB_REF_NAME#v}-unsigned.ipa Payload
+          mkdir -p Payload out && cp -R build/Release-iphoneos/PDFBoard.app Payload/ && zip -qr out/PDFBoard-$VERSION-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with: { name: ipad, path: out }
   publish:
     needs: [android, ipad]
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with: { path: out, merge-multiple: true }
-      - run: cd out && sha256sum * > SHA256SUMS.txt && gh release create "$GITHUB_REF_NAME" * -R "$GITHUB_REPOSITORY" --title "PDF Board ${GITHUB_REF_NAME#v}" --generate-notes
+      - run: cd out && sha256sum * > SHA256SUMS.txt && { gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "PDF Board ${GITHUB_REF_NAME#v}" --generate-notes; } && gh release upload "$GITHUB_REF_NAME" * -R "$GITHUB_REPOSITORY" --clobber
         env: { GH_TOKEN: '${{ github.token }}' }
