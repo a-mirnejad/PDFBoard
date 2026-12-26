@@ -66,7 +66,11 @@ def box():
 # where the web view starts on the screen
 def place():
     p.js("window.__xy=null;addEventListener('pointerdown',e=>window.__xy=[e.clientX*devicePixelRatio,e.clientY*devicePixelRatio,e.pointerType,e.pressure,e.width,e.height],true)")
-place(); sh('input touchscreen tap 200 500'); time.sleep(1.5); xy = p.js('__xy'); p.left, p.top = 200 - xy[0], 500 - xy[1]; print('web view starts at', p.left, p.top, xy); time.sleep(1)
+place(); xy = None
+for _ in range(12):  # a slow emulator may still show a message of its own over the app
+    sh('input touchscreen tap 200 500'); time.sleep(2); xy = p.js('__xy')
+    if xy: break
+p.left, p.top = 200 - xy[0], 500 - xy[1]; print('web view starts at', p.left, p.top, xy); time.sleep(1)
 p.js("document.querySelector('[data-t=pen]').click()")
 g = box(); c0 = p.st()['cur']
 def pen(x0, y0, x1, y1, ms=400): a, b = box()(x0, y0), box()(x1, y1); sh(f'input stylus swipe {a[0]} {a[1]} {b[0]} {b[1]} {ms}')
