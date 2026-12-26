@@ -366,7 +366,7 @@ const pinchDraw=()=>{const p=P();pinch.dirty=false;L=layout(p,V);V={z:V.z,ox:L.o
   for(const c of[base,ink,live])if(c.width!==L.pw||c.height!==L.ph){c.width=L.pw;c.height=L.ph}
   rough(p,pinch.page);ix.setTransform(1,0,0,1,0,0);ix.clearRect(0,0,ink.width,ink.height);if(pinch.ink)ix.drawImage(pinch.ink,-L.ox*L.k,-L.oy*L.k,p.w*L.k,p.h*L.k);zoomUi()};
 /* pictures of the whole page and its ink, which follow the fingers without being drawn again */
-const pinchStart=()=>{finish(true);const p=P(),e=cache.get(p.id),src=e&&(e.ok?e:e.old);let ic=null;if(p.st.length){ic=document.createElement('canvas');const f=fit(p);ic.width=f.pw;ic.height=f.ph;const c=ic.getContext('2d');if(L.whole)c.drawImage(ink,0,0,f.pw,f.ph);else{c.setTransform(f.pw/p.w,0,0,f.pw/p.w,0,0);for(const s of p.st)drawS(c,s)}}return{page:src&&src.cv,ink:ic}};
+const pinchStart=()=>{for(const t of tch.values())t.used=true;finish(true);const p=P(),e=cache.get(p.id),src=e&&(e.ok?e:e.old);let ic=null;if(p.st.length){ic=document.createElement('canvas');const f=fit(p);ic.width=f.pw;ic.height=f.ph;const c=ic.getContext('2d');if(L.whole)c.drawImage(ink,0,0,f.pw,f.ph);else{c.setTransform(f.pw/p.w,0,0,f.pw/p.w,0,0);for(const s of p.st)drawS(c,s)}}return{page:src&&src.cv,ink:ic}};
 const pinchEnd=()=>{if(!pinch)return;if(pinch.ink)pinch.ink.width=0;pinch=null;if(V.z<1.04)V={z:1,ox:0,oy:0};paint();wake()};
 /* keeps the page point under (x, y) where it is */
 const zoomTo=(z,x,y)=>{if(!doc||shown<0||pinch)return;finish();const b=stage.getBoundingClientRect(),p=P();x??=b.left+b.width/2;y??=b.top+b.height/2;const px=(x-b.left-L.x)/L.s+L.ox,py=(y-b.top-L.y)/L.s+L.oy;z=Math.max(1,Math.min(ZMAX,z));if(z<1.04)z=1;const n=layout(p,{z,ox:0,oy:0});V={z,ox:px-(x-b.left-n.x)/n.s,oy:py-(y-b.top-n.y)/n.s};paint();wake()};
@@ -377,9 +377,9 @@ let wheelT;stage.addEventListener('wheel',e=>{if(!doc||shown<0)return;e.preventD
 let mid=null,midT;
 const midTap=(e,from)=>{const n=now();clearTimeout(midT);if(mid&&from-mid.t<400&&Math.hypot(e.clientX-mid.x,e.clientY-mid.y)<50&&!S.zlock){mid=null;V.z>1?zoomTo(1):zoomTo(2,e.clientX,e.clientY);return}
   mid={t:n,x:e.clientX,y:e.clientY};if(document.body.classList.contains('full'))midT=setTimeout(()=>!tch.size&&document.body.classList.contains('full')&&document.body.classList.add('peek'),410)};
-const tch=new Map();let penOn=false,penAt=-1e9,many=0,okAll=true,fing=null,two=null;
+const tch=new Map();let penOn=false,penAt=-1e9,many=0,okAll=true,fing=null,two=null,healT,tapAt=-1e9,penXY=[0,0];
 stage.addEventListener('pointerdown',e=>{e.preventDefault();closePops();try{stage.setPointerCapture(e.pointerId)}catch{}
-  if(e.pointerType==='touch'){if(!tch.size){many=0;okAll=true}const bad=penOn||now()-penAt<450||Math.max(e.width||0,e.height||0)>170;tch.set(e.pointerId,{x:e.clientX,y:e.clientY,nx:e.clientX,ny:e.clientY,t:now(),bad});many=Math.max(many,tch.size);if(bad)okAll=false;
+  if(e.pointerType==='touch'){if(!tch.size){many=0;okAll=true}clearTimeout(healT);const bad=penOn||now()-penAt<350&&Math.hypot(e.clientX-penXY[0],e.clientY-penXY[1])<240||Math.max(e.width||0,e.height||0)>170;tch.set(e.pointerId,{x:e.clientX,y:e.clientY,nx:e.clientX,ny:e.clientY,t:now(),bad});many=Math.max(many,tch.size);if(bad)okAll=false;
     if(!bad&&tch.size===2&&!S.zlock&&now()-penAt>800&&doc&&shown>=0&&[...tch.values()].every(t=>!t.bad)){const[a,b]=[...tch.values()];if(fing!==null){fing=null;finish(true)}if(pinch&&pinch.one)pinch.one=null;{const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top;two={d:Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny)),z:V.z,px:(mx-L.x)/L.s+L.ox,py:(my-L.y)/L.s+L.oy}}}
     if(S.finger&&!bad){if(tch.size===1){fing=e.pointerId;start(e)}else if(fing!==null){fing=null;finish(true)}}return}
   if(e.button>0)return;if(e.pointerType==='pen'){if(penOn&&act&&act.id!==e.pointerId&&e.timeStamp-act.ts<80)return;if(S.finger){S.finger=false;keep();moreUi();toast('Pencil in use: fingers no longer draw.')}penOn=true;okAll=false;for(const t of tch.values())t.bad=true;two=null;pinchEnd();if(fing!==null){fing=null;finish(true)}}
@@ -390,14 +390,17 @@ stage.addEventListener('pointermove',e=>{const t=tch.get(e.pointerId);if(t){t.nx
     if(two&&tch.size===2){const[a,b]=[...tch.values()],d=Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny));if(!pinch&&(Math.abs(d-two.d)>16||a.moved||b.moved)){pinch=pinchStart();okAll=false}
       if(pinch){const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top,z=Math.max(1,Math.min(ZMAX,two.z*d/two.d)),n=layout(P(),{z,ox:0,oy:0});V={z,ox:two.px-(mx-n.x)/n.s,oy:two.py-(my-n.y)/n.s};pinch.dirty=true;wake()}return}}
   if(!act||act.id!==e.pointerId)return;let l=e.getCoalescedEvents?.();if(!l||!l.length)l=[e];if(act.er)l.forEach(erase);else if(act.s.mode==='dot'){act.s.p=[];add(e)}else l.forEach(add);wake()});
-const end=e=>{const c=e.type==='pointercancel';if(e.pointerType==='pen'){penOn=false;penAt=now()}if(act&&act.id===e.pointerId)finish(c&&e.pointerType==='touch');if(fing===e.pointerId)fing=null;
+const end=e=>{const c=e.type==='pointercancel';if(e.pointerType==='pen'){penOn=false;penAt=now();penXY=[e.clientX,e.clientY]}if(act&&act.id===e.pointerId)finish(c&&e.pointerType==='touch');if(fing===e.pointerId)fing=null;
   const t=tch.get(e.pointerId);if(!t)return;tch.delete(e.pointerId);
   if(!c&&!t.bad&&many===1&&V.z===1&&!pinch&&document.body.classList.contains('full')){const dx=e.clientX-t.x,dy=e.clientY-t.y;if(dy<-80&&Math.abs(dx)<-dy*.6&&t.y>innerHeight*.5&&now()-t.t<900){okAll=false;setFull(false);return}}
-  if(two||!tch.size){two=null;pinchEnd()}if(c||t.bad||t.moved||now()-t.t>(many>1?700:450))okAll=false;if(tch.size||!okAll)return;
-  if(many===2){if(document.body.classList.contains('full'))document.body.classList.toggle('peek')}
-  else if(many===1&&!S.finger){if(document.body.classList.contains('peek')){document.body.classList.remove('peek');return}const q=sheet.getBoundingClientRect(),x=(e.clientX-q.left)/q.width;if(x>=2/3)go(cur+1);else if(x<=1/3)go(cur-1);else midTap(e,t.t)}};
+  if(two||!tch.size){two=null;pinchEnd()}
+  /* a tap: not the palm, short, in one place, not part of a pinch. A resting palm or a second finger elsewhere does not matter. */
+  if(c||t.bad||t.moved||t.used||S.finger||now()-t.t>450)return;
+  if(Math.abs(t.t-tapAt)<45)return; /* fingers that land together are one tap */
+  tapAt=t.t;if(document.body.classList.contains('peek')){document.body.classList.remove('peek');return}
+  const q=sheet.getBoundingClientRect(),x=(e.clientX-q.left)/q.width;if(x>=2/3)go(cur+1);else if(x<=1/3)go(cur-1);else midTap(e,t.t)};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
-for(const n of['touchend','touchcancel'])addEventListener(n,e=>{if(!e.touches.length)setTimeout(()=>{if(tch.size||penOn){tch.clear();penOn=false;two=null;pinchEnd()}},60)},{capture:true,passive:true});
+for(const n of['touchend','touchcancel'])addEventListener(n,e=>{if(!e.touches.length)clearTimeout(healT),healT=setTimeout(()=>{if(tch.size||penOn){tch.clear();penOn=false;two=null;pinchEnd()}},60)},{capture:true,passive:true});
 for(const n of['touchstart','touchmove','touchend'])stage.addEventListener(n,e=>e.cancelable&&e.preventDefault(),{passive:false});
 for(const n of['gesturestart','dblclick','contextmenu','selectstart'])document.addEventListener(n,e=>e.preventDefault());
 
