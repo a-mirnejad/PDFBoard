@@ -524,16 +524,16 @@ const DEAD='The microphone gives no sound. A phone call may be using it. End the
 const ANDROID=/Android/.test(navigator.userAgent);
 const FORMATS=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01F,mp4a.40.2',...(ANDROID?['video/mp4;codecs=avc1.640028,opus','video/mp4;codecs=avc1.42E01F,opus','video/webm;codecs=h264,opus','video/webm;codecs=vp8,opus']:['video/mp4']),'video/webm;codecs=vp9,opus','video/webm'];
 /* Some Android devices say yes to a format and then write nothing. So each is tried once for half a second; the answer is remembered. */
-const format=async()=>{const can=FORMATS.filter(t=>MediaRecorder.isTypeSupported(t));if(!ANDROID)return can[0]||'';if(S.codec?.ua===navigator.userAgent)return S.codec.t;
-  toast('Getting the recorder ready…',9000);for(const t of can){const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d',{alpha:false});let size=0,bad=false;
-    try{const st=c.captureStream(30),m=new MediaRecorder(st,{mimeType:t,videoBitsPerSecond:4e6});await new Promise(r=>{const stop=setTimeout(r,3500);m.ondataavailable=e=>size+=e.data.size;m.onerror=()=>{bad=true;r()};m.onstop=()=>{clearTimeout(stop);r()};m.start();let n=0;const iv=setInterval(()=>{x.fillStyle=n%2?'#fff':'#17181c';x.fillRect(0,0,1280,720);x.fillStyle='#ff4f2e';for(let i=0;i<40;i++)x.fillRect(Math.random()*1200,Math.random()*700,60,8);if(++n>10){clearInterval(iv);try{m.stop()}catch{r()}}},50)});st.getTracks().forEach(t=>t.stop())}catch{bad=true}c.width=0;
-    if(!bad&&size>4000){S.codec={ua:navigator.userAgent,t};keep();return t}}return can.at?.(-1)||''};
+const probes=[];const format=async()=>{const can=FORMATS.filter(t=>MediaRecorder.isTypeSupported(t));if(!ANDROID)return can[0]||'';if(S.codec?.ua===navigator.userAgent)return S.codec.t;
+  toast('Getting the recorder ready…',9000);for(const t of can){const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d',{alpha:false});let size=0,bad='',t0=now();
+    try{const st=c.captureStream(30),m=new MediaRecorder(st,{mimeType:t,videoBitsPerSecond:4e6});await new Promise(r=>{const stop=setTimeout(()=>{bad='late';r()},6000);m.ondataavailable=e=>size+=e.data.size;m.onerror=e=>{bad='error '+(e.error?.name||'');r()};m.onstop=()=>{clearTimeout(stop);r()};m.start();let n=0;const iv=setInterval(()=>{x.fillStyle=n%2?'#fff':'#17181c';x.fillRect(0,0,1280,720);x.fillStyle='#ff4f2e';for(let i=0;i<40;i++)x.fillRect(Math.random()*1200,Math.random()*700,60,8);if(++n>10){clearInterval(iv);try{m.stop()}catch{r()}}},50)});st.getTracks().forEach(t=>t.stop())}catch(e){bad=e.name}c.width=0;probes.push([t,size,bad,Math.round(now()-t0)]);
+    if(!bad&&size>1500){S.codec={ua:navigator.userAgent,t};keep();return t}}return can.find(t=>/vp8/.test(t))||can[can.length-1]||''};
 let starting=false;
 const recStart=async()=>{if(starting||rec)return;starting=true;try{await recGo()}finally{starting=false;recUi()}};
 const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('This browser cannot record video. Update it and the system, then try again.',6000);return}
   hideClip();const type=await format();let mic=null;if(S.mic){await save();try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}})}catch(e){toast('No microphone. If you have just allowed it, press Record again. Otherwise allow it in Settings, or turn Sound off.',9000);return}}
   paint();if(L.w<2){mic?.getTracks().forEach(t=>t.stop());return}
-  if(mic){const t=mic.getAudioTracks()[0];if(t.muted)await new Promise(r=>{t.onunmute=r;setTimeout(r,1200)});if(t.muted||t.readyState==='ended'){mic.getTracks().forEach(t=>t.stop());toast(DEAD,12000);return}}
+  if(mic){const t=mic.getAudioTracks()[0];if(t.muted)await new Promise(r=>{t.onunmute=r;setTimeout(r,ANDROID?5000:1200)});if(t.muted||t.readyState==='ended'){mic.getTracks().forEach(t=>t.stop());toast(DEAD,12000);return}}
   const zs=L.s;lock=L.pw/L.ph;const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,zs/one.s),ox:L.ox,oy:L.oy};paint();
   /* without a hardware encoder a phone cannot keep up with full HD */
   const z=(ANDROID&&!/avc1|h264/.test(type)?1280:1920)/Math.max(L.pw,L.ph),ev=v=>Math.round(v/2)*2;rc=document.createElement('canvas');rc.style.cssText='position:fixed;left:-9999px;top:0;width:16px;height:9px';document.body.append(rc);rc.width=ev(L.pw*z);rc.height=ev(L.ph*z);rx=rc.getContext('2d',{alpha:false});compose();
@@ -568,7 +568,7 @@ window.boardPencil=()=>{if(S.tool==='er')S.tool=lastTool;else{lastTool=S.tool;S.
 /* ---------- boot ---------- */
 const booted=(async()=>{bars();optsUi();moreUi();undoUi();document.fonts.load('600 20px Geist').catch(()=>{});idb=await openDb();if(!idb)$('storeNote').textContent='This browser blocks storage, so everything is lost when the page closes. Export your work as PDF.';
   await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);let L=[];try{L=(await all('docs')).sort((a,b)=>b.at-a.at)}catch{}let id;try{id=sessionStorage.getItem('open')}catch{}const d=id&&L.find(x=>x.id===id);if(d)await setDoc(d);else await listDocs()})();
-window.__t={get s(){return{home:!$('home').hidden,z:+V.z.toFixed(2),rec:!!rec,cur,shown,n:doc?.pages.length,st:doc?.pages[shown]?.st.length,laser:laser.s.length,tool:S.tool}},exportPdf,get clip(){return clip}};
+window.__t={probes,get s(){return{home:!$('home').hidden,z:+V.z.toFixed(2),rec:!!rec,cur,shown,n:doc?.pages.length,st:doc?.pages[shown]?.st.length,laser:laser.s.length,tool:S.tool}},exportPdf,get clip(){return clip}};
 }
 </script>
 </body>

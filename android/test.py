@@ -37,7 +37,7 @@ class Page:
 def shot(n): open(f'{OUT}/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p', raw=True))
 
 print(adb('install', '-r', APK)); print('Android', sh('getprop ro.build.version.release'), sh('wm size'), sh('wm density')); print(sh('dumpsys webviewupdate | grep -i "current webview"'))
-sh('pm grant ' + ID + ' android.permission.RECORD_AUDIO'); sh('settings put system accelerometer_rotation 0'); sh('settings put secure immersive_mode_confirmations confirmed')
+sh('pm grant ' + ID + ' android.permission.RECORD_AUDIO'); sh('wm size 1280x800'); sh('wm density 160'); sh('settings put system accelerometer_rotation 0'); sh('settings put secure immersive_mode_confirmations confirmed')
 adb('push', PDF, '/sdcard/Download/lesson.pdf'); print(sh('content call --method scan_volume --uri content://media --arg external_primary')); time.sleep(3)
 row = re.search(r'_id=(\d+)', sh("content query --uri content://media/external/file --projection _id:_display_name --where \"_display_name='lesson.pdf'\""))
 sh('am start -W -n ' + ACT); p = Page(); time.sleep(4)
@@ -55,7 +55,7 @@ def box():
 # where the web view starts on the screen
 def place():
     p.js("window.__xy=null;addEventListener('pointerdown',e=>window.__xy=[e.clientX*devicePixelRatio,e.clientY*devicePixelRatio,e.pointerType,e.pressure,e.width,e.height],true)")
-place(); sh('input touchscreen tap 700 700'); time.sleep(1); xy = p.js('__xy'); p.left, p.top = 700 - xy[0], 700 - xy[1]; print('web view starts at', p.left, p.top, xy); time.sleep(1)
+place(); sh('input touchscreen tap 640 500'); time.sleep(1); xy = p.js('__xy'); p.left, p.top = 640 - xy[0], 500 - xy[1]; print('web view starts at', p.left, p.top, xy); time.sleep(1)
 p.js("document.querySelector('[data-t=pen]').click()")
 g = box(); c0 = p.st()['cur']
 def pen(x0, y0, x1, y1, ms=400): a, b = box()(x0, y0), box()(x1, y1); sh(f'input stylus swipe {a[0]} {a[1]} {b[0]} {b[1]} {ms}')
@@ -70,16 +70,17 @@ finger(.3, .5, .8, .5); time.sleep(.6); check('swipe right: back', p.st()['cur']
 shot('02-page')
 p.js("document.querySelector('[data-t=laser]').click()"); p.js("document.getElementById('fullB').click()"); time.sleep(4)
 b = p.js('[innerWidth*devicePixelRatio,innerHeight*devicePixelRatio]'); real = [int(x) for x in re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]]; check('full screen covers the display', abs(b[0] * b[1] - real[0] * real[1]) < real[0] * 8, f'{b} {real}'); shot('03-full')
-p.js("document.getElementById('recB').click()"); [time.sleep(1) for _ in range(25) if not p.st()['rec']]; time.sleep(1); print('chosen', p.js("JSON.parse(localStorage.getItem('pdfboard')).codec?.t")); check('recording runs', p.st()['rec'], str(p.js("document.getElementById('toast').textContent")))
-for i in range(4): pen(.2, .3 + i * .1, .8, .35 + i * .1, 900)
-shot('04-recording'); p.js("document.getElementById('recB').click()")
+p.js("document.getElementById('recB').click()"); [time.sleep(1) for _ in range(45) if not p.st()['rec']]; time.sleep(1); print('probes', p.js('__t.probes')); print('chosen', p.js("JSON.parse(localStorage.getItem('pdfboard')).codec?.t")); check('recording runs', p.st()['rec'], str(p.js("document.getElementById('toast').textContent")))
+t0 = time.time()
+for i in range(6): pen(.2, .3 + i * .1, .8, .35 + i * .1, 900)
+shot('04-recording'); print('recorded about', round(time.time() - t0), 's'); p.js("document.getElementById('recB').click()")
 for _ in range(20):
     time.sleep(1); clip = p.js("__t.clip&&[__t.clip.b.size,__t.clip.b.type]")
     if clip: break
 check('video made', bool(clip) and clip[0] > 30000, str(clip) + ' ' + str(p.js("document.getElementById('toast').textContent"))); shot('05-clip')
 p.js("document.getElementById('vSave').click()"); time.sleep(5); print(p.js("document.getElementById('toast').textContent"))
-ls = sh("ls -l '/sdcard/Movies/PDF Board/'"); print(ls); check('video in the gallery folder', 'PDF Board' in ls or '.mp4' in ls or '.webm' in ls)
-adb('pull', '/sdcard/Movies/PDF Board/', OUT + '/video')
+ls = sh("ls -l '/sdcard/Movies/PDF Board/'"); print(ls); check('video in the gallery folder', '.mp4' in ls or '.webm' in ls)
+adb('pull', '/sdcard/Movies/PDF Board/', OUT + '/video'); print('duration in the gallery (ms):', sh('content query --uri content://media/external/video/media --projection duration:mime_type:width:height'))
 sh('input keyevent 4'); time.sleep(1.5); sh('input keyevent 4'); time.sleep(1.5); check('back leaves full screen', not p.js("document.body.classList.contains('full')")); shot('06-back')
 p.js("document.getElementById('expB').click()"); time.sleep(6); print(p.js("document.getElementById('toast').textContent")); ls = sh("ls -l '/sdcard/Download/PDF Board/'"); print(ls); check('PDF saved in Downloads', '.pdf' in ls)
 sh('input keyevent 4'); time.sleep(2); check('back goes to the file list', p.st()['home']); shot('07-files')
