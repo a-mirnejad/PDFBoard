@@ -24,7 +24,7 @@ jobs:
           xcrun simctl list devices available | grep $DEVICE; xcodebuild -version | head -1
           xcrun simctl boot $DEVICE; xcrun simctl bootstatus $DEVICE >/dev/null
           xcrun simctl ui $DEVICE appearance dark
-          xcodebuild test -project WebAppTest.xcodeproj -scheme UITests -destination id=$DEVICE CODE_SIGNING_ALLOWED=NO > /tmp/ipad/xcode.log 2>&1 || true
+          xcodebuild test -project WebAppTest.xcodeproj -scheme UITests -only-testing:UITests/HomeScreenTests -destination id=$DEVICE CODE_SIGNING_ALLOWED=NO > /tmp/ipad/xcode.log 2>&1 || true
           grep -E "NOTE|error:|passed|failed" /tmp/ipad/xcode.log | head -40
           cd /tmp/ipad && for f in *.png; do sips -Z 1400 "$f" >/dev/null; done
           git init -q -b ipad-results && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

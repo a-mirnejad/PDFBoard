@@ -1,0 +1,34 @@
+# Builds the iPad and iPhone app and uses it in the simulator with real touches. Started by hand.
+name: iPad app
+on:
+  workflow_dispatch:
+    inputs:
+      runner: { description: macOS image (an older one has older simulators), default: macos-latest }
+      device: { description: Simulator to use, default: 'iPad.*11' }
+permissions:
+  contents: write # only for the test-results branch
+jobs:
+  test:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/ipad && cp web-test/t.pdf /tmp/ipad/ && xcodebuild -version | tee /tmp/ipad/log.txt
+          for c in "Release iphoneos" "Debug iphonesimulator"; do set -- $c
+            xcodebuild -project PDFBoard.xcodeproj -target PDFBoard -configuration $1 -sdk $2 CODE_SIGNING_ALLOWED=NO build > /tmp/ipad/build-$1.log 2>&1 || true
+            grep -E "error:|warning:.*swift|BUILD" /tmp/ipad/build-$1.log | tee -a /tmp/ipad/log.txt
+          done
+          LINE=$(xcrun simctl list devices available | grep -E -- "-- iOS|iPad|iPhone" | awk -v d="${{ inputs.device }}" '/-- iOS/{os=$0} $0~d && !/-- iOS/{print os, $0; exit}')
+          echo "$LINE" | tee -a /tmp/ipad/log.txt; DEVICE=$(echo "$LINE" | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot $DEVICE; xcrun simctl bootstatus $DEVICE >/dev/null
+          xcrun simctl install $DEVICE build/Debug-iphonesimulator/PDFBoard.app
+          for s in microphone photos-add photos; do xcrun simctl privacy $DEVICE grant $s io.github.a-mirnejad.pdfboard || true; done
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen >/dev/null 2>&1
+          cd web-test/ipad && xcodegen >/dev/null
+          xcodebuild test -project WebAppTest.xcodeproj -scheme UITests -only-testing:UITests/AppTests -destination id=$DEVICE CODE_SIGNING_ALLOWED=NO > /tmp/ipad/xcode.log 2>&1 || true
+          grep -E "NOTE|error:|Test Case.*(passed|failed)" /tmp/ipad/xcode.log | head -60 | tee -a /tmp/ipad/log.txt
+          cd /tmp/ipad && for f in *.png; do sips -Z 1400 "$f" >/dev/null; done
+          git init -q -b test-results && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "App results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results
+          grep -q "AppTests.*passed" log.txt

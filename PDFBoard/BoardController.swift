@@ -39,6 +39,11 @@ final class BoardController: UIViewController {
         web.allowsLinkPreview = false
         web.scrollView.isScrollEnabled = false
         web.scrollView.contentInsetAdjustmentBehavior = .never
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) { // no glass blur over the edges of the page
+            for edge in [web.scrollView.topEdgeEffect, web.scrollView.bottomEdgeEffect, web.scrollView.leftEdgeEffect, web.scrollView.rightEdgeEffect] { edge.isHidden = true }
+        }
+        #endif
         web.isOpaque = false
         web.backgroundColor = .clear
         view.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.045, alpha: 1) : UIColor(white: 0.88, alpha: 1) }
@@ -146,7 +151,8 @@ extension BoardController: WKScriptMessageHandlerWithReply {
             reply(true, nil)
         #if DEBUG
         case "log": // the simulator test reads what the page reports
-            print("PAGE", body["text"] as? String ?? "")
+            let file = URL(fileURLWithPath: "/tmp/ipad/app.log"), line = Data(((body["text"] as? String ?? "") + "\n").utf8)
+            if let log = try? FileHandle(forWritingTo: file) { log.seekToEndOfFile(); log.write(line); try? log.close() } else { try? line.write(to: file) }
             reply(true, nil)
         #endif
         default:
@@ -217,6 +223,8 @@ extension BoardController: UIPencilInteractionDelegate {
 #if DEBUG
 extension BoardController {
     private func report() {
+        let words = ProcessInfo.processInfo.arguments
+        if let i = words.firstIndex(of: "-open"), i + 1 < words.count { open(URL(fileURLWithPath: words[i + 1])) }
         web.evaluateJavaScript("""
         {let was='';const log=t=>webkit.messageHandlers.board.postMessage({op:'log',text:t});addEventListener('error',e=>log('ERROR '+e.message));
         setInterval(()=>{let s='';try{s=JSON.stringify(__t.s)+' toast:'+(document.getElementById('toast').hidden?'':document.getElementById('toast').textContent)+' clip:'+(__t.clip?__t.clip.b.size+' '+__t.clip.b.type:'')+' class:'+document.body.className+' size:'+innerWidth+'x'+innerHeight+' secure:'+isSecureContext+' mic:'+!!navigator.mediaDevices}catch(e){s='X '+e}if(s!==was){was=s;log(s)}},300)}
