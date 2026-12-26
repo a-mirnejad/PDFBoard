@@ -92,7 +92,7 @@ finger(.3, .5, .8, .5); time.sleep(.6); check('swipe right: back', p.st()['cur']
 shot('02-page')
 p.js("document.querySelector('[data-t=laser]').click()"); p.js("document.getElementById('fullB').click()"); time.sleep(4)
 b = p.js('[innerWidth*devicePixelRatio,innerHeight*devicePixelRatio]'); real = [int(x) for x in re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]]; check('full screen covers the display', abs(b[0] * b[1] - real[0] * real[1]) < real[0] * 8, f'{b} {real}'); shot('03-full')
-mic = p.js("Promise.race([navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{s.getTracks().forEach(t=>t.stop());return'answers'},e=>e.name),new Promise(r=>setTimeout(r,15000,'silent'))])")
+mic = p.js("Promise.race([navigator.mediaDevices.getUserMedia({audio:true}).then(async s=>{const t=s.getTracks()[0];for(let i=0;i<30&&t.muted;i++)await new Promise(r=>setTimeout(r,200));const m=t.muted;t.stop();return m?'muted':'answers'},e=>e.name),new Promise(r=>setTimeout(r,15000,'silent'))])")
 print('microphone', mic, '|', sh('dumpsys audio | grep -iE "input|mic" | head -5'))
 if mic != 'answers': p.js("document.getElementById('micB').click()")
 p.js("document.getElementById('recB').click()"); [time.sleep(1) for _ in range(45) if not p.st()['rec']]; time.sleep(1); print('probes', p.js('__t.probes')); print('chosen', p.js("JSON.parse(localStorage.getItem('pdfboard')).codec?.t")); check('recording runs', p.st()['rec'], str(p.js("document.getElementById('toast').textContent")))
