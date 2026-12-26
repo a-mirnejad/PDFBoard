@@ -28,6 +28,7 @@ jobs:
           cd web-test/ipad && xcodegen >/dev/null
           xcodebuild test -project WebAppTest.xcodeproj -scheme UITests -only-testing:UITests/AppTests -destination id=$DEVICE CODE_SIGNING_ALLOWED=NO > /tmp/ipad/xcode.log 2>&1 || true
           grep -E "NOTE|error:|Test Case.*(passed|failed)" /tmp/ipad/xcode.log | head -60 | tee -a /tmp/ipad/log.txt
+          for c in ~/Library/Logs/DiagnosticReports/PDFBoard*; do [ -f "$c" ] && cp "$c" /tmp/ipad/crash.json; done
           cd /tmp/ipad && for f in *.png; do sips -Z 1400 "$f" >/dev/null; done
           git init -q -b test-results && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "App results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results

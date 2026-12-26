@@ -37,7 +37,7 @@ class Page:
 def shot(n): open(f'{OUT}/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p', raw=True))
 
 print(adb('install', '-r', APK)); print('Android', sh('getprop ro.build.version.release'), sh('wm size'), sh('wm density')); print(sh('dumpsys webviewupdate | grep -i "current webview"'))
-sh('pm grant ' + ID + ' android.permission.RECORD_AUDIO'); sh('wm size ' + os.environ.get('SIZE', '1280x800')); sh('wm density 160'); sh('settings put system accelerometer_rotation 0'); sh('settings put secure immersive_mode_confirmations confirmed')
+sh('pm grant ' + ID + ' android.permission.RECORD_AUDIO'); sh('wm size ' + os.environ.get('SIZE', '1280x800')); sh('wm density 160'); sh('settings put system accelerometer_rotation 0'); sh('settings put global hide_error_dialogs 1'); sh('settings put secure immersive_mode_confirmations confirmed')
 adb('push', PDF, '/sdcard/Download/lesson.pdf'); print(sh('content call --method scan_volume --uri content://media --arg external_primary')); time.sleep(3)
 row = re.search(r'_id=(\d+)', sh("content query --uri content://media/external/file --projection _id:_display_name --where \"_display_name='lesson.pdf'\""))
 sh('am start -W -n ' + ACT); p = Page(); time.sleep(4)
