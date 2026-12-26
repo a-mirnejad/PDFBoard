@@ -34,7 +34,7 @@ button.solid{background:var(--acc);color:var(--onacc);padding:0 16px}button.edge
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>if(navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches)document.documentElement.classList.add('inst')</script>
+<script>if(navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches)document.documentElement.classList.add('inst');if(window.BoardApp)document.documentElement.classList.add('early')</script><style>.early #home>*{visibility:hidden}</style>
 </head>
 <body>
 <!-- icons: Lucide, ISC licence -->
@@ -605,7 +605,7 @@ const persian=async()=>{if(!PERSIAN)return;const h=document.documentElement;h.la
   await Promise.race([Promise.all([400,600].map(w=>document.fonts.load(w+' 20px Vazirmatn','سلام'))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{})};
 if(SHELL==='android'){$('langB').hidden=false;$('langB').textContent=PERSIAN?'English':'فارسی';$('langB').onclick=async()=>{if(rec){toast('Stop the recording first.');return}S.lang=PERSIAN?'en':'fa';keep();finish();await save();location.reload()};
   if(!S.lang){$('lang').hidden=false;$('lang').onclick=async e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(!l)return;S.lang=l;keep();$('lang').hidden=true;if(l==='fa'){PERSIAN=true;$('langB').textContent='English';await persian();optsUi();moreUi();fullUi(document.body.classList.contains('full'));recUi();if($('home').hidden){$('pno').textContent=fa(cur+1)+' / '+fa(doc.pages.length);zoomUi()}else await listDocs()}}}}
-const booted=(async()=>{bars();await persian();optsUi();moreUi();undoUi();document.fonts.load('600 20px Geist').catch(()=>{});idb=await openDb();if(!idb)$('storeNote').textContent='This browser blocks storage, so everything is lost when the page closes. Export your work as PDF.';
+const booted=(async()=>{bars();try{await persian()}finally{document.documentElement.classList.remove('early')}optsUi();moreUi();undoUi();document.fonts.load('600 20px Geist').catch(()=>{});idb=await openDb();if(!idb)$('storeNote').textContent='This browser blocks storage, so everything is lost when the page closes. Export your work as PDF.';
   await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);let L=[];try{L=(await all('docs')).sort((a,b)=>b.at-a.at)}catch{}let id;try{id=sessionStorage.getItem('open')}catch{}const d=id&&L.find(x=>x.id===id);if(d)await setDoc(d);else await listDocs()})();
 window.__t={frame:()=>{compose();return[rc,base,ink,live]},probes,doc:()=>doc,get s(){return{home:!$('home').hidden,z:+V.z.toFixed(2),rec:!!rec,cur,shown,n:doc?.pages.length,st:doc?.pages[shown]?.st.length,laser:laser.s.length,tool:S.tool}},exportPdf,get clip(){return clip}};
 }
