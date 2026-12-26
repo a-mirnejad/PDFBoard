@@ -122,6 +122,9 @@ final class HomeScreenTests: XCTestCase {
         at(0.8, 0.6).tap(); sleep(1)
         shot("07-after-right-tap")
         note("frame \(app.frame)")
+        at(0.7, 0.6).press(forDuration: 0.01, thenDragTo: at(0.3, 0.6), withVelocity: XCUIGestureVelocity(2500), thenHoldForDuration: 0); sleep(1)
+        shot("07-swiped-left")
+        at(0.3, 0.6).press(forDuration: 0.01, thenDragTo: at(0.7, 0.6), withVelocity: XCUIGestureVelocity(2500), thenHoldForDuration: 0); sleep(1)
         // XCTest's own double tap reaches the page as one touch, so this sends two quick taps.
         let spot = at(0.5, 0.6)
         spot.tap(); spot.tap(); sleep(1)
