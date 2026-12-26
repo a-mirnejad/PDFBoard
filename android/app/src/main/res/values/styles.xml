@@ -1,0 +1,8 @@
+<resources>
+    <style name="Board" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:isLightTheme">true</item>
+        <item name="android:windowBackground">@color/back</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <color name="back">#dfe1e6</color>
+</resources>

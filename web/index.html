@@ -17,8 +17,9 @@
 <style>
 /* Graphite and white, so the page is the only bright thing; vermilion marks the pointer and recording. */
 @font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bar:light-dark(#fff,#17181c);--ink:light-dark(#17181c,#f2f3f5);--soft:light-dark(#f1f2f4,#24262c);--line:light-dark(#e4e5e9,#2b2d34);--mut:light-dark(#646772,#9a9da8);--acc:light-dark(#17181c,#f2f3f5);--onacc:light-dark(#fff,#17181c);--hot:#ff4f2e;--rec:#ff4f2e;--stage:light-dark(#dfe1e6,#0b0c0e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--hot:#ff4f2e;--rec:#ff4f2e;--bar:#fff;--ink:#17181c;--soft:#f1f2f4;--line:#e4e5e9;--mut:#646772;--acc:#17181c;--onacc:#fff;--stage:#dfe1e6;--ring:#0002}
+@media(prefers-color-scheme:dark){:root{--bar:#17181c;--ink:#f2f3f5;--soft:#24262c;--line:#2b2d34;--mut:#9a9da8;--acc:#f2f3f5;--onacc:#17181c;--stage:#0b0c0e;--ring:#fff5}}
+:root[data-theme=light]{color-scheme:light;--bar:#fff;--ink:#17181c;--soft:#f1f2f4;--line:#e4e5e9;--mut:#646772;--acc:#17181c;--onacc:#fff;--stage:#dfe1e6;--ring:#0002}:root[data-theme=dark]{color-scheme:dark;--bar:#17181c;--ink:#f2f3f5;--soft:#24262c;--line:#2b2d34;--mut:#9a9da8;--acc:#f2f3f5;--onacc:#17181c;--stage:#0b0c0e;--ring:#fff5}
 html{--top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -75,7 +76,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .nav{display:flex;direction:ltr;align-items:center;flex:none}
 #tools{display:flex;gap:2px;flex:none;background:var(--soft);border-radius:14px;padding:3px}
 #tools button{height:40px;border-radius:11px;padding:0 11px}#tools button span{display:none}#tools button[aria-pressed=true]{padding:0 14px}#tools button[aria-pressed=true] span{display:inline}
-.sw{min-width:32px;width:32px;padding:0;height:40px;background:none!important}.sw i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px light-dark(#0002,#fff5);display:block}
+.sw{min-width:32px;width:32px;padding:0;height:40px;background:none!important}.sw i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--ring);display:block}
 .sw[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:3px}
 .sw.neon i{background:#fff;border:5px solid var(--c);box-shadow:none}
 .seg{display:flex;background:var(--soft);border-radius:11px;padding:3px;flex:none}.seg button{height:32px;padding:0 13px;border-radius:8px;font-size:14px;color:var(--mut)}
@@ -121,7 +122,7 @@ body.full #ui{display:none}body.full.peek #ui{display:block;box-shadow:0 6px 24p
 <div id="none" hidden><h2 style="margin:0">No PDFs yet</h2><p>Open one and it stays here for next time.</p><button id="openB2" class="solid"><svg><use href="#i-open"/></svg>Open PDF</button></div>
 <h2 id="docsH" hidden>Your PDFs</h2><div class="cards" id="docs"></div>
 <h2 id="recsH" hidden>Recordings</h2><div class="cards" id="recs"></div>
-<p id="storeNote">Everything stays on this device only. Save recordings to Photos and export important work as PDF.</p></section>
+<p id="storeNote">Everything stays on this device only. Save recordings to <span id="galT">Photos</span> and export important work as PDF.</p></section>
 <div id="edge"></div><button id="outB" aria-label="Leave full screen"><svg><use href="#i-min"/></svg></button>
 <div id="ui">
  <div class="row">
@@ -164,6 +165,11 @@ body.full #ui{display:none}body.full.peek #ui{display:block;box-shadow:0 6px 24p
 #clip{inset:0;margin:auto;width:min(760px,calc(100vw - 24px));height:max-content;max-height:calc(100% - 30px)}
 #clip video{width:100%;max-height:60vh;background:#000;border-radius:10px;margin-bottom:12px}
 #toast{position:fixed;z-index:40;bottom:26px;left:16px;right:16px;margin:auto;width:fit-content;max-width:560px;background:#17181c;color:#fff;border-radius:22px;padding:10px 18px;font-size:15px}
+#more p{margin:6px 10px 2px;font-size:13px}
+/* phones */
+body.fd #prevB,body.fd #nextB{display:inline-flex!important}
+@media(max-width:700px){#ui .row:first-child{flex-wrap:wrap;justify-content:space-between;row-gap:4px;padding-inline:6px}#ui .row:first-child .sp{display:none}#ui button{min-width:38px}#ui #recB{padding:0 10px}#home{padding:calc(var(--top) + 16px) 14px 30px}#home header{gap:8px}#home h1{font-size:23px}#home header button{height:42px;padding:0 14px}.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}
+@media(max-height:520px){#ui button{height:36px}#ui .row{padding-block:3px}#ui .row+.row{padding-top:0;min-height:38px}#tools{padding:2px}#tools button{height:34px}.sw{height:34px}#ui .seg button{height:28px}input[type=range]{height:30px}#home{padding-top:calc(var(--top) + 14px)}.pop{max-height:calc(100% - 16px);top:calc(8px + var(--top))}#clip video{max-height:46vh}}
 </style>
 <section class="pop" id="more" hidden>
  <button id="expB">Export PDF with ink</button>
@@ -172,13 +178,14 @@ body.full #ui{display:none}body.full.peek #ui{display:block;box-shadow:0 6px 24p
  <button id="zLock" aria-pressed="false">Lock zoom</button>
  <button id="fingB" aria-pressed="false">Draw with finger</button>
  <button id="clrB">Clear ink on this page</button>
- <claude-share></claude-share></section>
+ <claude-share></claude-share>
+ <p>PDF Board <span id="ver"></span></p></section>
 <section class="pop" id="pages" hidden>
  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Pages</h2><button id="pagesX">Close</button></div>
  <div class="acts"><select id="bg" aria-label="New page type"><option value="white">Blank</option><option value="lines">Lined</option><option value="grid">Grid</option><option value="board">Dark board</option></select><button id="addB" class="solid">Add page</button>
  <button id="insB" class="edge">Add PDF</button><button id="dupB" class="edge">Duplicate</button><button id="upB" class="edge">Earlier</button><button id="dnB" class="edge">Later</button><button id="delB" class="edge">Delete</button></div>
  <div id="thumbs"></div></section>
-<section class="pop" id="clip" hidden><h2>Recording</h2><video id="vid" controls playsinline></video><div class="acts"><button id="vSave" class="solid"><svg><use href="#i-save"/></svg>Save to Photos</button><button id="vClose" class="edge">Close</button><span id="vInfo" style="align-self:center;color:var(--mut)"></span></div><p>On the iPad, choose Save Video in the next panel. Until you delete it, a copy also stays in Recordings on the first screen.</p></section>
+<section class="pop" id="clip" hidden><h2>Recording</h2><video id="vid" controls playsinline></video><div class="acts"><button id="vSave" class="solid"><svg><use href="#i-save"/></svg><span id="vSaveT">Save to Photos</span></button><button id="vClose" class="edge">Close</button><span id="vInfo" style="align-self:center;color:var(--mut)"></span></div><p><span id="vHow">On the iPad, choose Save Video in the next panel. </span>Until you delete it, a copy also stays in Recordings on the first screen.</p></section>
 <div id="toast" role="status" hidden></div>
 <input type="file" id="fileI" accept="application/pdf,.pdf" hidden>
 
@@ -187,6 +194,11 @@ body.full #ui{display:none}body.full.peek #ui{display:block;box-shadow:0 6px 24p
 {
 const $=i=>document.getElementById(i), fa=n=>String(n), uid=()=>Math.random().toString(36).slice(2,10);
 const now=()=>performance.now();
+const VERSION='1.0.0';$('ver').textContent=VERSION;
+/* The iPad and Android apps show this same page and offer a few services to it. In a browser SHELL is empty. */
+const SHELL=window.webkit?.messageHandlers?.board?'ios':window.BoardApp?'android':'',GAL=SHELL==='android'||/Android/.test(navigator.userAgent)?'Gallery':'Photos';
+const host=async(op,a={})=>SHELL==='ios'?webkit.messageHandlers.board.postMessage({op,...a}):SHELL?JSON.parse(BoardApp.call(op,JSON.stringify(a))||'null'):null;
+const bars=()=>{if(SHELL)host('bars',{color:getComputedStyle(document.documentElement).getPropertyValue($('home').hidden?'--bar':'--stage').trim()}).catch(()=>{})};matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>setTimeout(bars,50));
 let toastT; const toast=(m,ms=3500)=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,ms)};
 pdfjsLib.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.js',document.baseURI).href;
 
@@ -223,7 +235,7 @@ const importPdf=async file=>{
   for(let i=0;i<d.numPages;i++){const v=(await d.getPage(i+1)).getViewport({scale:1});pages.push({id:uid(),k:'pdf',s:id,i,w:v.width,h:v.height,st:[]})}
   await put('src',{id,blob});pdfs.set(id,Promise.resolve(d));return pages};
 const setDoc=async d=>{await save();for(const p of [...pdfs]){if(!d.pages.some(x=>x.s===p[0])){pdfs.delete(p[0]);p[1].then(x=>x.destroy()).catch(()=>{})}}
-  dropCache();if(d.id==='help')d.name='Guide';doc=d;$('docN').textContent=d.name;undo=[];redo=[];undoUi();shown=-1;cur=-1;laser.s=[];V={z:1,ox:0,oy:0};L=null;$('home').hidden=true;try{sessionStorage.setItem('open',d.id)}catch{}
+  dropCache();if(d.id==='help')d.name='Guide';doc=d;$('docN').textContent=d.name;undo=[];redo=[];undoUi();shown=-1;cur=-1;laser.s=[];V={z:1,ox:0,oy:0};L=null;$('home').hidden=true;bars();try{sessionStorage.setItem('open',d.id)}catch{}
   go(Math.max(0,Math.min(d.cur||0,d.pages.length-1)));later();if(!$('pages').hidden)thumbs()};
 const blank=(w,h,bg='white')=>({id:uid(),k:'blank',w,h,bg,st:[]});
 const helpDoc=()=>({id:'help',name:'Guide',pages:[0,1,2].map(i=>({id:'help'+i,k:'help',i,w:960,h:640,st:[]})),cur:0});
@@ -253,13 +265,13 @@ const help=(c,p)=>{const T=(t,x,y,s,w=600,f='#17181c',al='left')=>{c.font=`${w} 
   c.fillStyle='#fff';c.fillRect(0,0,960,640);
   if(p.i===0){c.fillStyle='#17181c';c.fillRect(640,0,320,640);c.fillStyle='#f1f2f4';c.fillRect(0,0,320,640);c.fillStyle='#ff4f2e';c.beginPath();c.arc(800,215,22,0,7);c.fill();
     T('Next page',800,310,38,600,'#fff','center');T('tap, or swipe left',800,350,22,400,'#fff','center');T('Previous page',160,310,34,600,'#17181c','center');T('tap, or swipe right',160,350,22,400,'#646772','center');T('Zoom',480,310,34,600,'#17181c','center');T('double tap, and again',480,350,22,400,'#646772','center');T('to go back',480,380,22,400,'#646772','center')}
-  if(p.i===1){T('Write on this page with the Pencil',40,70,36,600);T('Rest your palm on it. Only the Pencil writes and the page stays still.',40,112,22,400,'#646772');
+  if(p.i===1){T('Write on this page with your pen',40,70,36,600);T('Rest your palm on it. Only the pen writes and the page stays still.',40,112,22,400,'#646772');
     c.strokeStyle='#17181c';c.lineWidth=2.5;c.beginPath();c.moveTo(120,400);c.lineTo(840,400);c.moveTo(180,580);c.lineTo(180,170);c.stroke();
     c.strokeStyle='#17181c';c.lineWidth=5;c.beginPath();for(let x=230;x<=780;x+=5){const u=(x-505)/275,y=400-130*(u*u*u+.45*u+.12);x===230?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();
     c.setLineDash([7,7]);c.lineWidth=2;c.strokeStyle='#8a989f';c.beginPath();c.moveTo(230,400);c.lineTo(230,573);c.moveTo(780,400);c.lineTo(780,196);c.stroke();c.setLineDash([]);
     c.textAlign='center';c.fillStyle='#17181c';c.font='italic 26px Georgia,serif';c.fillText('a',230,390);c.fillText('b',780,430);c.fillText('f(b) > 0',800,180);c.fillText('f(a) < 0',310,585);T('Where is the root? Mark it with the pen.',450,480,22,600,'#ff4f2e')}
   if(p.i===2){T('For recording lessons',40,80,38,600);
-    [['Pointer','Dot or trail. It stays for a few seconds after you lift the Pencil.','#ff4f2e'],['Full screen','Only the page shows. Swipe up to leave it. A tap in the middle shows the tools.','#17181c'],['Record','The video is made from the page alone. Sound is on or off, as you choose.','#17181c'],['Pages','Add a blank, lined or grid page, or another PDF.','#17181c'],['Zoom','Double tap the middle, or pinch. Move the page with one finger.','#17181c']].forEach(([a,b,f],i)=>{const y=165+i*92;c.fillStyle=f;c.beginPath();c.arc(54,y-14,8,0,7);c.fill();T(a,90,y-6,27,600);T(b,90,y+26,21,400,'#646772')})}};
+    [['Pointer','Dot or trail. It stays for a moment after you lift the pen.','#ff4f2e'],['Full screen','Only the page shows. Swipe up to leave it. A tap in the middle shows the tools.','#17181c'],['Record','The video is made from the page alone. Sound is on or off, as you choose.','#17181c'],['Pages','Add a blank, lined or grid page, or another PDF.','#17181c'],['Zoom','Double tap the middle, or pinch. Move the page with one finger.','#17181c']].forEach(([a,b,f],i)=>{const y=165+i*92;c.fillStyle=f;c.beginPath();c.arc(54,y-14,8,0,7);c.fill();T(a,90,y-6,27,600);T(b,90,y+26,21,400,'#646772')})}};
 /* a page edge that ends inside a pixel lets the white below show as a thin line: repeat the last full row or column */
 const edges=(c,l,p)=>{const W=c.canvas.width,H=c.canvas.height,near=(a,b)=>Math.abs(a-b)<2.5,R=(p.w-l.ox)*l.k,B=(p.h-l.oy)*l.k;c.setTransform(1,0,0,1,0,0);
   if(near(B,H)&&H>8)c.drawImage(c.canvas,0,H-4,W,1,0,H-3,W,3);if(near(R,W)&&W>8)c.drawImage(c.canvas,W-4,0,1,H,W-3,0,3,H);
@@ -341,20 +353,23 @@ const undoUi=()=>{$('undoB').disabled=!undo.length;$('redoB').disabled=!redo.len
 const step=(a,b,f)=>{finish();const x=a.pop();if(!x)return;x[f]();b.push(x);const i=doc.pages.findIndex(q=>q.id===x.p);if(x.pg)refreshPages(Math.max(0,i));else if(i>=0&&i!==cur)go(i);else if(shown>=0)redrawInk();later();undoUi()};
 
 /* ---------- drawing input ---------- */
+let force=0,zero=0;/* some pens do not measure force and always report 0 */
+const flat=()=>!force&&zero>12,firm=e=>e.pressure>.02||flat();
 let rect=null;const at=e=>[(e.clientX-rect.left)/L.s+L.ox,(e.clientY-rect.top)/L.s+L.oy];
 const r2=v=>Math.round(v*100)/100;
 const add=e=>{const s=act.s,[x,y]=at(e),n=s.p.length;let m=1;
   /* no hand moves this far between two samples: skip one such sample, believe the next */
   if(n&&e.pointerType==='pen'&&!act.skip&&e.timeStamp-act.ts<20&&Math.hypot(x-s.p[n-3],y-s.p[n-2])*L.s>170){act.skip=1;return}act.skip=0;act.ts=e.timeStamp;
-  if(s.wait&&(e.pressure>.02||n&&Math.hypot(x-s.p[0],y-s.p[1])*L.s>3))s.wait=0;if(s.t==='pen'&&!s.n&&e.pointerType==='pen'){m=.45+1.1*(e.pressure||.3);if(n)m=s.p[n-1]*.7+m*.3}
+  if(e.pointerType==='pen'){if(e.pressure>.02)force=1;else if(!force)zero++}
+  if(s.wait&&(firm(e)||n&&Math.hypot(x-s.p[0],y-s.p[1])*L.s>3))s.wait=0;if(s.t==='pen'&&!s.n&&e.pointerType==='pen'){m=.45+1.1*(e.pressure||(flat()?.5:.3));if(n)m=s.p[n-1]*.7+m*.3}
   if(n&&Math.hypot(x-s.p[n-3],y-s.p[n-2])*L.s<.6)return;s.p.push(r2(x),r2(y),r2(m));
   if(s.t==='pen'&&!s.n&&n){ix.strokeStyle=s.c;ix.lineCap='round';ix.lineJoin='round';to(ix,L);seg(ix,s,n)}};
 const erase=e=>{const[x,y]=at(e),R=S.er.w;erAt=[x,y];const p=P(),out=p.st.filter(s=>{const q=s.p,L=R+s.w/2;if(q.length<6)return Math.hypot(q[0]-x,q[1]-y)<L;for(let i=3;i<q.length;i+=3){const ax=q[i-3],ay=q[i-2],dx=q[i]-ax,dy=q[i+1]-ay,u=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(ax+u*dx-x,ay+u*dy-y)<L)return true}return false});
   if(out.length){p.st=p.st.filter(s=>!out.includes(s));redrawInk(out)}};
-const start=e=>{if(!doc||shown<0||shown!==cur)return;finish();rect=sheet.getBoundingClientRect();const t=S.tool;
+const start=(e,er)=>{if(!doc||shown<0||shown!==cur)return;finish();rect=sheet.getBoundingClientRect();const t=er?'er':S.tool;
   if(t==='er'){act={id:e.pointerId,er:P().st,pg:P()};erase(e)}
   else{const o=S[t],s={t,c:o.c,w:o.w,n:o.n,p:[]};act={id:e.pointerId,s,pg:P(),buf:t==='hl'||(t==='pen'&&o.n)};
-    if(t==='laser'){s.mode=o.mode;if(e.pointerType==='pen'&&!(e.pressure>.02))s.wait=1;laser.up=0;if(o.mode==='dot')laser.s=[];laser.s.push(s)}add(e)}wake()};
+    if(t==='laser'){s.mode=o.mode;if(e.pointerType==='pen'&&!firm(e))s.wait=1;laser.up=0;if(o.mode==='dot')laser.s=[];laser.s.push(s)}add(e)}wake()};
 const finish=drop=>{const a=act;if(!a)return;act=null;erAt=null;const p=a.pg;
   if(a.er){const b=a.er,n=p.st;if(b!==n)did(p.id,()=>p.st=b,()=>p.st=n)}
   else if(a.s.t==='laser'){if(drop||a.s.wait)laser.s=laser.s.filter(s=>s!==a.s);laser.up=now()}
@@ -383,8 +398,9 @@ stage.addEventListener('pointerdown',e=>{e.preventDefault();closePops();try{stag
   if(e.pointerType==='touch'){if(!tch.size){many=0;okAll=true}clearTimeout(healT);const bad=penOn||now()-penAt<350&&Math.hypot(e.clientX-penXY[0],e.clientY-penXY[1])<240||Math.max(e.width||0,e.height||0)>170;tch.set(e.pointerId,{x:e.clientX,y:e.clientY,nx:e.clientX,ny:e.clientY,t:now(),bad});many=Math.max(many,tch.size);if(bad)okAll=false;
     if(!bad&&tch.size===2&&!S.zlock&&now()-penAt>800&&doc&&shown>=0&&[...tch.values()].every(t=>!t.bad)){const[a,b]=[...tch.values()];if(fing!==null){fing=null;finish(true)}if(pinch&&pinch.one)pinch.one=null;{const q=stage.getBoundingClientRect(),mx=(a.nx+b.nx)/2-q.left,my=(a.ny+b.ny)/2-q.top;two={d:Math.max(30,Math.hypot(a.nx-b.nx,a.ny-b.ny)),z:V.z,px:(mx-L.x)/L.s+L.ox,py:(my-L.y)/L.s+L.oy}}}
     if(S.finger&&!bad){if(tch.size===1){fing=e.pointerId;start(e)}else if(fing!==null){fing=null;finish(true)}}return}
-  if(e.button>0)return;if(e.pointerType==='pen'){if(penOn&&act&&act.id!==e.pointerId&&e.timeStamp-act.ts<80)return;if(S.finger){S.finger=false;keep();moreUi();toast('Pencil in use: fingers no longer draw.')}penOn=true;okAll=false;for(const t of tch.values())t.bad=true;two=null;pinchEnd();if(fing!==null){fing=null;finish(true)}}
-  document.body.classList.remove('peek');start(e)});
+  /* the eraser end of a pen, or its side button held down, erases */
+  const er=e.pointerType==='pen'&&(e.button===5||e.button===2||(e.buttons&34)>0);if(e.button>0&&!er)return;if(e.pointerType==='pen'){if(penOn&&act&&act.id!==e.pointerId&&e.timeStamp-act.ts<80)return;if(S.finger){S.finger=false;keep();moreUi();toast('Pen in use: fingers no longer draw.')}penOn=true;okAll=false;for(const t of tch.values())t.bad=true;two=null;pinchEnd();if(fing!==null){fing=null;finish(true)}}
+  document.body.classList.remove('peek');start(e,er)});
 stage.addEventListener('pointermove',e=>{const t=tch.get(e.pointerId);if(t){t.nx=e.clientX;t.ny=e.clientY;if(Math.hypot(t.nx-t.x,t.ny-t.y)>(many>1?26:18))t.moved=true;
     if(tch.size===1&&!two&&!t.bad&&t.moved&&V.z>1&&!S.finger&&!S.zlock&&!penOn&&now()-penAt>600&&!pinch){pinch=pinchStart();pinch.one={x:t.nx,y:t.ny,ox:V.ox,oy:V.oy};okAll=false}
     if(pinch&&pinch.one&&tch.size===1){V={z:V.z,ox:pinch.one.ox-(t.nx-pinch.one.x)/L.s,oy:pinch.one.oy-(t.ny-pinch.one.y)/L.s};pinch.dirty=true;wake();return}
@@ -395,7 +411,7 @@ const end=e=>{const c=e.type==='pointercancel';if(e.pointerType==='pen'){penOn=f
   const t=tch.get(e.pointerId);if(!t)return;tch.delete(e.pointerId);
   if(!c&&!t.bad&&many===1&&V.z===1&&!pinch&&document.body.classList.contains('full')){const dx=e.clientX-t.x,dy=e.clientY-t.y;if(dy<-80&&Math.abs(dx)<-dy*.6&&t.y>innerHeight*.5&&now()-t.t<900){okAll=false;setFull(false);return}}
   /* a swipe: one finger alone, quick, long and level, and not within a second of writing, when a hand may slide along */
-  if(S.swipe!==false&&!c&&!t.bad&&!t.used&&!pinch&&many===1&&V.z===1&&!S.finger&&t.t-penAt>1000&&now()-t.t<400){const dx=e.clientX-t.x,dy=e.clientY-t.y;if(Math.abs(dx)>=110&&Math.abs(dy)<Math.abs(dx)*.4){tapAt=t.t;document.body.classList.remove('peek');go(cur+(dx<0?1:-1));return}}
+  if(S.swipe!==false&&!c&&!t.bad&&!t.used&&!pinch&&many===1&&V.z===1&&!S.finger&&t.t-penAt>1000&&now()-t.t<400){const dx=e.clientX-t.x,dy=e.clientY-t.y;if(Math.abs(dx)>=Math.min(110,innerWidth*.25)&&Math.abs(dy)<Math.abs(dx)*.4){tapAt=t.t;document.body.classList.remove('peek');go(cur+(dx<0?1:-1));return}}
   if(two||!tch.size){two=null;pinchEnd()}
   /* a tap: not the palm, short, in one place, not part of a pinch. A resting palm or a second finger elsewhere does not matter. */
   if(c||t.bad||t.moved||t.used||S.finger||now()-t.t>450)return;
@@ -426,9 +442,9 @@ const pop=(b,p,f)=>$(b).onclick=()=>{const o=$(p).hidden;closePops();$(p).hidden
 /* On an iPad the installed app can lie under the clock and battery; then that strip is kept free. */
 const topInset=()=>{const L=innerWidth>innerHeight,H=L?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),under=navigator.standalone===true&&innerHeight>=H-2;document.documentElement.style.setProperty('--top',under?'max(env(safe-area-inset-top,0px),32px)':'env(safe-area-inset-top,0px)')};topInset();addEventListener('resize',topInset);
 const installed=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
-let hintT;const fullUi=on=>{$('fullB').ariaLabel=on?'Leave full screen':'Full screen';$('fullB').innerHTML='<svg><use href="#i-'+(on?'min':'full')+'"/></svg>'};
+let hintT;const fullUi=on=>{if(SHELL)host('full',{on:!!on}).catch(()=>{});$('fullB').ariaLabel=on?'Leave full screen':'Full screen';$('fullB').innerHTML='<svg><use href="#i-'+(on?'min':'full')+'"/></svg>'};
 const setFull=on=>{closePops();const b=document.body,r=document.documentElement;b.classList.toggle('full',on);b.classList.remove('peek');fullUi(on);clearTimeout(hintT);b.classList.toggle('hint',on);if(on)hintT=setTimeout(()=>b.classList.remove('hint'),2500);
-  if(!installed)try{if(on){const p=(r.requestFullscreen||r.webkitRequestFullscreen)?.call(r);p?.catch?.(()=>{})}else if(document.fullscreenElement||document.webkitFullscreenElement){const p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);p?.catch?.(()=>{})}}catch{}
+  if(!installed&&!SHELL)try{if(on){const p=(r.requestFullscreen||r.webkitRequestFullscreen)?.call(r);p?.catch?.(()=>{})}else if(document.fullscreenElement||document.webkitFullscreenElement){const p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);p?.catch?.(()=>{})}}catch{}
   if(on)toast('Swipe up to leave full screen. Tap the middle for the tools.',2500)};
 document.documentElement.classList.toggle('inst',installed);const lowOn=()=>S.low??matchMedia('(display-mode:fullscreen)').matches;const lowUi=()=>{document.documentElement.classList.toggle('low',lowOn());$('lowB').setAttribute('aria-pressed',lowOn());$('lowB').hidden=!installed};lowUi();$('lowB').onclick=()=>{S.low=!lowOn();keep();lowUi()};$('outB').onclick=()=>setFull(false);
 const uio=new ResizeObserver(()=>{const h=$('ui').offsetHeight;if(h)document.documentElement.style.setProperty('--uih',h+'px')});uio.observe($('ui'));
@@ -450,7 +466,7 @@ const sure=(b,f)=>b.onclick=()=>{if(b.dataset.s!=='1'){b.dataset.s='1';b.textCon
 const card=(name,sub,open,gone,icon)=>{const c=document.createElement('div');c.className='card';c.innerHTML='<button class="o"><div class="pic"><svg><use href="#'+icon+'"/></svg></div><b></b><small></small></button><button class="x" aria-label="Delete"><svg><use href="#i-trash"/></svg></button>';c.querySelector('b').textContent=name;c.querySelector('small').textContent=sub;c.firstChild.onclick=open;sure(c.lastChild,gone);return c};
 const pic=(c,u)=>{const m=new Image();m.src=u;m.alt='';c.querySelector('.pic').replaceChildren(m)};
 const goHome=async()=>{if(rec){toast('Stop the recording first.');return}finish();closePops();document.body.classList.remove('full','peek');fullUi(false);
-  if(doc){try{if(doc.id!=='help')doc.th=await thumb(doc)}catch{}await save()}try{sessionStorage.removeItem('open')}catch{}$('home').hidden=false;$('home').scrollTop=0;await listDocs()};
+  if(doc){try{if(doc.id!=='help')doc.th=await thumb(doc)}catch{}await save()}try{sessionStorage.removeItem('open')}catch{}$('home').hidden=false;bars();$('home').scrollTop=0;await listDocs()};
 const listDocs=async()=>{const all_=(await all('docs')).filter(d=>d.id!=='help').sort((a,b)=>b.at-a.at),B=$('docs');B.textContent='';$('docsH').hidden=!all_.length;$('none').hidden=!!all_.length;
   for(const d of all_){const c=card(d.name,d.pages.length+(d.pages.length===1?' page':' pages')+' · '+when(d.at),()=>setDoc(doc&&doc.id===d.id?doc:d),async()=>{if(doc&&doc.id===d.id)doc=null;const used=new Set((await all('docs')).filter(q=>q.id!==d.id).flatMap(q=>q.pages.map(p=>p.s)));await del('docs',d.id);for(const s of new Set(d.pages.map(p=>p.s).filter(Boolean)))if(!used.has(s)){await del('src',s);pdfs.delete(s)}listDocs()},'i-note');B.append(c);if(d.th)pic(c,d.th);else thumb(d).then(u=>{pic(c,u);d.th=u;if(!doc||doc.id!==d.id)put('docs',d).catch(()=>{})},()=>{})}
   const V_=(await all('rec').catch(()=>[])).sort((a,b)=>b.at-a.at),R=$('recs');R.textContent='';$('recsH').hidden=!V_.length;for(const v of V_)R.append(card(v.name,when(v.at)+' · '+(v.blob.size/1048576).toFixed(1)+' MB',()=>showClip(v),async()=>{await del('rec',v.id);listDocs()},'i-film'))};
@@ -469,12 +485,14 @@ const thumbs=()=>{io?.disconnect();const B=$('thumbs');B.textContent='';io=new I
 pop('pagesB','pages',thumbs);$('pagesX').onclick=()=>closePops();
 
 /* ---------- more ---------- */
-$('fingB').onclick=()=>{S.finger=!S.finger;keep();moreUi();toast(S.finger?'Fingers draw. Turn pages with the arrows above.':'Only the Pencil draws. Fingers turn pages.')};
+$('fingB').onclick=()=>{S.finger=!S.finger;keep();moreUi();toast(S.finger?'Fingers draw. Turn pages with the arrows above.':'Only the pen draws. Fingers turn pages.')};
 $('micB').onclick=()=>{S.mic=!S.mic;keep();moreUi();toast(S.mic?'Sound will be recorded.':'Video will have no sound.',1800)};$('swB').onclick=()=>{S.swipe=S.swipe===false;keep();moreUi();toast(S.swipe?'Swipe left or right to turn pages.':'Only a tap turns pages.')};
-const moreUi=()=>{$('swB').setAttribute('aria-pressed',S.swipe!==false);$('zLock').setAttribute('aria-pressed',!!S.zlock);$('fingB').setAttribute('aria-pressed',S.finger);$('micB').setAttribute('aria-pressed',S.mic);$('micB').ariaLabel=S.mic?'Sound on':'Sound off';$('micB').innerHTML='<svg><use href="#i-mic'+(S.mic?'':'x')+'"/></svg>'+''};
+const moreUi=()=>{document.body.classList.toggle('fd',!!S.finger);$('swB').setAttribute('aria-pressed',S.swipe!==false);$('zLock').setAttribute('aria-pressed',!!S.zlock);$('fingB').setAttribute('aria-pressed',S.finger);$('micB').setAttribute('aria-pressed',S.mic);$('micB').ariaLabel=S.mic?'Sound on':'Sound off';$('micB').innerHTML='<svg><use href="#i-mic'+(S.mic?'':'x')+'"/></svg>'+''};
 $('clrB').onclick=()=>{finish();const p=P(),b=p.st;if(b.length){p.st=[];redrawInk();did(p.id,()=>p.st=b,()=>p.st=[])}closePops()};
 let dl=null;const dlP=(async()=>{try{dl=await window.claude?.use?.('downloads')||null}catch{}})();
-const saveFile=async(name,blob)=>{if(window.claude?.use){await Promise.race([dlP,new Promise(r=>setTimeout(r,4000))]);if(!dl){toast('Files cannot be saved in this view. Open the app in the browser.',6000);return false}
+const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result.slice(f.result.indexOf(',')+1));f.onerror=()=>j(f.error);f.readAsDataURL(b)});
+const saveFile=async(name,blob)=>{if(SHELL){try{const id=(await host('begin',{name,type:blob.type})).id,N=786432;for(let i=0;i<blob.size;i+=N)await host('part',{id,data:await b64(blob.slice(i,i+N))});const o=await host('end',{id});if(o.ok&&o.note)toast(o.note);else if(!o.ok)toast(o.note||'Not saved.',7000);return o.ok}catch(e){toast('Not saved. '+(e?.message||e),7000);return false}}
+  if(window.claude?.use){await Promise.race([dlP,new Promise(r=>setTimeout(r,4000))]);if(!dl){toast('Files cannot be saved in this view. Open the app in the browser.',6000);return false}
     try{await dl.save({filename:name,data:blob});return true}catch(e){toast(e.code==='declined'?'Save cancelled.':'Not saved ('+(e.code||'error')+'). Open the app in the browser and try again.',6000);return false}}
   /* on an iPad the share sheet offers Save Video and Save to Files */
   const f=new File([blob],name,{type:blob.type});if(navigator.maxTouchPoints>1&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError'){toast('Save cancelled.');return false}if(e.name==='NotAllowedError'){toast('Tap the button once more to save.');return false}}}
@@ -505,7 +523,7 @@ const mmss=s=>fa(String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0
 const DEAD='The microphone gives no sound. A phone call may be using it. End the call, or turn Sound off, then record again.';
 let starting=false;
 const recStart=async()=>{if(starting||rec)return;starting=true;try{await recGo()}finally{starting=false;recUi()}};
-const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('This browser cannot record video. Update iPadOS and Safari.',6000);return}
+const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('This browser cannot record video. Update it and the system, then try again.',6000);return}
   hideClip();let mic=null;if(S.mic){await save();try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}})}catch(e){toast('No microphone. If you have just allowed it, press Record again. Otherwise allow it in Settings, or turn Sound off.',9000);return}}
   paint();if(L.w<2){mic?.getTracks().forEach(t=>t.stop());return}
   if(mic){const t=mic.getAudioTracks()[0];if(t.muted)await new Promise(r=>{t.onunmute=r;setTimeout(r,1200)});if(t.muted||t.readyState==='ended'){mic.getTracks().forEach(t=>t.stop());toast(DEAD,12000);return}}
@@ -515,10 +533,10 @@ const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.cap
   const type=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
   let m;try{m=new MediaRecorder(st,{...(type&&{mimeType:type}),videoBitsPerSecond:8e6,audioBitsPerSecond:16e4})}catch{mic?.getTracks().forEach(t=>t.stop());unlock();toast('Recording did not start.');return}
   const parts=[],me=rec={m,ms:0,t:now()};let done=false;m.ondataavailable=e=>e.data.size&&parts.push(e.data);
-  const end=async()=>{if(done)return;done=true;clearInterval(me.iv);clearTimeout(me.late);clearTimeout(me.dog);st.getTracks().forEach(t=>t.stop());mic?.getTracks().forEach(t=>t.stop());me.lock?.release?.().catch(()=>{});rec=null;unlock();recUi();if(document.body.classList.contains('full'))document.body.classList.add('peek');
-    if(!parts.length){toast(mic?DEAD:'Nothing was recorded.',12000);return}$('toast').hidden=true;const ty=(m.mimeType||type||'video/mp4').split(';')[0],b=new Blob(parts,{type:ty}),d=new Date(),v={id:uid(),at:+d,name:doc.name+' '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0'),ext:ty.includes('webm')?'webm':'mp4',blob:b};showClip(v);try{await put('rec',v)}catch{toast('No room to keep the video here. Save it to Photos now.',7000)}};
+  const end=async()=>{if(done)return;done=true;clearInterval(me.iv);clearTimeout(me.late);clearTimeout(me.dog);st.getTracks().forEach(t=>t.stop());mic?.getTracks().forEach(t=>t.stop());me.lock?.release?.().catch(()=>{});if(SHELL)host('awake',{on:false}).catch(()=>{});rec=null;unlock();recUi();if(document.body.classList.contains('full'))document.body.classList.add('peek');
+    if(!parts.length){toast(mic?DEAD:'Nothing was recorded.',12000);return}$('toast').hidden=true;const ty=(m.mimeType||type||'video/mp4').split(';')[0],b=new Blob(parts,{type:ty}),d=new Date(),v={id:uid(),at:+d,name:doc.name+' '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0'),ext:ty.includes('webm')?'webm':'mp4',blob:b};showClip(v);try{await put('rec',v)}catch{toast('No room to keep the video here. Save it now.',7000)}};
   me.end=end;m.onstop=end;m.onerror=()=>{toast('Recording stopped with an error.');stopRec()};
-  m.start(1000);if(mic){me.dog=setTimeout(()=>{if(rec===me&&!parts.length&&mic.getAudioTracks()[0]?.muted&&m.state==='recording'){me.late=setTimeout(me.end,1500);try{m.stop()}catch{}}},6000);mic.getAudioTracks()[0].onmute=()=>rec===me&&toast('The microphone was cut off. A phone call may be using it.',9000)}me.iv=setInterval(recUi,250);navigator.wakeLock?.request('screen').then(l=>rec===me?me.lock=l:l.release()).catch(()=>{});recUi();wake();const lb=mic?.getAudioTracks()[0]?.label;toast(lb?'Recording. Microphone: '+lb:'Recording without sound.',2500)};
+  m.start(1000);if(SHELL)host('awake',{on:true}).catch(()=>{});if(mic){me.dog=setTimeout(()=>{if(rec===me&&!parts.length&&mic.getAudioTracks()[0]?.muted&&m.state==='recording'){me.late=setTimeout(me.end,1500);try{m.stop()}catch{}}},6000);mic.getAudioTracks()[0].onmute=()=>rec===me&&toast('The microphone was cut off. A phone call may be using it.',9000)}me.iv=setInterval(recUi,250);navigator.wakeLock?.request('screen').then(l=>rec===me?me.lock=l:l.release()).catch(()=>{});recUi();wake();const lb=mic?.getAudioTracks()[0]?.label;toast(lb?'Recording. Microphone: '+lb:'Recording without sound.',2500)};
 /* if the browser never reports the end, finish with what there is */
 const stopRec=()=>{const me=rec;if(!me)return;if(!me.late){me.late=setTimeout(me.end,15000);toast('Finishing the video…',15000)}try{me.m.state!=='inactive'?me.m.stop():me.end()}catch{me.end()}};
 const unlock=()=>{const zs=L?.s;lock=0;if(rc){rc.remove();rc.width=0;rc=rx=null}if(doc&&shown>=0&&zs){const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,Math.min(ZMAX,zs/one.s)),ox:V.ox,oy:V.oy};if(V.z<1.04)V={z:1,ox:0,oy:0};paint()}};
@@ -531,11 +549,17 @@ $('vSave').onclick=async()=>{if(await saveFile(clip.name.replace(/[\\/:*?"<>|]/g
 $('vClose').onclick=hideClip;
 
 /* ---------- offline copy, when hosted as an installable app ---------- */
-if(!window.claude&&location.protocol==='https:'||location.hostname==='127.0.0.1')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+if(!SHELL&&(!window.claude&&location.protocol==='https:'||location.hostname==='127.0.0.1'))navigator.serviceWorker?.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
 
+$('galT').textContent=GAL;$('vSaveT').textContent='Save to '+GAL;$('vHow').hidden=!!SHELL||GAL!=='Photos';
+let lastTool='pen';
+/* called by the apps: a PDF opened from elsewhere, Android's back button, a double tap on the Pencil */
+window.boardOpen=async(name,url)=>{await booted;if(rec){toast('Stop the recording first.');return}fileFor='open';try{const b=await(await fetch(url)).blob();await take(new File([b],name,{type:'application/pdf'}))}catch{toast('This file could not be read.',6000)}};
+window.boardBack=()=>{if(!$('clip').hidden)hideClip();else if(POPS.some(p=>!$(p).hidden))closePops();else if(document.body.classList.contains('full'))setFull(false);else if($('home').hidden)goHome();else return false;return true};
+window.boardPencil=()=>{if(S.tool==='er')S.tool=lastTool;else{lastTool=S.tool;S.tool='er'}finish();keep();optsUi();toast(S.tool==='er'?'Eraser':{pen:'Pen',hl:'Highlight',laser:'Pointer'}[S.tool],900)};
 /* ---------- boot ---------- */
-(async()=>{optsUi();moreUi();undoUi();document.fonts.load('600 20px Geist').catch(()=>{});idb=await openDb();if(!idb)$('storeNote').textContent='This browser blocks storage, so everything is lost when the page closes. Export your work as PDF.';
+const booted=(async()=>{bars();optsUi();moreUi();undoUi();document.fonts.load('600 20px Geist').catch(()=>{});idb=await openDb();if(!idb)$('storeNote').textContent='This browser blocks storage, so everything is lost when the page closes. Export your work as PDF.';
   await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);let L=[];try{L=(await all('docs')).sort((a,b)=>b.at-a.at)}catch{}let id;try{id=sessionStorage.getItem('open')}catch{}const d=id&&L.find(x=>x.id===id);if(d)await setDoc(d);else await listDocs()})();
 window.__t={get s(){return{home:!$('home').hidden,z:+V.z.toFixed(2),rec:!!rec,cur,shown,n:doc?.pages.length,st:doc?.pages[shown]?.st.length,laser:laser.s.length,tool:S.tool}},exportPdf,get clip(){return clip}};
 }

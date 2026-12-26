@@ -3,3 +3,8 @@ DerivedData/
 xcuserdata/
 .DS_Store
 .wrangler/
+.gradle/
+local.properties
+*.jks
+*.keystore
+out/

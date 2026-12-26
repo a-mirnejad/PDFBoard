@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'io.github.a_mirnejad.pdfboard'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.a_mirnejad.pdfboard'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    // The page itself is the web app in the web folder: one source for the browser, the iPad and Android.
+    sourceSets { main { assets.srcDirs = ['../../web'] } }
+    signingConfigs {
+        release {
+            // The key is never in this repository. The release workflow gives it through these variables.
+            def key = System.getenv('PDFBOARD_KEYSTORE')
+            if (key) {
+                storeFile file(key)
+                storePassword System.getenv('PDFBOARD_KEY_PASSWORD')
+                keyAlias 'pdfboard'
+                keyPassword System.getenv('PDFBOARD_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        // Has its own id, so a test build never replaces the real app or touches its files.
+        debug { applicationIdSuffix '.test' }
+        release { if (System.getenv('PDFBOARD_KEYSTORE')) signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildFeatures { buildConfig true }
+}

@@ -43,12 +43,6 @@
 	<string>Records your voice with the lesson when sound is turned on.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves your recorded lessons to Photos.</string>
-	<key>UIAppFonts</key>
-	<array>
-		<string>Geist-Regular.ttf</string>
-		<string>Geist-Medium.ttf</string>
-		<string>Geist-SemiBold.ttf</string>
-	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -56,8 +50,6 @@
 		<key>UISceneConfigurations</key>
 		<dict/>
 	</dict>
-	<key>UIFileSharingEnabled</key>
-	<true/>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIRequiredDeviceCapabilities</key>
