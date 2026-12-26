@@ -56,7 +56,7 @@ The web app is the `web` folder. Host it on any HTTPS address; there is nothing 
 
 | | Needs | Tested on |
 | --- | --- | --- |
-| Android app | Android 10 or later, with an up-to-date Android System WebView | Android 14 (phone size) and Android 15 (tablet size), in emulators |
+| Android app | Android 10 or later, with an up-to-date Android System WebView | Android 14 (phone size), 15 and 16 (tablet size), in emulators |
 | iPad and iPhone app | iPadOS or iOS 16 or later | iPadOS 26.2 and iOS 18.5, in simulators |
 | Web app | A current Safari, Chrome or Edge. Recording in Safari needs iPadOS 14.3 or later | iPad Air (5th generation) with Apple Pencil (2nd generation); Chromium |
 
