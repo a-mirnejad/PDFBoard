@@ -531,7 +531,8 @@ const probes=[];const format=async()=>{const can=FORMATS.filter(t=>MediaRecorder
 let starting=false;
 const recStart=async()=>{if(starting||rec)return;starting=true;try{await recGo()}finally{starting=false;recUi()}};
 const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('This browser cannot record video. Update it and the system, then try again.',6000);return}
-  hideClip();const type=await format();let mic=null;if(S.mic){await save();try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}})}catch(e){toast('No microphone. If you have just allowed it, press Record again. Otherwise allow it in Settings, or turn Sound off.',9000);return}}
+  hideClip();const type=await format();let mic=null;if(S.mic){await save();try{const ask=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true}});let late=false;mic=await Promise.race([ask,new Promise((_,j)=>setTimeout(()=>{late=true;j(Error('late'))},25000))]).finally(()=>{if(late)ask.then(s=>s.getTracks().forEach(t=>t.stop()),()=>{})})}catch(e){if(e.message==='late'){toast('The microphone did not answer. Press Record again, or turn Sound off.',9000);return}
+    toast('No microphone. If you have just allowed it, press Record again. Otherwise allow it in Settings, or turn Sound off.',9000);return}}
   paint();if(L.w<2){mic?.getTracks().forEach(t=>t.stop());return}
   if(mic){const t=mic.getAudioTracks()[0];if(t.muted)await new Promise(r=>{t.onunmute=r;setTimeout(r,ANDROID?5000:1200)});if(t.muted||t.readyState==='ended'){mic.getTracks().forEach(t=>t.stop());toast(DEAD,12000);return}}
   const zs=L.s;lock=L.pw/L.ph;const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,zs/one.s),ox:L.ox,oy:L.oy};paint();
