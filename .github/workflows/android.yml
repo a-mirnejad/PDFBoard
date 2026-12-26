@@ -28,11 +28,14 @@ jobs:
           api-level: ${{ inputs.api }}
           target: google_apis
           arch: x86_64
+          cores: 4
+          ram-size: 4096M
           profile: ${{ inputs.profile }}
           disable-animations: true
           script: python3 -u android/test.py android/app/build/outputs/apk/debug/app-debug.apk web-test/t.pdf /tmp/out 2>&1 | tee /tmp/out/log.txt
       - run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/out/
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; for v in /tmp/out/video/*; do ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,nb_read_frames:format=duration -of compact "$v"; done | tee -a /tmp/out/log.txt
           cp android/app/build/reports/lint-results-debug.txt /tmp/out/ || true
           cd /tmp/out && git init -q -b android-results && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Android results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-results

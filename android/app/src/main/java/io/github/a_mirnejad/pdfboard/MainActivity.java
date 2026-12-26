@@ -11,6 +11,9 @@ import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.media.MediaCodec;
+import android.media.MediaExtractor;
+import android.media.MediaMuxer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -44,6 +47,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.Map;
 import java.util.UUID;
@@ -324,7 +328,8 @@ public final class MainActivity extends Activity {
                     File f = new File(saveDir(), a.getString("id"));
                     try {
                         boolean video = what[1].startsWith("video/");
-                        store(f, what[0], what[1], video);
+                        File better = video ? tidy(f, what[1]) : null;
+                        try { store(better == null ? f : better, what[0], what[1], video); } finally { if (better != null) better.delete(); }
                         return new JSONObject().put("ok", true).put("note", video ? "" : "Saved in Downloads, folder PDF Board.").toString();
                     } catch (Exception e) {
                         return new JSONObject().put("ok", false).put("note", "Not saved. Is there enough free space?").toString();
@@ -351,6 +356,38 @@ public final class MainActivity extends Activity {
                     return "true";
                 }
                 default: return "null";
+            }
+        }
+
+        /** A recording made live has no length or index in it. Written again, without encoding, it can be searched in the gallery. */
+        private File tidy(File from, String type) {
+            File to = new File(from.getPath() + ".tidy");
+            MediaExtractor in = new MediaExtractor();
+            MediaMuxer out = null;
+            try {
+                in.setDataSource(from.getPath());
+                out = new MediaMuxer(to.getPath(), type.contains("webm") ? MediaMuxer.OutputFormat.MUXER_OUTPUT_WEBM : MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
+                for (int i = 0; i < in.getTrackCount(); i++) {
+                    out.addTrack(in.getTrackFormat(i));
+                    in.selectTrack(i);
+                }
+                out.start();
+                ByteBuffer data = ByteBuffer.allocateDirect(8 << 20);
+                MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+                for (int n; (n = in.readSampleData(data, 0)) >= 0; in.advance()) {
+                    info.set(0, n, in.getSampleTime(), (in.getSampleFlags() & MediaExtractor.SAMPLE_FLAG_SYNC) != 0 ? MediaCodec.BUFFER_FLAG_KEY_FRAME : 0);
+                    out.writeSampleData(in.getSampleTrackIndex(), data, info);
+                }
+                out.stop();
+                out.release();
+                return to;
+            } catch (Exception e) { // the original is still good
+                android.util.Log.w("pdfboard", "tidy", e);
+                try { if (out != null) out.release(); } catch (Exception ignored) { }
+                to.delete();
+                return null;
+            } finally {
+                in.release();
             }
         }
 
