@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.database.Cursor;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.media.MediaCodec;
@@ -225,6 +226,12 @@ public final class MainActivity extends Activity {
     }
 
     private final class Chrome extends WebChromeClient {
+        /** Without this, a video shows Android's grey play picture before it starts. */
+        @Override
+        public Bitmap getDefaultVideoPoster() {
+            return Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+        }
+
         @Override
         public void onPermissionRequest(PermissionRequest request) {
             runOnUiThread(() -> {

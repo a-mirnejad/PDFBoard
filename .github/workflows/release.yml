@@ -1,0 +1,46 @@
+# Makes a release: a signed APK, an unsigned IPA for sideloading, and the web app as a zip.
+# Needs two repository secrets: PDFBOARD_KEYSTORE_B64 (the signing key, base64) and PDFBOARD_KEY_PASSWORD.
+name: Release
+on:
+  push: { tags: ['v*'] }
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - env:
+          KEY: ${{ secrets.PDFBOARD_KEYSTORE_B64 }}
+          PDFBOARD_KEY_PASSWORD: ${{ secrets.PDFBOARD_KEY_PASSWORD }}
+        run: |
+          [ -n "$KEY" ] || { echo "The signing secrets are missing."; exit 1; }
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.jks"; export PDFBOARD_KEYSTORE="$RUNNER_TEMP/key.jks"
+          grep -q "versionName '${GITHUB_REF_NAME#v}'" android/app/build.gradle || { echo "The tag and versionName differ."; exit 1; }
+          cd android && gradle --no-daemon -q assembleRelease; rm "$RUNNER_TEMP/key.jks"
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk
+          mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk ../out/PDFBoard-${GITHUB_REF_NAME#v}.apk
+          cd ../web && zip -qr ../out/PDFBoard-web-${GITHUB_REF_NAME#v}.zip .
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: out }
+  ipad:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          xcodebuild -project PDFBoard.xcodeproj -target PDFBoard -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build | tail -2
+          mkdir -p Payload out && cp -R build/Release-iphoneos/PDFBoard.app Payload/ && zip -qr out/PDFBoard-${GITHUB_REF_NAME#v}-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: ipad, path: out }
+  publish:
+    needs: [android, ipad]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: cd out && sha256sum * > SHA256SUMS.txt && gh release create "$GITHUB_REF_NAME" * -R "$GITHUB_REPOSITORY" --title "PDF Board ${GITHUB_REF_NAME#v}" --generate-notes
+        env: { GH_TOKEN: '${{ github.token }}' }

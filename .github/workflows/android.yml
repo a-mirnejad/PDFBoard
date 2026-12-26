@@ -5,6 +5,7 @@ on:
     inputs:
       api: { description: Android API level, default: '35' }
       profile: { description: Device, default: pixel_tablet }
+      size: { description: Screen size in the test, default: 1280x800 }
 permissions:
   contents: write # only for the android-results branch
 jobs:
@@ -23,6 +24,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           pip -q install websocket-client && mkdir -p /tmp/out
       - uses: reactivecircus/android-emulator-runner@v2
+        env: { SIZE: '${{ inputs.size }}' }
         continue-on-error: true
         with:
           api-level: ${{ inputs.api }}

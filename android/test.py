@@ -37,7 +37,7 @@ class Page:
 def shot(n): open(f'{OUT}/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p', raw=True))
 
 print(adb('install', '-r', APK)); print('Android', sh('getprop ro.build.version.release'), sh('wm size'), sh('wm density')); print(sh('dumpsys webviewupdate | grep -i "current webview"'))
-sh('pm grant ' + ID + ' android.permission.RECORD_AUDIO'); sh('wm size 1280x800'); sh('wm density 160'); sh('settings put system accelerometer_rotation 0'); sh('settings put secure immersive_mode_confirmations confirmed')
+sh('pm grant ' + ID + ' android.permission.RECORD_AUDIO'); sh('wm size ' + os.environ.get('SIZE', '1280x800')); sh('wm density 160'); sh('settings put system accelerometer_rotation 0'); sh('settings put secure immersive_mode_confirmations confirmed')
 adb('push', PDF, '/sdcard/Download/lesson.pdf'); print(sh('content call --method scan_volume --uri content://media --arg external_primary')); time.sleep(3)
 row = re.search(r'_id=(\d+)', sh("content query --uri content://media/external/file --projection _id:_display_name --where \"_display_name='lesson.pdf'\""))
 sh('am start -W -n ' + ACT); p = Page(); time.sleep(4)
@@ -55,7 +55,7 @@ def box():
 # where the web view starts on the screen
 def place():
     p.js("window.__xy=null;addEventListener('pointerdown',e=>window.__xy=[e.clientX*devicePixelRatio,e.clientY*devicePixelRatio,e.pointerType,e.pressure,e.width,e.height],true)")
-place(); sh('input touchscreen tap 640 500'); time.sleep(1); xy = p.js('__xy'); p.left, p.top = 640 - xy[0], 500 - xy[1]; print('web view starts at', p.left, p.top, xy); time.sleep(1)
+place(); sh('input touchscreen tap 200 500'); time.sleep(1.5); xy = p.js('__xy'); p.left, p.top = 200 - xy[0], 500 - xy[1]; print('web view starts at', p.left, p.top, xy); time.sleep(1)
 p.js("document.querySelector('[data-t=pen]').click()")
 g = box(); c0 = p.st()['cur']
 def pen(x0, y0, x1, y1, ms=400): a, b = box()(x0, y0), box()(x1, y1); sh(f'input stylus swipe {a[0]} {a[1]} {b[0]} {b[1]} {ms}')
@@ -63,7 +63,7 @@ def finger(x0, y0, x1=None, y1=None, ms=120):
     a = box()(x0, y0)
     if x1 is None: sh(f'input touchscreen tap {a[0]} {a[1]}')
     else: b = box()(x1, y1); sh(f'input touchscreen swipe {a[0]} {a[1]} {b[0]} {b[1]} {ms}')
-n = p.st()['st']; pen(.2, .3, .8, .35); pen(.2, .5, .8, .55); time.sleep(.5); s = p.st(); check('stylus writes', s['st'] == n + 2 and s['cur'] == c0, str(s) + str(p.js('__xy')))
+[(p.js("document.getElementById('prevB').click()"), time.sleep(.3)) for _ in range(p.st()['cur'])]; c0 = 0; n = p.st()['st']; pen(.2, .3, .8, .35); pen(.2, .5, .8, .55); time.sleep(.5); s = p.st(); check('stylus writes', s['st'] == n + 2 and s['cur'] == c0, str(s) + str(p.js('__xy')))
 time.sleep(1.2); c = p.st()['cur']; finger(.9, .5); time.sleep(.6); check('finger tap: next page', p.st()['cur'] == c + 1, str(p.js('__xy')))
 finger(.8, .5, .3, .5); time.sleep(.6); check('swipe left: next page', p.st()['cur'] == c + 2)
 finger(.3, .5, .8, .5); time.sleep(.6); check('swipe right: back', p.st()['cur'] == c + 1); finger(.1, .5); time.sleep(.6); check('finger tap: previous page', p.st()['cur'] == c)
