@@ -196,6 +196,7 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.a-mirnejad.pdfboard";
+				OTHER_LDFLAGS = "-Wl,-dead_strip_dylibs";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -215,6 +216,7 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.a-mirnejad.pdfboard";
+				OTHER_LDFLAGS = "-Wl,-dead_strip_dylibs";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

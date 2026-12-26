@@ -70,8 +70,9 @@ final class BoardController: UIViewController {
         do { try FileManager.default.copyItem(at: url, to: copy) } catch { return }
         for old in incoming.values { try? FileManager.default.removeItem(at: old) }
         incoming = [id: copy]
-        web.callAsyncJavaScript("window.boardOpen(name, url)", arguments: ["name": url.lastPathComponent, "url": "incoming/" + id],
-                                in: nil, in: .page, completionHandler: nil)
+        // As JSON, so that no file name can become code.
+        guard let words = try? JSONSerialization.data(withJSONObject: [url.lastPathComponent, "incoming/" + id]), let text = String(data: words, encoding: .utf8) else { return }
+        web.evaluateJavaScript("window.boardOpen(..." + text + "); 0", completionHandler: nil)
     }
 
     // MARK: Saving

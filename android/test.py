@@ -14,6 +14,9 @@ def sh(c): return adb('shell', c)
 def check(name, good, extra=''):
     print('ok  ' if good else 'BAD ', name, extra, flush=True)
     if not good: failed.append(name)
+def crash(t, e, b):
+    print(e); shot('99-error'); print(sh('logcat -d | grep -E "pdfboard|chromium|AndroidRuntime|DEBUG|lowmemory|Killing" | tail -60')); sys.__excepthook__(t, e, b)
+sys.excepthook = crash
 class Page:
     """The page inside the app, through Android's own inspector (debug builds only)."""
     def __init__(self):
@@ -32,7 +35,9 @@ class Page:
         self.ws.send(json.dumps({'id': self.n, 'method': 'Runtime.evaluate', 'params': {'expression': code, 'awaitPromise': True, 'returnByValue': True, 'userGesture': True}}))
         while True:
             m = json.loads(self.ws.recv())
-            if m.get('id') == self.n: return m['result']['result'].get('value', m['result'].get('exceptionDetails'))
+            if m.get('id') == self.n:
+                if 'result' not in m: raise RuntimeError(m)
+                return m['result']['result'].get('value', m['result'].get('exceptionDetails'))
     def st(self): return self.js('__t.s')
 def shot(n): open(f'{OUT}/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p', raw=True))
 

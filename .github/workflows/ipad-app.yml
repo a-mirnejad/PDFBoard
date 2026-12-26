@@ -19,6 +19,7 @@ jobs:
             xcodebuild -project PDFBoard.xcodeproj -target PDFBoard -configuration $1 -sdk $2 CODE_SIGNING_ALLOWED=NO build > /tmp/ipad/build-$1.log 2>&1 || true
             grep -E "error:|warning:.*swift|BUILD" /tmp/ipad/build-$1.log | tee -a /tmp/ipad/log.txt
           done
+          for d in iphoneos:Release iphonesimulator:Debug; do for b in build/${d#*:}-${d%:*}/PDFBoard.app/PDFBoard*; do otool -L "$b" | grep -i swiftWebKit | sed "s/^/linked in ${d#*:}: /"; done; done | tee -a /tmp/ipad/log.txt
           LINE=$(xcrun simctl list devices available | grep -E -- "-- iOS|iPad|iPhone" | awk -v d="${{ inputs.device }}" '/-- iOS/{os=$0} $0~d && !/-- iOS/{print os, $0; exit}')
           echo "$LINE" | tee -a /tmp/ipad/log.txt; DEVICE=$(echo "$LINE" | grep -oE "[0-9A-F-]{36}")
           xcrun simctl boot $DEVICE; xcrun simctl bootstatus $DEVICE >/dev/null
