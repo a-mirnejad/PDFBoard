@@ -1,62 +1,141 @@
-# PDF Board
+<p align="center"><img src="docs/icon.png" width="112" alt=""></p>
+<h1 align="center">PDF Board</h1>
+<p align="center">Teach from a PDF. Write with a pen, point with a laser, and record only the page.</p>
 
-An iPad app for teaching from PDFs: write with Apple Pencil, point with a laser, turn pages with no animation, and record only the page.
+![PDF Board on a tablet](docs/tablet.png)
 
-- Made for iPad Air (5th generation) with Apple Pencil (2nd generation). iPadOS 16 or later.
-- Swift and UIKit. No packages to install.
+PDF Board is made for recording lessons on a tablet. The next page appears at once with no animation, your palm never disturbs the writing, and the video shows the page alone, never the toolbar.
 
-## Install it on the iPad
+It runs on iPad, iPhone, Android tablets and phones, and in the browser. Everything stays on your device: there is no account, no server and no tracking.
 
-You need a Mac with Xcode 16 or later, the iPad, and a cable.
+## Features
 
-1. Open `PDFBoard.xcodeproj`.
-2. In Xcode > Settings > Accounts, sign in with an Apple Account. A free one works.
-3. Select the PDFBoard project, then the PDFBoard target, then Signing & Capabilities. Choose your team.
-4. Change the Bundle Identifier from `com.example.pdfboard` to something of your own, such as `com.yourname.pdfboard`.
-5. Connect the iPad, unlock it, and tap Trust.
-6. On the iPad, turn on Settings > Privacy & Security > Developer Mode. It restarts. The switch appears after Xcode has seen the iPad.
-7. Choose the iPad at the top of the Xcode window. Set Product > Scheme > Edit Scheme > Run > Build Configuration to Release, which makes writing smoother. Press Run.
-8. If the iPad refuses to open the app, go to Settings > General > VPN & Device Management and trust the developer.
+**Pages**
+- Tap the right third for the next page and the left third for the previous one. No animation.
+- Swipe left or right with one finger. You can turn this off in the menu.
+- Double tap or pinch to zoom, up to 6 times. Drag to move around.
+- Add blank, lined, grid or dark pages, or pages from another PDF. Duplicate, reorder and delete them.
+- Start a 4:3 or 16:9 notebook without a PDF.
 
-With a free Apple Account the app stops opening after 7 days. Run it again from Xcode with the same Bundle Identifier. The documents stay if the app is not deleted first. With a paid Apple Developer Program membership it lasts about a year.
+**Writing**
+- Pen with pressure, neon pen, highlighter, and an eraser that removes whole strokes. Undo and redo.
+- Palm rejection: once a pen is used, only the pen writes and only fingers turn pages.
+- A pen's side button or eraser end erases. In the iPad app, double tapping the Pencil switches to the eraser and back.
+- No pen? Turn on "Draw with finger".
 
-On iPadOS 26 or later, choose Settings > Multitasking & Gestures > Full Screen Apps, so that no window frame shows around the page.
+**Laser pointer**
+- A dot or a trail, in normal or neon colours. It stays for 0 to 10 seconds after you lift the pen, then fades.
 
-## Please test on the iPad
+**Recording**
+- The video is built from the page, your ink and the pointer. Toolbars, notifications and the rest of the screen are never in it.
+- With or without sound. Pause and resume.
+- Save it to Photos or Gallery.
 
-If the build stops, send back the full error text.
+**Also**
+- Full screen shows nothing but the page. Swipe up to leave it.
+- Export the PDF with your ink as real vector lines.
+- Works offline. Light and dark.
 
-| Test | Expected |
+| Full screen | Phone |
 | --- | --- |
-| Tap the right half with a finger | Next page at once, no animation |
-| Tap the left third | Previous page |
-| Write with your palm resting on the page | Only the Pencil writes; the page does not turn |
-| Pointer: Dot and Trail, Normal and Neon | It stays for the chosen time after the Pencil is lifted |
-| Full screen, then a two-finger tap | Only the page; then the tools appear |
-| Record with sound | The video shows only the page, and the voice is in step |
-| Record with the microphone button off | A video with no sound track |
-| Hold the microphone button | A list of microphones, with AirPods if connected |
-| Pause, then resume | No gap, and the voice stays in step |
+| ![Full screen](docs/full-screen.png) | ![Phone](docs/phone.png) |
 
-## Web app
+## Get it
 
-`web/` is the same tool for a browser. It needs no Mac. Host the folder on any HTTPS address, open it in Safari on the iPad, then tap Share > Add to Home Screen. After that it opens like an app and works offline. Files and ink stay on that iPad.
-
-## Where things are
-
-| File | Job |
+| Device | How |
 | --- | --- |
-| `BoardView.swift` | Touches, palm rejection, the page, the ink and the pointer |
-| `Recorder.swift` | Builds the video from the page, not from the screen |
-| `PageRenderer.swift` | Draws pages ahead of time; PDF export |
-| `Drawing.swift` | How strokes, neon and paper look |
-| `MainViewController.swift` | Connects everything |
-| `Bars.swift`, `Panels.swift` | Toolbar, options, files and pages |
-| `Theme.swift` | Colours, font and logo |
-| `Model.swift`, `Store.swift` | Data and saving |
-| `web-test/` | Browser test of the web app |
-| `SelfTest.swift` | Timings and a test video; Debug builds only |
+| **Android** | Download `PDFBoard-x.y.z.apk` from [Releases](../../releases) and open it. Android asks you to allow installs from that app once. |
+| **iPad or iPhone, simplest** | Use the web app: open it in Safari, then Share > Add to Home Screen. |
+| **iPad or iPhone, as an app** | Build it with Xcode, or sign the IPA from [Releases](../../releases) with your own Apple Account. See [below](#ipad-and-iphone-app). |
+| **Computer** | Open the web app in a browser. |
 
-## Licences
+The web app is the `web` folder. Host it on any HTTPS address; there is nothing to build and no server code. With Cloudflare, `wrangler.jsonc` is ready to use.
 
-The Geist typeface is under the SIL Open Font License; see `PDFBoard/Fonts/OFL.txt`. The web app also uses pdf.js (Apache 2.0), pdf-lib (MIT) and Lucide icons (ISC).
+## Compatibility
+
+| | Needs | Tested on |
+| --- | --- | --- |
+| Android app | Android 10 or later, with an up-to-date Android System WebView | Android 14 (phone size) and 15 (tablet size), in emulators |
+| iPad and iPhone app | iPadOS or iOS 16 or later | iPadOS 26.2 and iOS 18.5, in simulators |
+| Web app | A current Safari, Chrome or Edge. Recording in Safari needs iPadOS 14.3 or later | iPad Air (5th generation) with Apple Pencil (2nd generation); Chromium |
+
+Emulators have no real pen, palm or hardware video encoder. If you try PDF Board on a device that is not listed here, please [open an issue](../../issues) and say how it went.
+
+### Pens
+
+| Pen | Works | Notes |
+| --- | --- | --- |
+| Apple Pencil Pro, 2nd generation | Yes | Pressure. Double tap for the eraser, in the app |
+| Apple Pencil 1st generation | Yes | Pressure |
+| Apple Pencil (USB-C) | Yes | [Has no pressure](https://www.apple.com/apple-pencil/), so lines have an even width |
+| Samsung S Pen, and pens for other Android devices with an active digitizer (USI, Wacom and similar) | Yes | Pressure if the pen has it. Side button or eraser end erases, if the device passes it on |
+| Pens for iPad from other makers | Yes | Even width if the pen has no pressure |
+| Simple rubber-tip pens | Partly | The device sees them as a finger. Turn on "Draw with finger"; there is no palm rejection |
+
+The app uses whatever the system reports as a pen, so there is no list of approved models. Only the pens under "Tested on" have been tried by hand.
+
+Which Pencil fits which iPad ([Apple's list](https://support.apple.com/en-us/108937)):
+
+| Pencil | iPad |
+| --- | --- |
+| Pro | iPad Pro (M4, M5), iPad Air (M2, M3, M4), iPad mini (A17 Pro, A20 Pro) |
+| USB-C | All of the above, iPad Pro 11-inch (1st to 4th gen), iPad Pro 12.9-inch (3rd to 6th gen), iPad Air (4th, 5th gen), iPad (10th gen, A16), iPad mini (6th gen), iPhone Duo |
+| 2nd generation | iPad Pro 11-inch (1st to 4th gen), iPad Pro 12.9-inch (3rd to 6th gen), iPad Air (4th, 5th gen), iPad mini (6th gen) |
+| 1st generation | iPad (6th to 10th gen, A16), iPad Air (3rd gen), iPad mini (5th gen), iPad Pro 9.7-inch, 10.5-inch and 12.9-inch (1st, 2nd gen) |
+
+### Known limits
+
+- Video is MP4 on iPad and iPhone. On Android it is MP4 where the device can make it in hardware, otherwise WebM at up to 1280 pixels. The app tries the formats once and remembers the first that works.
+- PDFs with a password do not open. Make an unlocked copy first.
+- Files and ink are kept on one device and do not sync. Deleting the app deletes them, so export what matters.
+- The interface is in English.
+
+## Privacy
+
+PDFs, ink and recordings are stored only on your device. The app sends nothing anywhere; the Android app does not even have permission to use the internet. The microphone is used only while you record with sound on.
+
+## iPad and iPhone app
+
+You need a Mac with Xcode 16 or later.
+
+1. Open `PDFBoard.xcodeproj`. In Signing & Capabilities choose your team; a free Apple Account works.
+2. Change the Bundle Identifier to something of your own.
+3. Connect the device, turn on Settings > Privacy & Security > Developer Mode on it, choose it at the top of Xcode and press Run.
+4. If it refuses to open, trust the developer in Settings > General > VPN & Device Management.
+
+With a free account the app stops opening after 7 days; run it again from Xcode. Your files stay as long as you do not delete the app.
+
+Without a Mac, a tool such as AltStore or Sideloadly can sign the unsigned IPA with your own Apple Account. The same 7 days apply.
+
+## Building the Android app
+
+Install the Android SDK, JDK 17 and Gradle 8.14, then:
+
+```
+cd android
+gradle assembleDebug
+```
+
+## How it is made
+
+One page, `web/index.html`, is the whole app. The iPad and Android apps contain that page and add what a browser cannot do alone: saving straight to the gallery, a hidden status bar, opening PDFs from other apps, and the Pencil's double tap.
+
+| Path | What it is |
+| --- | --- |
+| `web/` | The app: plain HTML, CSS and JavaScript |
+| `PDFBoard/`, `PDFBoard.xcodeproj` | The iPad and iPhone app, in Swift |
+| `android/` | The Android app, in Java, with no libraries |
+| `web-test/`, `android/test.py` | Tests with real touches in a browser, simulator and emulator |
+| `.github/workflows/` | Runs those tests by hand, and makes a release when a `v*` tag is pushed |
+
+An earlier iPad app written wholly in Swift is kept in the `native-swift` branch and is no longer updated.
+
+## Contributing
+
+Bug reports and pull requests are welcome. For a bug, please give the device, the system version, the pen, and what you did.
+
+## Licence
+
+[MIT](LICENSE). PDF Board includes [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0), [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT), [Lucide](https://lucide.dev) icons (ISC) and the [Geist](https://github.com/vercel/geist-font) typeface (SIL Open Font License). Their texts are in `licences/`.
+
+PDF Board is not connected with Apple, Samsung or Google. Product names belong to their owners.
