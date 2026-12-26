@@ -71,9 +71,9 @@ shot('02-page')
 p.js("document.querySelector('[data-t=laser]').click()"); p.js("document.getElementById('fullB').click()"); time.sleep(4)
 b = p.js('[innerWidth*devicePixelRatio,innerHeight*devicePixelRatio]'); real = [int(x) for x in re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]]; check('full screen covers the display', abs(b[0] * b[1] - real[0] * real[1]) < real[0] * 8, f'{b} {real}'); shot('03-full')
 p.js("document.getElementById('recB').click()"); [time.sleep(1) for _ in range(45) if not p.st()['rec']]; time.sleep(1); print('probes', p.js('__t.probes')); print('chosen', p.js("JSON.parse(localStorage.getItem('pdfboard')).codec?.t")); check('recording runs', p.st()['rec'], str(p.js("document.getElementById('toast').textContent")))
-t0 = time.time()
+t0 = time.time(); p.js('window.__a=Date.now()')
 for i in range(6): pen(.2, .3 + i * .1, .8, .35 + i * .1, 900)
-shot('04-recording'); print('recorded about', round(time.time() - t0), 's'); p.js("document.getElementById('recB').click()")
+shot('04-recording'); print('host clock', round(time.time() - t0), 's, page clock', p.js('(Date.now()-__a)/1000'), 'button', p.js("document.getElementById('recT').textContent")); p.js("document.getElementById('recB').click()")
 for _ in range(20):
     time.sleep(1); clip = p.js("__t.clip&&[__t.clip.b.size,__t.clip.b.type]")
     if clip: break
