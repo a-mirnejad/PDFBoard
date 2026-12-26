@@ -95,7 +95,15 @@ b = p.js('[innerWidth*devicePixelRatio,innerHeight*devicePixelRatio]'); real = [
 mic = p.js("Promise.race([navigator.mediaDevices.getUserMedia({audio:true}).then(async s=>{const t=s.getTracks()[0];for(let i=0;i<30&&t.muted;i++)await new Promise(r=>setTimeout(r,200));const m=t.muted;t.stop();return m?'muted':'answers'},e=>e.name),new Promise(r=>setTimeout(r,15000,'silent'))])")
 print('microphone', mic, '|', sh('dumpsys audio | grep -iE "input|mic" | head -5'))
 if mic != 'answers': p.js("document.getElementById('micB').click()")
-p.js("document.getElementById('recB').click()"); [time.sleep(1) for _ in range(45) if not p.st()['rec']]; time.sleep(1); print('probes', p.js('__t.probes')); print('chosen', p.js("JSON.parse(localStorage.getItem('pdfboard')).codec?.t")); check('recording runs', p.st()['rec'], str(p.js("document.getElementById('toast').textContent")))
+def record():
+    p.js("document.getElementById('recB').click()"); [time.sleep(1) for _ in range(45) if not p.st()['rec']]; time.sleep(1)
+for round_ in range(4):
+    try: record(); break
+    except websocket.WebSocketException:  # the emulator's own video encoder can crash the page; the app must recover by itself
+        time.sleep(8); left, top = p.left, p.top; p = Page(); time.sleep(4); p.left, p.top = left, top
+        s = p.st(); print('the page crashed;', s, p.js("JSON.stringify(JSON.parse(localStorage.getItem('pdfboard')).bad)")); check('back in the same file after a crash', not s['home'] and s['st'] == 2)
+        p.js("document.querySelector('[data-t=laser]').click()"); p.js("document.getElementById('fullB').click()"); time.sleep(3)
+pass; print('probes', p.js('__t.probes')); print('chosen', p.js("JSON.parse(localStorage.getItem('pdfboard')).codec?.t")); check('recording runs', p.st()['rec'], str(p.js("document.getElementById('toast').textContent")))
 t0 = time.time(); p.js('window.__a=Date.now()')
 for i in range(6): pen(.2, .3 + i * .1, .8, .35 + i * .1, 900)
 shot('04-recording'); print('host clock', round(time.time() - t0), 's, page clock', p.js('(Date.now()-__a)/1000'), 'button', p.js("document.getElementById('recT').textContent")); p.js("document.getElementById('recB').click()")
