@@ -11,7 +11,8 @@ android {
         versionName '1.0.0'
     }
     // The page itself is the web app in the web folder: one source for the browser, the iPad and Android.
-    sourceSets { main { assets.srcDirs = ['../../web'] } }
+    // src/main/assets has only the Persian typeface, which the web app does not need.
+    sourceSets { main { assets.srcDirs = ['../../web', 'src/main/assets'] } }
     signingConfigs {
         release {
             // The key is never in this repository. The release workflow gives it through these variables.

@@ -52,7 +52,14 @@ sh('pm grant ' + ID + ' android.permission.RECORD_AUDIO'); sh('wm size ' + os.en
 adb('push', PDF, '/sdcard/Download/lesson.pdf'); print(sh('content call --method scan_volume --uri content://media --arg external_primary')); time.sleep(3)
 row = re.search(r'_id=(\d+)', sh("content query --uri content://media/external/file --projection _id:_display_name --where \"_display_name='lesson.pdf'\""))
 sh('am start -W -n ' + ACT); p = Page(); time.sleep(4)
-print(p.js('navigator.userAgent')); check('page starts, secure', p.js('isSecureContext') and p.st()['home']); time.sleep(3); shot('01-home')
+print(p.js('navigator.userAgent')); check('page starts, secure', p.js('isSecureContext') and p.st()['home']); time.sleep(3); shot('00-language')
+check('asks for the language on the first start', p.js("!document.getElementById('lang').hidden"))
+for _ in range(12):  # a slow emulator may still show a message of its own over the app
+    b = p.js("(()=>{const r=document.querySelector('[data-l=fa]').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,devicePixelRatio,innerHeight]})()")
+    size = re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]; bar = 24 if '1280' in size else 52  # height of the status bar in the test sizes
+    sh(f'input touchscreen tap {int(b[0] * b[2])} {int(b[1] * b[2] + bar)}'); time.sleep(3)
+    if p.js("document.getElementById('lang').hidden"): break
+check('Persian after touching it', p.js("document.documentElement.dir==='rtl'&&document.getElementById('openB').textContent.includes('باز کردن')&&document.fonts.check('16px Vazirmatn','س')")); shot('01-home')
 print('formats', p.js("['avc1.640028,mp4a.40.2','avc1.42E01F,mp4a.40.2','avc1.640028,opus','avc1.42E01F,opus','vp9,opus'].map(c=>'mp4 '+c+' '+MediaRecorder.isTypeSupported('video/mp4;codecs='+c)).concat(['h264','vp8','vp9'].map(c=>'webm '+c+' '+MediaRecorder.isTypeSupported('video/webm;codecs='+c))).join(' | ')"))
 print(sh(f"am start -W -n {ACT} -a android.intent.action.VIEW -t application/pdf --grant-read-uri-permission -d content://media/external/file/{row[1] if row else 0}")); time.sleep(5)
 s = p.st(); print(s); opened = not s['home']; check('PDF opened from another app', opened and s['n'] > 1)
@@ -103,6 +110,7 @@ sh('input keyevent 4'); time.sleep(1.5); sh('input keyevent 4'); time.sleep(1.5)
 p.js("document.getElementById('expB').click()"); time.sleep(6); print(p.js("document.getElementById('toast').textContent")); ls = sh("ls -l '/sdcard/Download/PDF Board/'"); print(ls); check('PDF saved in Downloads', '.pdf' in ls)
 sh('input keyevent 4'); time.sleep(2); check('back goes to the file list', p.st()['home']); shot('07-files')
 cards = p.js("document.querySelectorAll('#docs .card').length"); sh('am force-stop ' + ID); time.sleep(1); sh('am start -W -n ' + ACT); time.sleep(3); p = Page(); time.sleep(3)
+check('still Persian after a restart, without asking', p.js("document.documentElement.dir==='rtl'&&document.getElementById('lang').hidden")); shot('08-restart')
 check('files are kept after a restart', p.js("document.querySelectorAll('#docs .card').length") == cards and p.js("document.querySelectorAll('#recs .card').length") == 1)
 log = sh('logcat -d'); check('no exception in the app', 'at io.github.a_mirnejad' not in log)
 open(OUT + '/logcat.txt', 'w').write('\n'.join(l for l in log.splitlines() if re.search('pdfboard|chromium|AndroidRuntime', l))[-60000:])

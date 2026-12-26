@@ -35,6 +35,7 @@ It runs on iPad, iPhone, Android tablets and phones, and in the browser. Everyth
 - Full screen shows nothing but the page. Swipe up to leave it.
 - Export the PDF with your ink as real vector lines.
 - Works offline. Light and dark.
+- The Android app speaks English and Persian (فارسی). It asks on the first start, and you can switch later in the menu.
 
 | Full screen | Phone |
 | --- | --- |
@@ -88,7 +89,7 @@ Which Pencil fits which iPad ([Apple's list](https://support.apple.com/en-us/108
 - Video is MP4 on iPad and iPhone. On Android it is MP4 where the device can make it in hardware, otherwise WebM at up to 1280 pixels. The app tries the formats once and remembers the first that works.
 - PDFs with a password do not open. Make an unlocked copy first.
 - Files and ink are kept on one device and do not sync. Deleting the app deletes them, so export what matters.
-- The interface is in English.
+- The web, iPad and iPhone versions are in English only.
 
 ## Privacy
 
@@ -136,6 +137,6 @@ Bug reports and pull requests are welcome. For a bug, please give the device, th
 
 ## Licence
 
-[MIT](LICENSE). PDF Board includes [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0), [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT), [Lucide](https://lucide.dev) icons (ISC) and the [Geist](https://github.com/vercel/geist-font) typeface (SIL Open Font License). Their texts are in `licences/`.
+[MIT](LICENSE). PDF Board includes [pdf.js](https://github.com/mozilla/pdf.js) (Apache 2.0), [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT), [Lucide](https://lucide.dev) icons (ISC) and the [Geist](https://github.com/vercel/geist-font) and [Vazirmatn](https://github.com/rastikerdar/vazirmatn) typefaces (SIL Open Font License). Their texts are in `licences/`.
 
 PDF Board is not connected with Apple, Samsung or Google. Product names belong to their owners.
