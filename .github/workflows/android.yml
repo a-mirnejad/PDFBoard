@@ -5,9 +5,11 @@ on:
     inputs:
       api: { description: Android API level, default: '35' }
       profile: { description: Device, default: pixel_tablet }
+      target: { description: 'System image: default is plain Android and steadier; google_apis has a newer WebView', default: default }
       size: { description: Screen size in the test, default: 1280x800 }
 permissions:
   contents: write # only for the android-results branch
+concurrency: android
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -28,7 +30,7 @@ jobs:
         continue-on-error: true
         with:
           api-level: ${{ inputs.api }}
-          target: google_apis
+          target: ${{ inputs.target }}
           arch: x86_64
           ram-size: 3072M
           profile: ${{ inputs.profile }}
