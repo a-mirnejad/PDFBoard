@@ -41,6 +41,12 @@ class Page:
     def st(self): return self.js('__t.s')
 def shot(n): open(f'{OUT}/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p', raw=True))
 
+# Google's service restarts itself soon after the first start of an emulator and takes every app that uses it along
+last, since, begun = None, time.time(), time.time()
+while time.time() - since < 45 and time.time() - begun < 240:
+    pid = sh('pidof com.google.android.gms.persistent')
+    if pid != last: last, since = pid, time.time()
+    time.sleep(3)
 print(adb('install', '-r', APK)); print('Android', sh('getprop ro.build.version.release'), sh('wm size'), sh('wm density')); print(sh('dumpsys webviewupdate | grep -i "current webview"'))
 sh('pm grant ' + ID + ' android.permission.RECORD_AUDIO'); sh('wm size ' + os.environ.get('SIZE', '1280x800')); sh('wm density 160'); sh('settings put system accelerometer_rotation 0'); sh('settings put global hide_error_dialogs 1'); sh('settings put secure immersive_mode_confirmations confirmed')
 adb('push', PDF, '/sdcard/Download/lesson.pdf'); print(sh('content call --method scan_volume --uri content://media --arg external_primary')); time.sleep(3)
@@ -91,5 +97,6 @@ p.js("document.getElementById('expB').click()"); time.sleep(6); print(p.js("docu
 sh('input keyevent 4'); time.sleep(2); check('back goes to the file list', p.st()['home']); shot('07-files')
 cards = p.js("document.querySelectorAll('#docs .card').length"); sh('am force-stop ' + ID); time.sleep(1); sh('am start -W -n ' + ACT); time.sleep(3); p = Page(); time.sleep(3)
 check('files are kept after a restart', p.js("document.querySelectorAll('#docs .card').length") == cards and p.js("document.querySelectorAll('#recs .card').length") == 1)
-open(OUT + '/logcat.txt', 'w').write('\n'.join(l for l in sh('logcat -d').splitlines() if re.search('pdfboard|chromium|AndroidRuntime', l))[-60000:])
+log = sh('logcat -d'); check('no exception in the app', 'at io.github.a_mirnejad' not in log)
+open(OUT + '/logcat.txt', 'w').write('\n'.join(l for l in log.splitlines() if re.search('pdfboard|chromium|AndroidRuntime', l))[-60000:])
 print('FAILED: ' + ', '.join(failed) if failed else 'ALL PASSED'); sys.exit(bool(failed))
