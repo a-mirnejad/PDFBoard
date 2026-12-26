@@ -39,6 +39,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.window.OnBackInvokedDispatcher;
 
 import org.json.JSONObject;
 
@@ -83,6 +84,7 @@ public final class MainActivity extends Activity {
         });
         for (File old : saveDir().listFiles()) old.delete(); // left behind if a save was cut short
         makeWeb();
+        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
         if (state == null) take(getIntent());
     }
 
@@ -161,9 +163,14 @@ public final class MainActivity extends Activity {
         if (focus) showBars();
     }
 
+    private void back() {
+        web.evaluateJavascript("window.boardBack?.()", done -> { if (!"true".equals(done)) moveTaskToBack(true); });
+    }
+
+    /** Before Android 13. Later versions use the callback set in onCreate; an app made for Android 16 is no longer asked here. */
     @Override
     public void onBackPressed() {
-        web.evaluateJavascript("window.boardBack?.()", done -> { if (!"true".equals(done)) moveTaskToBack(true); });
+        back();
     }
 
     // ---------- the page ----------

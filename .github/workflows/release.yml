@@ -1,4 +1,4 @@
-# Makes a release: a signed APK, an unsigned IPA for sideloading, and the web app as a zip.
+# Makes a release: a signed APK, an AAB for Google Play, an unsigned IPA for sideloading, and the web app as a zip.
 # Needs two repository secrets: PDFBOARD_KEYSTORE_B64 (the signing key, base64) and PDFBOARD_KEY_PASSWORD.
 name: Release
 on:
@@ -21,9 +21,10 @@ jobs:
           [ -n "$KEY" ] || { echo "The signing secrets are missing."; exit 1; }
           echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.jks"; export PDFBOARD_KEYSTORE="$RUNNER_TEMP/key.jks"
           grep -q "versionName '${GITHUB_REF_NAME#v}'" android/app/build.gradle || { echo "The tag and versionName differ."; exit 1; }
-          cd android && gradle --no-daemon -q assembleRelease; rm "$RUNNER_TEMP/key.jks"
+          cd android && gradle --no-daemon -q assembleRelease bundleRelease; rm "$RUNNER_TEMP/key.jks"
           "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk
           mkdir -p ../out && cp app/build/outputs/apk/release/app-release.apk ../out/PDFBoard-${GITHUB_REF_NAME#v}.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../out/PDFBoard-${GITHUB_REF_NAME#v}-google-play.aab
           cd ../web && zip -qr ../out/PDFBoard-web-${GITHUB_REF_NAME#v}.zip .
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out }

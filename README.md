@@ -93,7 +93,7 @@ Which Pencil fits which iPad ([Apple's list](https://support.apple.com/en-us/108
 
 ## Privacy
 
-PDFs, ink and recordings are stored only on your device. The app sends nothing anywhere; the Android app does not even have permission to use the internet. The microphone is used only while you record with sound on.
+PDFs, ink and recordings are stored only on your device. The app sends nothing anywhere; the Android app does not even have permission to use the internet. The microphone is used only while you record with sound on. The full text is in the [privacy policy](PRIVACY.md).
 
 ## iPad and iPhone app
 
