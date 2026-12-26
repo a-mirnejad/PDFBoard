@@ -225,7 +225,22 @@ let doc=null,cur=0,shown=-1,undo=[],redo=[],saveT;
 const pdfs=new Map();
 const P=()=>doc.pages[shown];
 const loadPdf=s=>{if(!pdfs.has(s))pdfs.set(s,(async()=>{const r=await get('src',s);if(!r)throw Error('missing');return pdfjsLib.getDocument({data:new Uint8Array(await r.blob.arrayBuffer()),isEvalSupported:false}).promise})());return pdfs.get(s)};
-const save=async()=>{clearTimeout(saveT);saveT=0;if(!doc)return;doc.cur=cur;doc.at=Date.now();try{await put('docs',doc)}catch(e){toast('Not saved: browser storage is full or blocked. Export the file.',6000)}};
+/* The document's record holds no ink. Each page's ink is a record of its own ('ink-' + page id, beside the PDFs), written only when that page changed.
+   Strokes lists are never changed in place, so a page is unsaved exactly when its list is not the one last written. */
+const inkOn=new WeakMap(),inkId=p=>'ink-'+p.id;
+const full=async d=>{if(!idb||d.pages.every(p=>p.st))return d;const pages=d.pages.map(p=>({...p}));
+  await new Promise((r,j)=>{const t=idb.transaction('src','readonly'),s=t.objectStore('src');for(const p of pages)if(!p.st){if(!p.ink){p.st=[];inkOn.set(p,p.st);continue}const q=s.get(inkId(p));q.onsuccess=()=>{if(q.result)inkOn.set(p,p.st=q.result.st);else p.st=[]}}t.oncomplete=r;t.onerror=t.onabort=()=>j(t.error)});
+  for(const p of pages)delete p.ink;return{...d,pages}};
+const writeDoc=(d,part,rec_)=>new Promise((r,j)=>{const t=idb.transaction(['docs','src'],'readwrite'),s=t.objectStore('src'),done=part.map(p=>[p,p.st]);
+  for(const[p,st]of done)st.length?s.put({id:inkId(p),st}):s.delete(inkId(p));if(rec_){const now_=new Set(d.pages.map(p=>p.id));d.gone=[...new Set([...(d.gone||[]),...(d.had||[])])].filter(i=>!now_.has(i));d.had=[...now_];t.objectStore('docs').put({...d,pages:d.pages.map(({st,...p})=>({...p,ink:st.length}))})}
+  t.oncomplete=()=>{for(const[p,st]of done)inkOn.set(p,st);r()};t.onerror=t.onabort=()=>j(t.error);t.commit?.()});/* commit at once, so that a save made while the app closes is not lost */
+const putDoc=async d=>{if(!idb)return put('docs',d);let l=d.pages.filter(p=>inkOn.get(p)!==p.st);
+  /* many pages at once, as when a file of an older version is first saved: a few at a time, the document's record last */
+  while(l.length>4&&!document.hidden){await writeDoc(d,l.slice(0,2));await new Promise(r=>setTimeout(r,30));l=d.pages.filter(p=>inkOn.get(p)!==p.st)}
+  await writeDoc(d,l,true)};
+/* ink of pages that were deleted earlier; once a file is opened anew, no undo can bring them back */
+const sweep=async d=>{if(!idb||!d.gone?.length)return;const g=d.gone;await run('src','readwrite',s=>{for(const i of g)s.delete('ink-'+i);return s.count()});d.gone=d.gone.filter(i=>!g.includes(i))};
+const save=async()=>{clearTimeout(saveT);saveT=0;if(!doc)return;doc.cur=cur;doc.at=Date.now();try{await putDoc(doc)}catch(e){toast('Not saved: browser storage is full or blocked. Export the file.',6000)}};
 const later=()=>{clearTimeout(saveT);saveT=setTimeout(save,500)};
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>document.hidden&&save());
 
@@ -234,7 +249,7 @@ const importPdf=async file=>{
   const task=pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer()),isEvalSupported:false}),d=await task.promise,pages=[];
   for(let i=0;i<d.numPages;i++){const v=(await d.getPage(i+1)).getViewport({scale:1});pages.push({id:uid(),k:'pdf',s:id,i,w:v.width,h:v.height,st:[]})}
   await put('src',{id,blob});pdfs.set(id,Promise.resolve(d));return pages};
-const setDoc=async d=>{await save();for(const p of [...pdfs]){if(!d.pages.some(x=>x.s===p[0])){pdfs.delete(p[0]);p[1].then(x=>x.destroy()).catch(()=>{})}}
+const setDoc=async d=>{await save();const same=d===doc;try{d=await full(d)}catch{toast('This file could not be read. Close the app and open it again.',7000);return}if(!same)sweep(d).catch(()=>{});for(const p of [...pdfs]){if(!d.pages.some(x=>x.s===p[0])){pdfs.delete(p[0]);p[1].then(x=>x.destroy()).catch(()=>{})}}
   dropCache();if(d.id==='help')d.name='Guide';doc=d;$('docN').textContent=d.name;undo=[];redo=[];undoUi();shown=-1;cur=-1;laser.s=[];V={z:1,ox:0,oy:0};L=null;$('home').hidden=true;bars();try{sessionStorage.setItem('open',d.id)}catch{}
   go(Math.max(0,Math.min(d.cur||0,d.pages.length-1)));later();if(!$('pages').hidden)thumbs()};
 const blank=(w,h,bg='white')=>({id:uid(),k:'blank',w,h,bg,st:[]});
@@ -294,13 +309,13 @@ const paint=()=>{const p=doc.pages[cur],e=cache.get(p.id);
     if(shown>=0&&o!==p)V=turned()}
   shown=cur;L=layout(p,V);V={z:V.z,ox:L.ox,oy:L.oy};k=L.k;
   sheet.style.cssText=`left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px`;
-  for(const c of[base,ink,live])if(c.width!==L.pw||c.height!==L.ph){c.width=L.pw;c.height=L.ph}
+  redrawn();for(const c of[base,ink,live])if(c.width!==L.pw||c.height!==L.ph){c.width=L.pw;c.height=L.ph}
   const src=e.ok?e:e.old;if(L.whole&&src)bx.drawImage(src.cv,0,0,L.pw,L.ph);else if(e.cr&&e.crKey===L.key)bx.drawImage(e.cr,0,0);else rough(p,src&&src.cv);
   if(e.ik&&e.inkOf===p.st&&e.ikKey===L.key){ix.setTransform(1,0,0,1,0,0);ix.clearRect(0,0,ink.width,ink.height);ix.drawImage(e.ik,0,0)}else redrawInk();
   drawLive();zoomUi();crisp();ahead();document.querySelectorAll('#thumbs button').forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
 /* the whole-page picture stretched into the current view, until the sharp one is there */
 const rough=(p,cv)=>{bx.setTransform(1,0,0,1,0,0);bx.fillStyle='#fff';bx.fillRect(0,0,L.pw,L.ph);if(cv&&cv.width)bx.drawImage(cv,-L.ox*L.k,-L.oy*L.k,p.w*L.k,p.h*L.k)};
-const crisp=async()=>{const p=P(),e=cache.get(p.id),l=L;if(l.whole||!e||e.crKey===l.key)return;try{await sharpen(p,e,l)}catch{return}if(doc&&P()===p&&L.key===l.key&&!pinch&&e.cr&&e.cr.width){bx.setTransform(1,0,0,1,0,0);bx.drawImage(e.cr,0,0)}};
+const crisp=async()=>{const p=P(),e=cache.get(p.id),l=L;if(l.whole||!e||e.crKey===l.key)return;try{await sharpen(p,e,l)}catch{return}if(doc&&P()===p&&L.key===l.key&&!pinch&&e.cr&&e.cr.width){redrawn();bx.setTransform(1,0,0,1,0,0);bx.drawImage(e.cr,0,0)}};
 const zoomUi=()=>{$('zFit').textContent=Math.round(V.z*100)+'%';$('zOut').disabled=V.z<=1;$('zIn').disabled=V.z>=ZMAX};
 const ahead=async()=>{const at=cur,ps=doc.pages,want=[at+1,at-1,at+2,at+3].filter(i=>ps[i]).map(i=>ps[i]);
   const keepIds=new Set([ps[at].id,...want.map(p=>p.id)]);for(const[id,e]of cache)if(!keepIds.has(id)){e.dead=true;free(e);cache.delete(id)}
@@ -329,7 +344,7 @@ const drawS=(c,s,al=1)=>{c.lineCap=c.lineJoin='round';if(s.n&&s.t==='laser'){smo
   else{c.strokeStyle=s.c;for(let i=3;i<s.p.length;i+=3)seg(c,s,i);tail(c,s)}c.globalAlpha=1};
 const boxes=new WeakMap();const box=s=>{let b=boxes.get(s);if(!b){let x=1e9,y=1e9,X=-1e9,Y=-1e9;for(let i=0;i<s.p.length;i+=3){x=Math.min(x,s.p[i]);X=Math.max(X,s.p[i]);y=Math.min(y,s.p[i+1]);Y=Math.max(Y,s.p[i+1])}const r=s.w*(s.n?1.9:1)+2;boxes.set(s,b=[x-r,y-r,X+r,Y+r])}return b};
 const seen=(s,l)=>{const b=box(s);return b[0]<l.ox+l.pw/l.k&&b[2]>l.ox&&b[1]<l.oy+l.ph/l.k&&b[3]>l.oy};
-const redrawInk=out=>{const p=P();
+const redrawInk=out=>{redrawn();const p=P();
   if(!out){ix.setTransform(1,0,0,1,0,0);ix.clearRect(0,0,ink.width,ink.height);to(ix,L);for(const s of p.st)if(seen(s,L))drawS(ix,s);return}
   to(ix,L);
   let x=1e9,y=1e9,X=-1e9,Y=-1e9;for(const s of out){const b=box(s);x=Math.min(x,b[0]);y=Math.min(y,b[1]);X=Math.max(X,b[2]);Y=Math.max(Y,b[3])}
@@ -340,12 +355,14 @@ const preInk=async(p,e,l)=>{if(!p.st.length||e.inkOf===p.st&&e.ikKey===l.key)ret
 /* laser */
 const laser={s:[],up:0};
 const dot=(c,s,al)=>{const n=s.p.length-3,x=s.p[n],y=s.p[n+1],r=s.w*1.5;const D=(R,col,a)=>{c.globalAlpha=a*al;c.fillStyle=col;c.beginPath();c.arc(x,y,R,0,7);c.fill()};if(s.n){D(r*1.08,s.c,1);D(r*.45,'#fff',1)}else D(r,s.c,1);c.globalAlpha=1};
-let act=null,erAt=null;
-const drawLive=()=>{lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,live.width,live.height);if(!L)return;to(lx,L);
+let act=null,erAt=null,liveClean=false;
+/* tells the recorder what changed on the page or its ink */
+const redrawn=()=>{all_=true},touched=(s,n)=>{if(!rec||all_)return;const p=s.p,m=s.w*1.9+2;for(let i=Math.max(0,n-6);i<p.length;i+=3){const x=(p[i]-L.ox)*L.k,y=(p[i+1]-L.oy)*L.k,q=m*L.k,b=part||=[1e9,1e9,-1e9,-1e9];b[0]=Math.min(b[0],x-q);b[1]=Math.min(b[1],y-q);b[2]=Math.max(b[2],x+q);b[3]=Math.max(b[3],y+q)}};
+const drawLive=()=>{const none=!laser.s.length&&!(act&&act.buf)&&!erAt;if(none&&liveClean)return;liveClean=none;lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,live.width,live.height);if(!L)return;to(lx,L);
   if(laser.s.length){let a=1;if(laser.up){const over=now()-laser.up-S.laser.t*1000;if(over>0)a=1-over/200}if(a<=0)laser.s=[];else for(const s of laser.s)if(!s.wait)s.mode==='dot'?dot(lx,s,a):drawS(lx,s,a)}
   if(act&&act.buf)drawS(lx,act.s);
   if(erAt){lx.strokeStyle='#56646b';lx.lineWidth=1.5/k*2;lx.beginPath();lx.arc(erAt[0],erAt[1],S.er.w,0,7);lx.stroke()}};
-let raf=0;const tick=()=>{raf=0;if(pinch&&pinch.dirty)pinchDraw();drawLive();if(rec)compose();if(rec||act||laser.s.length)wake()};const wake=()=>{raf||=requestAnimationFrame(tick)};
+let raf=0;const tick=()=>{raf=0;if(pinch&&pinch.dirty)pinchDraw();drawLive();if(rec&&now()-composedAt>29){composedAt=now();compose()}if(rec||act||laser.s.length)wake()};const wake=()=>{raf||=requestAnimationFrame(tick)};
 
 /* ---------- undo ---------- */
 const did=(p,u,r)=>{undo.push({p,u,r});if(undo.length>200)undo.shift();redo=[];later();undoUi()};
@@ -363,7 +380,7 @@ const add=e=>{const s=act.s,[x,y]=at(e),n=s.p.length;let m=1;
   if(e.pointerType==='pen'){if(e.pressure>.02)force=1;else if(!force)zero++}
   if(s.wait&&(firm(e)||n&&Math.hypot(x-s.p[0],y-s.p[1])*L.s>3))s.wait=0;if(s.t==='pen'&&!s.n&&e.pointerType==='pen'){m=.45+1.1*(e.pressure||(flat()?.5:.3));if(n)m=s.p[n-1]*.7+m*.3}
   if(n&&Math.hypot(x-s.p[n-3],y-s.p[n-2])*L.s<.6)return;s.p.push(r2(x),r2(y),r2(m));
-  if(s.t==='pen'&&!s.n&&n){ix.strokeStyle=s.c;ix.lineCap='round';ix.lineJoin='round';to(ix,L);seg(ix,s,n)}};
+  if(s.t==='pen'&&!s.n&&n){ix.strokeStyle=s.c;ix.lineCap='round';ix.lineJoin='round';to(ix,L);seg(ix,s,n);touched(s,n)}};
 const erase=e=>{const[x,y]=at(e),R=S.er.w;erAt=[x,y];const p=P(),out=p.st.filter(s=>{const q=s.p,L=R+s.w/2;if(q.length<6)return Math.hypot(q[0]-x,q[1]-y)<L;for(let i=3;i<q.length;i+=3){const ax=q[i-3],ay=q[i-2],dx=q[i]-ax,dy=q[i+1]-ay,u=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(ax+u*dx-x,ay+u*dy-y)<L)return true}return false});
   if(out.length){p.st=p.st.filter(s=>!out.includes(s));redrawInk(out)}};
 const start=(e,er)=>{if(!doc||shown<0||shown!==cur)return;finish();rect=sheet.getBoundingClientRect();const t=er?'er':S.tool;
@@ -374,12 +391,12 @@ const finish=drop=>{const a=act;if(!a)return;act=null;erAt=null;const p=a.pg;
   if(a.er){const b=a.er,n=p.st;if(b!==n)did(p.id,()=>p.st=b,()=>p.st=n)}
   else if(a.s.t==='laser'){if(drop||a.s.wait)laser.s=laser.s.filter(s=>s!==a.s);laser.up=now()}
   else if(drop||!a.s.p.length)redrawInk();
-  else{const s=a.s,b=p.st,n=[...b,s];p.st=n;to(ix,L);if(a.buf||s.p.length<6)drawS(ix,s);else{ix.strokeStyle=s.c;tail(ix,s)}did(p.id,()=>p.st=b,()=>p.st=n)}wake()};
+  else{const s=a.s,b=p.st,n=[...b,s];p.st=n;to(ix,L);touched(s,0);if(a.buf||s.p.length<6)drawS(ix,s);else{ix.strokeStyle=s.c;tail(ix,s)}did(p.id,()=>p.st=b,()=>p.st=n)}wake()};
 
 /* ---------- zoom ---------- */
 let pinch=null;
 const pinchDraw=()=>{const p=P();pinch.dirty=false;L=layout(p,V);V={z:V.z,ox:L.ox,oy:L.oy};k=L.k;sheet.style.cssText=`left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px`;
-  for(const c of[base,ink,live])if(c.width!==L.pw||c.height!==L.ph){c.width=L.pw;c.height=L.ph}
+  redrawn();for(const c of[base,ink,live])if(c.width!==L.pw||c.height!==L.ph){c.width=L.pw;c.height=L.ph}
   rough(p,pinch.page);ix.setTransform(1,0,0,1,0,0);ix.clearRect(0,0,ink.width,ink.height);if(pinch.ink)ix.drawImage(pinch.ink,-L.ox*L.k,-L.oy*L.k,p.w*L.k,p.h*L.k);zoomUi()};
 /* pictures of the whole page and its ink, which follow the fingers without being drawn again */
 const pinchStart=()=>{for(const t of tch.values())t.used=true;finish(true);const p=P(),e=cache.get(p.id),src=e&&(e.ok?e:e.old);let ic=null;if(p.st.length){ic=document.createElement('canvas');const f=fit(p);ic.width=f.pw;ic.height=f.ph;const c=ic.getContext('2d');if(L.whole)c.drawImage(ink,0,0,f.pw,f.ph);else{c.setTransform(f.pw/p.w,0,0,f.pw/p.w,0,0);for(const s of p.st)drawS(c,s)}}return{page:src&&src.cv,ink:ic}};
@@ -460,7 +477,7 @@ const pick=w=>{fileFor=w;$('fileI').click()};$('openB').onclick=()=>pick('open')
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();fileFor='open';take(e.dataTransfer.files[0])});
 const note=async(w,h)=>{const n=(await all('docs')).filter(d=>/^(دفترچه|Notebook)/.test(d.name)).length+1;closePops();setDoc({id:uid(),name:'Notebook '+fa(n),pages:[blank(w,h)],cur:0})};
 $('n169').onclick=()=>note(960,540);$('n43').onclick=()=>note(960,720);$('helpB').onclick=()=>{closePops();setDoc(helpDoc())};
-const thumb=async d=>{const p=d.pages[0],w=420,cv=document.createElement('canvas');await renderTo(cv,p,w,Math.round(w*p.h/p.w));const c=cv.getContext('2d');c.setTransform(w/p.w,0,0,w/p.w,0,0);p.st.forEach(s=>drawS(c,s));const u=cv.toDataURL('image/jpeg',.8);cv.width=0;return u};
+const thumb=async d=>{const p=(await full({...d,pages:[d.pages[0]]})).pages[0],w=420,cv=document.createElement('canvas');await renderTo(cv,p,w,Math.round(w*p.h/p.w));const c=cv.getContext('2d');c.setTransform(w/p.w,0,0,w/p.w,0,0);p.st.forEach(s=>drawS(c,s));const u=cv.toDataURL('image/jpeg',.8);cv.width=0;return u};
 const when=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const sure=(b,f)=>b.onclick=()=>{if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Delete?';b.classList.add('sure');setTimeout(()=>{if(b.isConnected&&b.dataset.s==='1'){b.dataset.s='';b.classList.remove('sure');b.innerHTML='<svg><use href="#i-trash"/></svg>'}},3000);return}f()};
 const card=(name,sub,open,gone,icon)=>{const c=document.createElement('div');c.className='card';c.innerHTML='<button class="o"><div class="pic"><svg><use href="#'+icon+'"/></svg></div><b></b><small></small></button><button class="x" aria-label="Delete"><svg><use href="#i-trash"/></svg></button>';c.querySelector('b').textContent=name;c.querySelector('small').textContent=sub;c.firstChild.onclick=open;sure(c.lastChild,gone);return c};
@@ -468,7 +485,7 @@ const pic=(c,u)=>{const m=new Image();m.src=u;m.alt='';c.querySelector('.pic').r
 const goHome=async()=>{if(rec){toast('Stop the recording first.');return}finish();closePops();document.body.classList.remove('full','peek');fullUi(false);
   if(doc){try{if(doc.id!=='help')doc.th=await thumb(doc)}catch{}await save()}try{sessionStorage.removeItem('open')}catch{}$('home').hidden=false;bars();$('home').scrollTop=0;await listDocs()};
 const listDocs=async()=>{const all_=(await all('docs')).filter(d=>d.id!=='help').sort((a,b)=>b.at-a.at),B=$('docs');B.textContent='';$('docsH').hidden=!all_.length;$('none').hidden=!!all_.length;
-  for(const d of all_){const c=card(d.name,d.pages.length+(d.pages.length===1?' page':' pages')+' · '+when(d.at),()=>setDoc(doc&&doc.id===d.id?doc:d),async()=>{if(doc&&doc.id===d.id)doc=null;const used=new Set((await all('docs')).filter(q=>q.id!==d.id).flatMap(q=>q.pages.map(p=>p.s)));await del('docs',d.id);for(const s of new Set(d.pages.map(p=>p.s).filter(Boolean)))if(!used.has(s)){await del('src',s);pdfs.delete(s)}listDocs()},'i-note');B.append(c);if(d.th)pic(c,d.th);else thumb(d).then(u=>{pic(c,u);d.th=u;if(!doc||doc.id!==d.id)put('docs',d).catch(()=>{})},()=>{})}
+  for(const d of all_){const c=card(d.name,d.pages.length+(d.pages.length===1?' page':' pages')+' · '+when(d.at),()=>setDoc(doc&&doc.id===d.id?doc:d),async()=>{if(doc&&doc.id===d.id)doc=null;const used=new Set((await all('docs')).filter(q=>q.id!==d.id).flatMap(q=>q.pages.map(p=>p.s)));await del('docs',d.id);if(idb)await run('src','readwrite',s=>{for(const p of d.pages)s.delete(inkId(p));for(const i of d.gone||[])s.delete('ink-'+i);return s.count()});for(const s of new Set(d.pages.map(p=>p.s).filter(Boolean)))if(!used.has(s)){await del('src',s);pdfs.delete(s)}listDocs()},'i-note');B.append(c);if(d.th)pic(c,d.th);else thumb(d).then(u=>{pic(c,u);d.th=u;if(!doc||doc.id!==d.id)put('docs',d).catch(()=>{})},()=>{})}
   const V_=(await all('rec').catch(()=>[])).sort((a,b)=>b.at-a.at),R=$('recs');R.textContent='';$('recsH').hidden=!V_.length;for(const v of V_)R.append(card(v.name,when(v.at)+' · '+(v.blob.size/1048576).toFixed(1)+' MB',()=>showClip(v),async()=>{await del('rec',v.id);listDocs()},'i-film'))};
 $('filesB').onclick=goHome;$('openB2').onclick=()=>pick('open');pop('moreB','more');
 
@@ -518,7 +535,11 @@ $('expB').onclick=async()=>{closePops();finish();toast('Making the PDF…',60000
 /* ---------- recorder: composes page + ink + pointer into its own canvas ---------- */
 let rec=null,clip=null;/* a new canvas for every recording: Safari does not reliably restart a stream from a used one */
 let rc=null,rx=null;
-const compose=()=>{if(shown<0||!rx)return;for(const c of[base,ink,live])rx.drawImage(c,0,0,rc.width,rc.height)};
+/* still: page and ink at the video's size. Only the part that changed is copied again. */
+let still=null,sx=null,all_=true,part=null,composedAt=0;
+const compose=()=>{if(shown<0||!rx)return;if(!still){still=document.createElement('canvas');all_=true}if(still.width!==rc.width||still.height!==rc.height){still.width=rc.width;still.height=rc.height;sx=still.getContext('2d',{alpha:false});all_=true}
+  if(all_||part){const W=rc.width,H=rc.height;sx.save();if(!all_){const u=W/base.width,v=H/base.height,x=Math.floor(part[0]*u)-1,y=Math.floor(part[1]*v)-1;sx.beginPath();sx.rect(x,y,Math.ceil(part[2]*u)+1-x,Math.ceil(part[3]*v)+1-y);sx.clip()}sx.drawImage(base,0,0,W,H);sx.drawImage(ink,0,0,W,H);sx.restore();all_=false;part=null}
+  rx.drawImage(still,0,0);if(!liveClean)rx.drawImage(live,0,0,rc.width,rc.height)};
 const mmss=s=>fa(String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0'));
 const DEAD='The microphone gives no sound. A phone call may be using it. End the call, or turn Sound off, then record again.';
 const ANDROID=/Android/.test(navigator.userAgent);
@@ -537,7 +558,7 @@ const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.cap
   if(mic){const t=mic.getAudioTracks()[0];if(t.muted)await new Promise(r=>{t.onunmute=r;setTimeout(r,ANDROID?5000:1200)});if(t.muted||t.readyState==='ended'){mic.getTracks().forEach(t=>t.stop());toast(DEAD,12000);return}}
   const zs=L.s;lock=L.pw/L.ph;const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,zs/one.s),ox:L.ox,oy:L.oy};paint();
   /* without a hardware encoder a phone cannot keep up with full HD */
-  const z=(ANDROID&&!/avc1|h264/.test(type)?1280:1920)/Math.max(L.pw,L.ph),ev=v=>Math.round(v/2)*2;rc=document.createElement('canvas');rc.style.cssText='position:fixed;left:-9999px;top:0;width:16px;height:9px';document.body.append(rc);rc.width=ev(L.pw*z);rc.height=ev(L.ph*z);rx=rc.getContext('2d',{alpha:false});compose();
+  const z=(ANDROID&&!/avc1|h264/.test(type)?1280:1920)/Math.max(L.pw,L.ph),ev=v=>Math.round(v/2)*2;rc=document.createElement('canvas');rc.style.cssText='position:fixed;left:-9999px;top:0;width:16px;height:9px';document.body.append(rc);rc.width=ev(L.pw*z);rc.height=ev(L.ph*z);rx=rc.getContext('2d',{alpha:false});redrawn();compose();
   const st=rc.captureStream(30);mic?.getAudioTracks().forEach(t=>st.addTrack(t));
   let m;try{m=new MediaRecorder(st,{...(type&&{mimeType:type}),videoBitsPerSecond:8e6,audioBitsPerSecond:16e4})}catch{mic?.getTracks().forEach(t=>t.stop());unlock();toast('Recording did not start.');return}
   const parts=[],me=rec={m,ms:0,t:now()};let done=false;m.ondataavailable=e=>e.data.size&&parts.push(e.data);
@@ -547,7 +568,7 @@ const recGo=async()=>{if(!window.MediaRecorder||!HTMLCanvasElement.prototype.cap
   m.start(1000);if(SHELL)host('awake',{on:true}).catch(()=>{});if(mic){me.dog=setTimeout(()=>{if(rec===me&&!parts.length&&mic.getAudioTracks()[0]?.muted&&m.state==='recording'){me.late=setTimeout(me.end,1500);try{m.stop()}catch{}}},6000);mic.getAudioTracks()[0].onmute=()=>rec===me&&toast('The microphone was cut off. A phone call may be using it.',9000)}me.iv=setInterval(recUi,250);navigator.wakeLock?.request('screen').then(l=>rec===me?me.lock=l:l.release()).catch(()=>{});recUi();wake();const lb=mic?.getAudioTracks()[0]?.label;toast(lb?'Recording. Microphone: '+lb:mic?'Recording with sound.':'Recording without sound.',2500)};
 /* if the browser never reports the end, finish with what there is */
 const stopRec=()=>{const me=rec;if(!me)return;if(!me.late){me.late=setTimeout(me.end,15000);toast('Finishing the video…',15000)}try{me.m.state!=='inactive'?me.m.stop():me.end()}catch{me.end()}};
-const unlock=()=>{const zs=L?.s;lock=0;if(rc){rc.remove();rc.width=0;rc=rx=null}if(doc&&shown>=0&&zs){const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,Math.min(ZMAX,zs/one.s)),ox:V.ox,oy:V.oy};if(V.z<1.04)V={z:1,ox:0,oy:0};paint()}};
+const unlock=()=>{const zs=L?.s;lock=0;if(rc){rc.remove();rc.width=0;rc=rx=null}if(still){still.width=0;still=sx=null}part=null;if(doc&&shown>=0&&zs){const one=layout(P(),{z:1,ox:0,oy:0});V={z:Math.max(1,Math.min(ZMAX,zs/one.s)),ox:V.ox,oy:V.oy};if(V.z<1.04)V={z:1,ox:0,oy:0};paint()}};
 const showClip=v=>{hideClip();clip={...v,b:v.blob,u:URL.createObjectURL(v.blob)};$('vid').src=clip.u;$('vInfo').textContent=(v.blob.size/1048576).toFixed(1)+' MB';$('clip').hidden=false};
 const hideClip=()=>{if($('clip').hidden)return;$('clip').hidden=true;$('vid').pause();$('vid').removeAttribute('src');$('vid').load();if(clip)URL.revokeObjectURL(clip.u);clip=null};
 const recUi=()=>{$('recB').classList.toggle('on',!!rec);$('pauseB').hidden=!rec;$('micB').disabled=!!rec;if(!rec){$('recT').textContent='Record';return}const ms=rec.ms+(rec.m.state==='recording'?now()-rec.t:0);$('recT').textContent='Stop '+mmss(ms/1000);$('pauseB').textContent=rec.m.state==='paused'?'Resume':'Pause'};
@@ -569,7 +590,7 @@ window.boardPencil=()=>{if(S.tool==='er')S.tool=lastTool;else{lastTool=S.tool;S.
 /* ---------- boot ---------- */
 const booted=(async()=>{bars();optsUi();moreUi();undoUi();document.fonts.load('600 20px Geist').catch(()=>{});idb=await openDb();if(!idb)$('storeNote').textContent='This browser blocks storage, so everything is lost when the page closes. Export your work as PDF.';
   await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);let L=[];try{L=(await all('docs')).sort((a,b)=>b.at-a.at)}catch{}let id;try{id=sessionStorage.getItem('open')}catch{}const d=id&&L.find(x=>x.id===id);if(d)await setDoc(d);else await listDocs()})();
-window.__t={probes,get s(){return{home:!$('home').hidden,z:+V.z.toFixed(2),rec:!!rec,cur,shown,n:doc?.pages.length,st:doc?.pages[shown]?.st.length,laser:laser.s.length,tool:S.tool}},exportPdf,get clip(){return clip}};
+window.__t={frame:()=>{compose();return[rc,base,ink,live]},probes,doc:()=>doc,get s(){return{home:!$('home').hidden,z:+V.z.toFixed(2),rec:!!rec,cur,shown,n:doc?.pages.length,st:doc?.pages[shown]?.st.length,laser:laser.s.length,tool:S.tool}},exportPdf,get clip(){return clip}};
 }
 </script>
 </body>
