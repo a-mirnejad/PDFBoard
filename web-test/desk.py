@@ -36,12 +36,14 @@ with sync_playwright() as p:
     g.mouse.click(600,400,button='middle');ok('wheel click does nothing',at(0) and st()['st']==0)
     long=[3,10,25,50,80,120,150,140,120,100,90,80,70,60,50,45,40,35,30,26,22,18,15,12,10,8,7,6,5,4,3,2,2,1,1,1]
     g.evaluate(WHEEL,[long,16]);ok('strong touchpad swipe, one page',at(1));W(300);g.evaluate(WHEEL,[[120,140,160,150,100,80,60,40,20,10,5],16]);ok('touchpad swipe that starts at full speed, one page',at(2));W(300)
-    g.evaluate(WHEEL,[[100]*12,15]);ok('older touchpad that imitates a wheel, one page',at(3));W(300);home()
+    home();g.evaluate(WHEEL,[[100,100,100],28]);W(500);ok('fast wheel, a page for every notch',at(3),st()['cur']);W(300);home()
     g.evaluate(WHEEL,[[5,20,40,60,40,-1,30,50,30,-2,20,60,10],16]);ok('uneven swipe, one page',at(1));W(300);home()
     # swipes one after another: fingers push, lift, the stream runs on by itself, and the next touch cuts it
     push=[4,12,25,40,55,60,52,40];run=[round(38*.95**i) for i in range(70)]
     for name,rest in[('quick',18),('calm',45)]:
         g.evaluate(WHEEL,[push+run[:rest]+push+run[:rest]+push+run,16]);ok(name+' swipes: three, three pages',at(3),st()['cur']);W(400);home()
+    shaky=[4,30,12,60,20,70,15,55,40,8,44,36,10,30,34,6,28,24,5,20,18,4,14,12,3,9,8,2,5,4,1,2,1,1,1,1]
+    g.evaluate(WHEEL,[shaky,16]);ok('one shaky swipe, one page',at(1),st()['cur']);W(400);home();g.evaluate(WHEEL,[shaky,33]);ok('the same, slower',at(1),st()['cur']);W(400);home()
     g.evaluate(WHEEL,[push+run,16]);ok('one swipe with its whole tail, one page',at(1),st()['cur']);W(400);home()
     g.evaluate(WHEEL,[[5,20,40,60,40,30,20,10,5,2,1],120]);ok('slow, thin stream, one page',at(1));W(300);home()
     g.click('#moreB');g.click('#swB');key('Escape');W(200);g.mouse.move(600,400);g.mouse.wheel(0,100);ok('switched off, wheel does nothing',at(0));g.click('#moreB');g.click('#swB');key('Escape');W(300)

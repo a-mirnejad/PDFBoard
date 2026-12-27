@@ -3,7 +3,7 @@ name: Web app in WebKit
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write # only for the ipad-results branch
 jobs:
   test:
     runs-on: macos-latest
@@ -13,4 +13,7 @@ jobs:
       - run: |
           python3 -m venv v && . v/bin/activate
           pip -q install playwright && playwright install webkit | tail -1
-          cd web-test && python -u test.py webkit ../web
+          cd web-test; mkdir -p /tmp/out; (python -u video.py webkit ../web /tmp/out 2>&1 || true) | tee /tmp/out/video.log
+          cd /tmp/out && git init -q -b ipad-results && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Video from WebKit" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ipad-results
+          cd - >/dev/null; python -u test.py webkit ../web; grep -q "ALL PASSED" /tmp/out/video.log
