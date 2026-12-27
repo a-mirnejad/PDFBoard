@@ -267,7 +267,7 @@ const importPdf=async file=>{
   for(let i=0;i<d.numPages;i++){const v=(await d.getPage(i+1)).getViewport({scale:1});pages.push({id:uid(),k:'pdf',s:id,i,w:v.width,h:v.height,st:[]})}
   await put('src',{id,blob});pdfs.set(id,Promise.resolve(d));return pages};
 const setDoc=async d=>{await save();const same=d===doc;try{d=await full(d)}catch{toast('This file could not be read. Close the app and open it again.',7000);return}if(!same)sweep(d).catch(()=>{});for(const p of [...pdfs]){if(!d.pages.some(x=>x.s===p[0])){pdfs.delete(p[0]);p[1].then(x=>x.destroy()).catch(()=>{})}}
-  dropCache();smallClear();if(d.id==='help')d.name=tr('Guide');doc=d;$('docN').textContent=d.name;undo=[];redo=[];undoUi();shown=-1;cur=-1;laser.s=[];V={z:1,ox:0,oy:0};L=null;$('home').hidden=true;bars();try{sessionStorage.setItem('open',d.id)}catch{}
+  dropCache();smallClear();setTimeout(smalls,50);if(d.id==='help')d.name=tr('Guide');doc=d;$('docN').textContent=d.name;undo=[];redo=[];undoUi();shown=-1;cur=-1;laser.s=[];V={z:1,ox:0,oy:0};L=null;$('home').hidden=true;bars();try{sessionStorage.setItem('open',d.id)}catch{}
   go(Math.max(0,Math.min(d.cur||0,d.pages.length-1)));later();if(!$('pages').hidden)thumbs()};
 const blank=(w,h,bg='white')=>({id:uid(),k:'blank',w,h,bg,st:[]});
 const helpDoc=()=>({id:'help',name:'Guide',pages:(DESK?[0,1,2,3]:[0,1,2]).map(i=>({id:'help'+i,k:'help',i,w:960,h:640,st:[]})),cur:0});
@@ -326,26 +326,29 @@ const sharpen=async(p,e,l)=>{if(l.whole||e.crKey===l.key)return;const cv=await r
 const small=new Map(),SMALL=640;let smallJob=null,smallSlow=false;
 const smallOf=(p,cv)=>{if(p.k!=='pdf'||small.has(p.id)||!cv.width)return;const c=document.createElement('canvas'),q=Math.min(1,SMALL/cv.width);c.width=Math.round(cv.width*q);c.height=Math.max(1,Math.round(cv.height*q));const x=c.getContext('2d',{alpha:false});x.imageSmoothingQuality='high';x.drawImage(cv,0,0,c.width,c.height);small.set(p.id,c)};
 const smallClear=()=>{smallStop();for(const c of small.values())c.width=0;small.clear();smallSlow=false};
-const smallStop=()=>{if(!smallJob)return false;smallJob.dead=true;for(const t of smallJob.jobs)t.cancel();smallJob=null;return true};
+const smallStop=()=>{const e=smallJob;if(!e)return;smallJob=null;e.dead=true;for(const t of e.jobs)t.cancel();for(const q of e.docs.values())q?.then(d=>d?.destroy()).catch(()=>{})};
 /* they are kept beside the PDF, so that the next opening has them at once */
 const smallKept=new Map();let smallT;
 const smallSave=()=>{clearTimeout(smallT);smallT=setTimeout(async()=>{if(!idb||!doc||rec)return;const d=doc,l=new Map();for(const p of d.pages){const c=small.get(p.id);if(!c||p.k!=='pdf'||smallKept.get(p.s)?.has(p.i))continue;(l.get(p.s)||l.set(p.s,[]).get(p.s)).push([p.i,c])}
   for(const[s,a]of l){const have=smallKept.get(s)||new Map();for(const[i,c]of a){if(!c.width)continue;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(b)have.set(i,b)}smallKept.set(s,have);if(doc!==d||rec)return;await put('src',{id:'small-'+s,l:[...have]}).catch(()=>{})}},1500)};
 const smallLoad=async d=>{if(!idb)return;for(const s of new Set(d.pages.map(p=>p.s).filter(Boolean))){if(!smallKept.has(s)){const r=await get('src','small-'+s).catch(()=>null);smallKept.set(s,new Map(r?.l||[]))}}};
 const smallGet=async p=>{const b=smallKept.get(p.s)?.get(p.i);if(!b)return false;try{const m=await createImageBitmap(b),c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d',{alpha:false}).drawImage(m,0,0);m.close();if(!small.has(p.id))small.set(p.id,c);return true}catch{return false}};
-const smalls=async(at,ps)=>{const ok=()=>doc&&cur===at&&doc.pages===ps&&!pinch,want=[];for(let d=1;d<=30;d++){want.push(at+d);if(d<=10)want.push(at-d)}
-  const keep=new Set(want.map(i=>ps[i]?.id).concat(ps[at].id));for(const[id,c]of small)if(!keep.has(id)&&small.size>60){c.width=0;small.delete(id)}
-  await smallLoad(doc);if(!ok())return;for(const i of want){const p=ps[i];if(p&&p.k==='pdf'&&!small.has(p.id)){await smallGet(p);if(!ok())return}}smallSave();
-  await new Promise(r=>setTimeout(r,200));for(const i of want){const p=ps[i];if(!p||p.k!=='pdf'||small.has(p.id))continue;while(ok()&&act)await new Promise(r=>setTimeout(r,200));if(!ok()||smallSlow||exporting)return;
-    const e=smallJob={jobs:new Set()},cv=document.createElement('canvas'),t=now(),w=Math.min(SMALL,p.w*4);try{await renderTo(cv,p,Math.round(w),Math.max(1,Math.round(w*p.h/p.w)),e);if(!e.dead){small.set(p.id,cv);smallSave();if(now()-t>1500)smallSlow=true}}catch{}
-    if(e.pg&&!cache.has(p.id))try{e.pg.cleanup()}catch{}if(smallJob!==e)return;smallJob=null}};
+/* They are drawn from a second copy of the file, in a worker of its own, so they never hold up the page that is wanted. Nearest pages first. Writing and recording come before them. */
+const smalls=async()=>{if(smallJob||!doc)return;const e=smallJob={jobs:new Set(),docs:new Map(),dead:false},d=doc,bad=new Set(),live=()=>!e.dead&&doc===d;try{await smallLoad(d);
+  const next=()=>{for(let k=0;k<=30;k++)for(const i of k<=10?[cur+k,cur-k]:[cur+k]){const p=d.pages[i];if(p&&p.k==='pdf'&&!small.has(p.id)&&!bad.has(p.id))return p}};
+  for(let p;live()&&(p=next());){if(await smallGet(p))continue;if(act||rec||pinch||document.hidden){await new Promise(r=>setTimeout(r,300));continue}
+    if(!e.docs.has(p.s))e.docs.set(p.s,get('src',p.s).then(async r=>r&&r.blob.size<6e7?pdfjsLib.getDocument({data:new Uint8Array(await r.blob.arrayBuffer()),isEvalSupported:false}).promise:null));
+    const q=await e.docs.get(p.s).catch(()=>null);bad.add(p.id);if(!q||smallSlow||!live())continue;const t=now(),w=Math.min(SMALL,p.w*4),cv=document.createElement('canvas');cv.width=Math.round(w);cv.height=Math.max(1,Math.round(w*p.h/p.w));
+    try{const g=await q.getPage(p.i+1);await job(e,g,{canvasContext:cv.getContext('2d',{alpha:false}),viewport:g.getViewport({scale:cv.width/p.w})});if(live()){if(!small.has(p.id))small.set(p.id,cv);smallSave();if(now()-t>4000)smallSlow=true}g.cleanup()}catch{}}
+  if(small.size>60){const keep=new Set(d.pages.slice(Math.max(0,cur-15),cur+35).map(p=>p.id));for(const[id,c]of small)if(!keep.has(id)&&small.size>60){c.width=0;small.delete(id)}}
+  }finally{if(smallJob===e)smallStop()}};
 const ensure=(p,rest=0)=>{const f=fit(p);let e=cache.get(p.id);if(e&&e.pw===f.pw)return e;const cv=document.createElement('canvas');const old=e;e={cv,pw:f.pw,ok:false,jobs:new Set()};if(old&&!old.ok){old.dead=true;for(const t of old.jobs)t.cancel()}
   e.old=old&&old.ok?old:small.has(p.id)?{cv:small.get(p.id)}:null;cache.set(p.id,e);const me=e,busy=p.k==='pdf'&&now()-leftAt<5000;
   e.pr=(async()=>{if(rest)await new Promise(r=>setTimeout(r,rest));if(busy&&!me.dead)await freeUp(p.s);if(me.dead)throw 0;await renderTo(cv,p,f.pw,f.ph,me)})().then(()=>{e.ok=!e.dead;e.old=null;if(e.ok)smallOf(p,cv)},()=>{e.ok=!e.dead;e.old=null;if(!e.dead&&doc?.pages[cur]===p)toast('This page could not be read.')});return e};
 /* when a page was last left before it was ready */
 let leftAt=-1e9;
 const go=i=>{if(!doc)return;i=Math.max(0,Math.min(doc.pages.length-1,i));if(i===cur&&shown===i)return;finish();if(pinch)pinchEnd();cur=i;$('pno').textContent=fa(cur+1)+' / '+fa(doc.pages.length);$('prevB').disabled=!cur;$('nextB').disabled=cur===doc.pages.length-1;
-  const p=doc.pages[i],fast=now()-leftAt<400;if(!cache.get(p.id)?.ok){for(const[id,o]of[...cache])if(id!==p.id&&!o.ok){drop(id,o);leftAt=now()}if(smallStop())leftAt=now()}
+  const p=doc.pages[i],fast=now()-leftAt<400;if(!cache.get(p.id)?.ok){for(const[id,o]of[...cache])if(id!==p.id&&!o.ok){drop(id,o);leftAt=now()}}
   /* while turning fast past pages that are not ready, only the one where the turning rests is drawn sharp */
   draw(p,i,fast?120:0);later()};
 /* The part of pdf.js that unpacks pictures cannot be interrupted. If it is still busy with a page that was left, the file is opened again beside it, which is quicker than waiting. */
@@ -371,7 +374,7 @@ const zoomUi=()=>{$('zFit').textContent=fa(Math.round(V.z*100))+(PERSIAN?'٪':'%
 const ahead=async()=>{const at=cur,ps=doc.pages,want=[at+1,at-1,at+2,at+3].filter(i=>ps[i]).map(i=>ps[i]);
   const keepIds=new Set([ps[at].id,...want.map(p=>p.id)]);for(const[id,e]of cache)if(!keepIds.has(id))drop(id,e)
   for(const p of want){if(cur!==at||doc.pages!==ps)return;const e=ensure(p);await e.pr;if(!e.ok||cur!==at||pinch)continue;const l=layout(p,turned());try{await sharpen(p,e,l)}catch{}if(cur===at)await preInk(p,e,l)}
-  smalls(at,ps)};
+  smalls()};
 let rzT;const relayout=()=>{if(!doc||shown<0)return;const p=P();const e=ensure(p);paint();if(!e.ok)e.pr.then(()=>{if(doc&&!e.dead&&P()===p)paint()})};
 const rz=new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(relayout,60)});rz.observe(stage);
 
