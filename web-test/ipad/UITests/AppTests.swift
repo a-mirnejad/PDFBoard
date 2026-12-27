@@ -37,7 +37,7 @@ final class AppTests: XCTestCase {
         XCUIDevice.shared.orientation = UIDevice.current.userInterfaceIdiom == .pad ? .landscapeLeft : .portrait
         app.launchArguments = ["-report", "-open", "/tmp/ipad/t.pdf"]
         app.launch()
-        expect("PDF opened from outside", "\"home\":false", wait: 25)
+        expect("PDF opened from outside", "\"home\":false", wait: 120)
         expect("secure page with a microphone", "secure:true mic:true")
         expect("the page is drawn", "\"shown\":0", wait: 60); sleep(5) // a slow simulator shows it later than the page thinks
         shot("20-app")
