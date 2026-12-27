@@ -1,0 +1,625 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project PDFBoard.xcodeproj -target PDFBoard -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphonesimulator26.5
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'PDFBoard' in project 'PDFBoard' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: e6d82c5450f41a7496e622ab3a0a5027
+Build description path: /Users/runner/work/PDFBoard/PDFBoard/build/XCBuildData/e6d82c5450f41a7496e622ab3a0a5027.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/PDFBoard/PDFBoard/PDFBoard.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard-86dc5337abd0a817bfd771f9f35b577f-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/PDFBoard/PDFBoard/PDFBoard.xcodeproj
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard-86dc5337abd0a817bfd771f9f35b577f-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/PDFBoard/PDFBoard/build/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/PDFBoard/PDFBoard/PDFBoard.xcodeproj
+    builtin-create-build-directory /Users/runner/work/PDFBoard/PDFBoard/build/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator
+    cd /Users/runner/work/PDFBoard/PDFBoard/PDFBoard.xcodeproj
+    builtin-create-build-directory /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.hmap (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.hmap
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.DependencyStaticMetadataFileList (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.DependencyMetadataFileList (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-project-headers.hmap (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-own-target-headers.hmap (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-generated-files.hmap (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-target-headers.hmap (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-non-framework-target-headers.hmap (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard_const_extract_protocols.json (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftFileList (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftConstValuesFileList (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.LinkFileList (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-OutputFileMap.json (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard_const_extract_protocols.json (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftFileList (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftConstValuesFileList (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.LinkFileList (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-OutputFileMap.json (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    write-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-OutputFileMap.json
+
+MkDir /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /bin/mkdir -p /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app
+
+MkDir /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/thinned (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /bin/mkdir -p /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/unthinned (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /bin/mkdir -p /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/Assets.xcassets (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/Assets.xcassets --compile /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphonesimulator --bundle-identifier io.github.a-mirnejad.pdfboard --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/web /Users/runner/work/PDFBoard/PDFBoard/web (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/PDFBoard/PDFBoard/web /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/Assets.xcassets (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/Assets.xcassets --compile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/Assets.xcassets (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-linkAssetCatalog --thinned /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app --plist-output /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/AppIcon60x60@2x.png (in target 'PDFBoard' from project 'PDFBoard')
+note: Emplaced /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Assets.car (in target 'PDFBoard' from project 'PDFBoard')
+note: Emplaced /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/AppIcon76x76@2x~ipad.png (in target 'PDFBoard' from project 'PDFBoard')
+
+ProcessInfoPlistFile /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Info.plist /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/Info.plist (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-infoPlistUtility /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/assetcatalog_generated_info.plist -o /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Info.plist
+
+SwiftDriver PDFBoard normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PDFBoard -Onone @/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -F /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-generated-files.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-own-target-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-project-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-Swift.h -working-directory /Users/runner/work/PDFBoard/PDFBoard -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver PDFBoard normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PDFBoard -Onone @/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -F /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-generated-files.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-own-target-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-project-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-Swift.h -working-directory /Users/runner/work/PDFBoard/PDFBoard -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-19WP9JR7KZNVND2MZVLQIV9IA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ptrcheck-6RFVTQ1O9V77HQXXDB2VKXH8Z.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stdbool-1NP1UWYLJZS8EZZMMSFH8YF5Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-DH6GEH1YOGCI5XPDI35PTJCN3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stddef-A15SX30K7SUA1QOD8PB4OPAY8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_float-3IM1FEVMTCOX0UPMZ4EVP6G1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_AvailabilityInternal-X30QQ14YREIN2WYP4TFP18L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-4TWMI3LS2G0R02VVFFV23MSHL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ptrauth-5OE8TWWQWPIIDGRQI1HLHR50K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stdarg-7T5ADN4JF2AL9BU56GJNS4TMV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_DarwinFoundation1-5TCVO0J2B03DLM29XIBQ89NIB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ptrcheck-C1FHV8LVXZXH4M4GY6QS1V7QF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stddef-9DJINOXQQAKH2QO689HFUBWDP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-8K6J50IKIF3K7HC8TH639XP7D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_AvailabilityInternal-A20CF65B4XJGH8RPNGST7RPUZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_limits-7TFO7NN9LG1P1YT8B7NUZ0UPT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ExtensionFoundation-5UIDOREL3EZ9G5JBZTDYHAZSK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/SwiftShims-I9CD12OY3M15G6N23RYVKAB4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_float-B6EWYG69FC3QPFJAQYMGED5H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/SwiftShims-1D2BFK8YNZXXATUHSL87Y1ZB3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_DarwinFoundation1-7LW2NO0ITB6W87AJKIIMYIMZF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ptrauth-54LU69F17W9BLJ0O6AMQGBU73.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stdarg-EHCX4AS1IEIT3N17OK03IPKZ5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stdbool-5NC8V9XW02XTQA8ICOL51VEYF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_DarwinFoundation2-989KYI862P44IBW1FNPSHB69Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_DarwinFoundation2-2CF8SUJSEXL0OHDWK1FSBPFLY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_limits-AD47IWD4F4G8FVJ0U4ST4CTDM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ExtensionFoundation-BGR38PGZUV0601NGC0EWHXRNH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/sys_types-1JIYBLOND3XZ7PCNKABYMRMER.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stdint-2TMB0CWOA22H1GVG276OZ771L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/sys_types-BACF6N58QFT5JNQ0601X9XYQN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stdint-84CZZBPTF96TTGZ2UCQ5NR5M3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_tgmath-286F3AFY6B2UBLB1L74XMMA4N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-CP8LY8IOO4E7SVWAIVCK33CCY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_DarwinFoundation3-DYEOKF8CEAN825V2OECR0TWXG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-8GGG4ZWC37FARFM76RES19G1X.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-48F5KPTBGUWDMNV5WMWONX1MC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_DarwinFoundation3-CRVSTJ9V26RQPN2E8VT7C8WHE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_tgmath-E8M1JIJXJ8CWQUKG38R40U14F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_inttypes-5L9GIE1B9F6NUVFZP9O10X5V8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_inttypes-49R8MU2QPHJN19E7WHB4AYI3T.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-2ZZNF593KTDVD3O0LIJWHK0GL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Darwin-7YXFQLALD52ELKFQFS36EX0WM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Darwin-6HWCKLDRFVERU1O5I7GP5S689.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/simd-B15G426D6XYMZDTKPI964GMYU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/MachO-6677TPG8LCH8SQLYH468P7Q7P.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ObjectiveC-DI4IWGKSB2YQVH9HBWGS99JN8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/MachO-46IMSLGUWT2XZW43KIAZ27OV4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/simd-ENHCEJQ3GHDEAF8E3JUYX9SEB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/os_object-C58SXYFDK64JOHYD8BXYUONLX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ObjectiveC-8ZTKOH94BWRPZKBZ9CRQTUJRT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/os_workgroup-361EOUILFREX3QAQG7G0E7EF6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/os_object-CIK8TMR3IRHAPPFH45CLM74YL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Dispatch-CRO835NWX13798ADKM35TSMWS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Spatial-57ASTK39DTTZKW3ED5DLPFWJN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/os_workgroup-93S1C4MI7QD0NIN9RJRDLJDEE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreFoundation-9FUM703107E3B3P9V2NZVWCD4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/XPC-S0M8BEL757GFGTCU2R05CCHG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Dispatch-80Y2BYUC18TYM3050BN0BZ4E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/dnssd-1AVEFTR923UXNF1KCXVZ02P2H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Spatial-6258LNBW6PY19S9RQR5RSBSIZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Security-QOR5PN9F4GEINFHA4JO9GFGB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreFoundation-6C82LWRVCP8AGKV4IECXRNEJM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/XPC-ELQ22SXJ8SWO9OY1KXNO74SFV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/dnssd-E4R5CZ0ZMMYQWOB0D62EV0Y87.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Security-8PW8W5B9SZZTOYCD4BN9QYQU9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreGraphics-4BIKNLROK44P7YY1JV7SPOJKU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreGraphics-3ZRTB0PJ5JMZ7B1CLH6OJFU31.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CFNetwork-7RZU0BDNL4JU7L5S4XEFNU27F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/os-E9ZBW606OKCJ53JL14CQ4TZO8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreText-3D3MOJEZJ460HPHJNIZUXVL8U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreText-66X4IUY7GFT5J2PR4OKE9PUY1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Foundation-A5ZMTJ90MFRUOZODSOZZV4KK8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreAudioTypes-4Y4KDR4909UQ17O7776OBI2W8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreAudioTypes-9E0C4EELPUCYLPAIHKJR9JG6W.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CFNetwork-AY70EILI84R0HI9B8LWJW7UPD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreAudio-16JVMDQNGKEAYH3QEDK9NB4B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ImageIO-33TLEATLYIVRWZGQL7O7H4Q41.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Foundation-BPIIZ8K1BMNJO4R3Q96ED1SAS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/ImageIO-4FOULHG0C71NXK0RHSIMUOEH7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/os-2FUK9VDLRHIXTL0R6V1A1SFU3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreAudio-7PE523B4YH6EE32CRUA13PSF6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/DataDetection-BEZ1L3G9A26N26B95UVNWUC7Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Symbols-4IYHKBXQR3YV7FBX6QCNN0OKE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreTransferable-ERGQJ5LTP5IQX0PMD8GNRWE0R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/FileProvider-C70GQYTHYOPXFR0MWXICAU118.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/UserNotifications-7BI6D9Q98OGUBDXX5U7PKGLB3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/OSLog-2UHO45EYLPU09G1XWZ0KC08LK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_LocationEssentials-4BL2AGZJ5DXLV2R12J7BJX5FC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/UIUtilities-7P0HDGI5MS79T65PFLVQSFCJF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Symbols-5PZ909ZZK4I7T17OJI578UGT4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/OSLog-EDNMUSG5JM636REY5EDBMDDWT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreLocation-1JQSA1P8144JFQSIRSOD2FQQV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Network-75WG7AM05CGNICH4N967VH8PK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/UserNotifications-B3YAZ4M2WAECNVEUWGSQDPT2Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Accessibility-1Q59TTMJPRHNOG9UHBROR6Y3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Network-7R4BFRSWOA06R5AW6O05VN2NF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/_LocationEssentials-EWV2IB3SAW96BRACM8SU6UHGL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-3TV3P6XEVEOSXJKIGQ45BWDVM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreTransferable-6OYGJE7RJECJEATUOGRU1QR7N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreMIDI-45UTDXMD21FZ1PTKYQ69N3QRQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/AVRouting-72IHN9VX877X1U8ZT6UL5HF52.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreLocation-CPCVM252NPCVM7KO3XUQBLLQR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/AVRouting-340KMQMUU11SXWFY41FKMV8UM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreData-9SLNGY08YM4N2ZUDC72PS3MQP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/AudioToolbox-4IV94MVY7BEPZ61BIAHPOC2ZB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreMIDI-8O9H25HOKNRCHN6HN6QO46Y3F.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/DataDetection-2MVQKHIR5R5KE43S8KJEGDU82.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Accessibility-B7W7W2FKC348MO4M6F1JXEJJ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/AudioToolbox-EADT00NPQ7XI0GE7DTEKSCA47.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/UIUtilities-9S5YF3B8EJTVB7X3NXP91IST9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-62RFXNZA75JLPWJJ56IAIIQQK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreData-5NB44LSAK0WLGE8H2ZANGAGSQ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/IOSurface-717TUKU088LW36Q46HSV9KAFK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/OpenGLES-DMQFH6X6Y8SJC3194KH3ZV9LS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/FileProvider-6O4V2PVYKCQTFN68IH6DB2KA9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Metal-35QFVMF8VQ3F7M33YGXU7KZMX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/OpenGLES-C6QZQCK3XLGFOE2TGSYYVFVLI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/IOSurface-84VZIVBJQHCD6DECWZK5V142C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Metal-F823I14XAPMJ3PVWPNUSEG15.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreVideo-1IMQMP0Z7UHU8GTJR7PFH539C.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/QuartzCore-A3FFA7X33RWORESYNUAS0XR8Y.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreImage-2NAXWAWV08PTM8N8J158JX23A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreMedia-BT9LGHEPB88YLNG63Z4AX8RNX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreVideo-BLAU0JAE3NO58JH1VQ69A8UTZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/SwiftUICore-47RIAJC787ETOSK7ZXHP91H8P.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/UIKit-2YZV5OX9J09KJ0AG9Y3VYSB7B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreMedia-E1LS7ZT5KA2O8Q0IF98TNL2LA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/CoreImage-2UNE04SOXIN4I1YIIO5XYBPXP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/MediaToolbox-3B8UUJTJ8L0O55NGKT5O1G94.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/QuartzCore-110ZU0EEAJFAWGM02W30HRTVI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/AVFAudio-9J1VJQ6QY1LUCYJZQIB9C6HSH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/MediaToolbox-BHWOOK2B3JU1FYGX03W3UZU31.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/UIKit-4727KEXVVD4CQYL7LEYAPQZK7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/AVFAudio-9KL96NXJ1UYG0LVXQQI0WWISM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/AVFoundation-8TA9XKCSHAKG9QKAWC2XY91A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/AVFoundation-97T9XE83LGNOMWV75BDI94U1Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/WebKit-9Q8RELVHBIOB89K4N3VESFVKV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Photos-2FODCCD3GNHBNNR3MXLRRCCNN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/SwiftUI-BFB7OJAYQGQM032O6Q9ZIYK8Z.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/Photos-1P0OUVDODIKLIXLTGHUW28N3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/WebKit-313IRI2U8AGFSINJX7XMTVKL6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/SwiftUI-X8OXU03BXOUPUISI5XEWWHGZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules/SwiftUICore-1YQUZRADF7LXT59X05EDD6XAT.pcm
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ PDFBoard (in target 'PDFBoard' from project 'PDFBoard')
+
+EmitSwiftModule normal x86_64 (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    
+
+SwiftCompile normal x86_64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PDFBoard' from project 'PDFBoard')
+SwiftCompile normal x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    
+
+SwiftCompile normal x86_64 Compiling\ BoardController.swift /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/BoardController.swift (in target 'PDFBoard' from project 'PDFBoard')
+SwiftCompile normal x86_64 /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/BoardController.swift (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PDFBoard (in target 'PDFBoard' from project 'PDFBoard')
+EmitSwiftModule normal arm64 (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for PDFBoard (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftDriver\ Compilation\ Requirements PDFBoard normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PDFBoard -Onone @/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -F /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-generated-files.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-own-target-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-project-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-Swift.h -working-directory /Users/runner/work/PDFBoard/PDFBoard -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling GeneratedAssetSymbols.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/AppDelegate.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftCompile normal arm64 /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/AppDelegate.swift (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    
+
+Copy /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftmodule (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftmodule /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+SwiftDriverJobDiscovery normal x86_64 Compiling BoardController.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+Copy /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftdoc (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftdoc /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.abi.json (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.abi.json /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftsourceinfo (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftsourceinfo /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ BoardController.swift /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/BoardController.swift (in target 'PDFBoard' from project 'PDFBoard')
+SwiftCompile normal arm64 /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/BoardController.swift (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftCompile normal arm64 /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftCompile normal x86_64 Compiling\ AppDelegate.swift /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/AppDelegate.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftCompile normal x86_64 /Users/runner/work/PDFBoard/PDFBoard/PDFBoard/AppDelegate.swift (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PDFBoard (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftDriver\ Compilation\ Requirements PDFBoard normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PDFBoard -Onone @/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -F /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-generated-files.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-own-target-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-project-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-Swift.h -working-directory /Users/runner/work/PDFBoard/PDFBoard -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/PDFBoard-Swift.h /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-Swift.h /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-Swift.h (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-Swift.h -arch x86_64 /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-Swift.h -o /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/PDFBoard-Swift.h
+
+Copy /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftmodule (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftmodule /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftdoc (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftdoc /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.abi.json (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.abi.json /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftsourceinfo (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftsourceinfo /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling AppDelegate.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftDriver\ Compilation PDFBoard normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PDFBoard -Onone @/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -F /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-generated-files.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-own-target-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-project-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-Swift.h -working-directory /Users/runner/work/PDFBoard/PDFBoard -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/Binary/PDFBoard normal x86_64 (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/runner/work/PDFBoard/PDFBoard/build/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -F/Users/runner/work/PDFBoard/PDFBoard/build/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -filelist /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.swiftmodule @/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard-linker-args.resp -Wl,-dead_strip_dylibs -o /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/Binary/PDFBoard
+
+SwiftDriverJobDiscovery normal arm64 Compiling BoardController.swift (in target 'PDFBoard' from project 'PDFBoard')
+
+SwiftDriver\ Compilation PDFBoard normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PDFBoard -Onone @/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -Xfrontend -serialize-debugging-options -enable-testing -swift-version 5 -I /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -F /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/PDFBoard/PDFBoard/build/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-generated-files.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-own-target-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard-project-headers.hmap -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-Swift.h -working-directory /Users/runner/work/PDFBoard/PDFBoard -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/Binary/PDFBoard normal arm64 (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/runner/work/PDFBoard/PDFBoard/build/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -F/Users/runner/work/PDFBoard/PDFBoard/build/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator -filelist /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.swiftmodule @/Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard-linker-args.resp -Wl,-dead_strip_dylibs -o /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/Binary/PDFBoard
+
+CreateUniversalBinary /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/PDFBoard normal arm64\ x86_64 (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/Binary/PDFBoard /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/Binary/PDFBoard -output /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/PDFBoard
+
+CopySwiftLibs /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/PDFBoard --scan-folder /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Frameworks --scan-folder /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/PlugIns --scan-folder /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/SystemExtensions --scan-folder /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.fEo7ab/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.fEo7ab/Metal.xctoolchain --module-name PDFBoard --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier io.github.a-mirnejad.pdfboard --output /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app --target-triple arm64-apple-ios16.0-simulator --target-triple x86_64-apple-ios16.0-simulator --binary-file /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/PDFBoard --dependency-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard_dependency_info.dat --dependency-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard_dependency_info.dat --stringsdata-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftFileList --source-file-list /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftFileList --metadata-file-list /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/arm64/PDFBoard.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/Objects-normal/x86_64/PDFBoard.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-27 17:35:32.149 appintentsmetadataprocessor[2662:11811] Starting appintentsmetadataprocessor export
+2026-12-27 17:35:32.154 appintentsmetadataprocessor[2662:11811] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Info.plist --temp-dir-path /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/ssu --bundle-id io.github.a-mirnejad.pdfboard --product-path /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app --extracted-metadata-path /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Metadata.appintents --metadata-file-list /Users/runner/work/PDFBoard/PDFBoard/build/PDFBoard.build/Debug-iphonesimulator/PDFBoard.build/PDFBoard.DependencyMetadataFileList --source-file /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app/Info.plist --archive-ssu-assets
+2026-12-27 17:35:32.209 appintentsnltrainingprocessor[2663:11814] Parsing options for appintentsnltrainingprocessor
+2026-12-27 17:35:32.210 appintentsnltrainingprocessor[2663:11814] Starting AppIntents SSU YAML Generation
+2026-12-27 17:35:32.210 appintentsnltrainingprocessor[2663:11814] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-RegisterExecutionPolicyException /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app
+
+Validate /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    builtin-validationUtility /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app (in target 'PDFBoard' from project 'PDFBoard')
+    cd /Users/runner/work/PDFBoard/PDFBoard
+    /usr/bin/touch -c /Users/runner/work/PDFBoard/PDFBoard/build/Debug-iphonesimulator/PDFBoard.app
+
+warning: ONLY_ACTIVE_ARCH=YES requested with multiple ARCHS and no active architecture could be computed; building for all applicable architectures (in target 'PDFBoard' from project 'PDFBoard')
+** BUILD SUCCEEDED **
+

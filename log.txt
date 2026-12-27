@@ -1,0 +1,21 @@
+Xcode 26.6
+Build version 17F113
+** BUILD SUCCEEDED **
+** BUILD SUCCEEDED **
+-- iOS 26.2 --     iPad Pro 11-inch (M5) (2897D55B-D852-4AE1-B583-58719982232E) (Shutdown) 
+NOTE ok   PDF opened from outside
+NOTE ok   secure page with a microphone
+NOTE ok   the page is drawn
+NOTE ok   tap: next page
+NOTE ok   swipe left: next page
+NOTE ok   swipe right: back
+NOTE ok   the second eraser is there
+NOTE ok   full screen
+NOTE ok   tools over the page
+NOTE ok   recording
+NOTE ok   video made
+NOTE {"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip:245273 video/mp4 class:full peek size:1210x834 secure:true mic:true
+NOTE ok   saved to Photos
+NOTE ok   starts again
+NOTE ok   files kept
+Test Case '-[UITests.AppTests testApp]' passed (71.150 seconds).

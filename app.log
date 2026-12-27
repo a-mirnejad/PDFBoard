@@ -1,0 +1,18 @@
+{"home":false,"z":1,"rec":false,"cur":0,"shown":-1,"n":5,"laser":0,"tool":"pen"} toast: clip: class: size:1210x834 secure:true mic:true
+ERROR ResizeObserver loop completed with undelivered notifications.
+{"home":false,"z":1,"rec":false,"cur":0,"shown":0,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip: class: size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip: class: size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":2,"shown":2,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip: class: size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip: class: size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"er"} toast: clip: class: size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip: class: size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast:Swipe up to leave full screen. Tap the middle for the tools. clip: class:full hint size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip: class:full size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip: class:full peek size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":true,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast:Recording. Microphone: Mock audio device 1 clip: class:full peek size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":true,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip: class:full peek size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip:247237 video/mp4 class:full peek size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast: clip:245273 video/mp4 class:full peek size:1210x834 secure:true mic:true
+{"home":false,"z":1,"rec":false,"cur":1,"shown":1,"n":5,"st":0,"laser":0,"tool":"pen"} toast:Video saved. clip: class:full peek size:1210x834 secure:true mic:true
+ERROR ResizeObserver loop completed with undelivered notifications.
+{"home":true,"z":1,"rec":false,"cur":0,"shown":-1,"laser":0,"tool":"pen"} toast: clip: class: size:1210x834 secure:true mic:true
