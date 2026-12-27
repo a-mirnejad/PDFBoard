@@ -18,10 +18,10 @@ It runs on iPad, iPhone, Android tablets and phones, and in the browser. Everyth
 - Start a 4:3 or 16:9 notebook without a PDF.
 
 **Writing**
-- Pen with pressure, neon pen, highlighter, and an eraser that removes whole strokes. Undo and redo.
+- Pen with pressure, neon pen, highlighter, and an eraser that removes whole strokes or only what it passes over. Undo and redo.
 - Palm rejection: once a pen is used, only the pen writes and only fingers turn pages.
 - A pen's side button or eraser end erases. In the iPad app, double tapping the Pencil switches to the eraser and back.
-- No pen? Turn on "Draw with finger".
+- No pen? Turn on "Draw with finger". Two fingers then turn the page, and swiping up with two leaves full screen.
 
 **Laser pointer**
 - A dot or a trail, in normal or neon colours. It stays for 0 to 10 seconds after you lift the pen, then fades.

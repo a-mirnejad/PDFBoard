@@ -89,7 +89,8 @@ def finger(x0, y0, x1=None, y1=None, ms=120):
 time.sleep(1.2); c = p.st()['cur']; finger(.9, .5); time.sleep(.6); check('finger tap: next page', p.st()['cur'] == c + 1, str(p.js('__xy')))
 finger(.8, .5, .3, .5); time.sleep(.6); check('swipe left: next page', p.st()['cur'] == c + 2)
 finger(.3, .5, .8, .5); time.sleep(.6); check('swipe right: back', p.st()['cur'] == c + 1); finger(.1, .5); time.sleep(.6); check('finger tap: previous page', p.st()['cur'] == c)
-shot('02-page')
+p.js("document.querySelector('[data-t=er]').click();document.querySelector('[data-e=\"1\"]').click()"); n = p.st()['st']; pen(.5, .2, .5, .7); time.sleep(.5); check('eraser: only the touched part', p.st()['st'] == n + 2, str(p.st()))
+p.js("document.querySelector('[data-t=pen]').click()"); shot('02-page')
 p.js("document.querySelector('[data-t=laser]').click()"); p.js("document.getElementById('fullB').click()"); time.sleep(4)
 b = p.js('[innerWidth*devicePixelRatio,innerHeight*devicePixelRatio]'); real = [int(x) for x in re.findall(r'(\d+)x(\d+)', sh('wm size'))[-1]]; check('full screen covers the display', abs(b[0] * b[1] - real[0] * real[1]) < real[0] * 8, f'{b} {real}'); shot('03-full')
 mic = p.js("Promise.race([navigator.mediaDevices.getUserMedia({audio:true}).then(async s=>{const t=s.getTracks()[0];for(let i=0;i<30&&t.muted;i++)await new Promise(r=>setTimeout(r,200));const m=t.muted;t.stop();return m?'muted':'answers'},e=>e.name),new Promise(r=>setTimeout(r,15000,'silent'))])")
@@ -101,7 +102,7 @@ for round_ in range(4):
     try: record(); break
     except websocket.WebSocketException:  # the emulator's own video encoder can crash the page; the app must recover by itself
         time.sleep(8); left, top = p.left, p.top; p = Page(); time.sleep(4); p.left, p.top = left, top
-        s = p.st(); print('the page crashed;', s, p.js("JSON.stringify(JSON.parse(localStorage.getItem('pdfboard')).bad)")); check('back in the same file after a crash', not s['home'] and s['st'] == 2)
+        s = p.st(); print('the page crashed;', s, p.js("JSON.stringify(JSON.parse(localStorage.getItem('pdfboard')).bad)")); check('back in the same file after a crash', not s['home'] and s['st'] == 4)
         p.js("document.querySelector('[data-t=laser]').click()"); p.js("document.getElementById('fullB').click()"); time.sleep(3)
 pass; print('probes', p.js('__t.probes')); print('chosen', p.js("JSON.parse(localStorage.getItem('pdfboard')).codec?.t")); check('recording runs', p.st()['rec'], str(p.js("document.getElementById('toast').textContent")))
 t0 = time.time(); p.js('window.__a=Date.now()')
