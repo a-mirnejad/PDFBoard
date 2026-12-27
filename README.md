@@ -33,7 +33,7 @@ It runs on iPad, iPhone, Android tablets and phones, and in the browser on a com
 
 **On a computer**
 - Write with the mouse. Hold the right button to erase without changing the tool.
-- One notch of the wheel, or one swipe on a touchpad, turns one page. A click of the wheel goes to the next page.
+- One notch of the wheel, or one swipe on a touchpad, turns one page.
 - In full screen, move to the top edge for the tools.
 - Every tool has a key. See [Mouse and keyboard](#mouse-and-keyboard).
 
@@ -94,10 +94,10 @@ Which Pencil fits which iPad ([Apple's list](https://support.apple.com/en-us/108
 
 | Do | With |
 | --- | --- |
-| Next page | Wheel down, wheel click, Right, Down, Page Down, Space |
+| Next page | Wheel down, Right, Down, Page Down, Space |
 | Previous page | Wheel up, Left, Up, Page Up, Shift+Space |
 | First, last page | Home, End |
-| Erase | Hold the right mouse button, or the pen's side button |
+| Erase | Drag with the right mouse button, or hold the pen's side button. On a touchpad, press E and drag with one finger |
 | Zoom | Ctrl and the wheel, Ctrl and `+` or `-`, Ctrl+0 for the whole page |
 | Move a zoomed page | Wheel, touchpad, Up, Down |
 | Tools | P pen, H highlighter, L pointer, E eraser |

@@ -8,7 +8,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=WEB));threading.Thread(target=srv.serve_forever,daemon=True).start()
 U=f'http://127.0.0.1:{srv.server_port}/'
 EV='''([t,k,id,x,y,b,bs])=>document.getElementById('stage').dispatchEvent(new PointerEvent(t,{pointerType:k,pointerId:id,clientX:x,clientY:y,width:20,height:20,pressure:.5,button:b,buttons:bs,bubbles:true,cancelable:true}))'''
-WHEEL='''([l,gap])=>new Promise(r=>{let i=0;const f=()=>{if(i>=l.length)return r();document.getElementById('stage').dispatchEvent(new WheelEvent('wheel',{deltaY:l[i++],clientX:600,clientY:400,bubbles:true,cancelable:true}));setTimeout(f,gap)};f()})'''
+WHEEL='''([l,gap])=>new Promise(r=>{let i=0;const f=()=>{if(i>=l.length)return r();document.getElementById('stage').dispatchEvent(new WheelEvent('wheel',{deltaY:l[i],wheelDeltaY:Math.abs(l[i])===100?l[i]*-1.2:l[i]*-3,clientX:600,clientY:400,bubbles:true,cancelable:true}));i++;setTimeout(f,gap)};f()})'''
 WIN='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
 bad=[]
 def ok(n,c,x=''):
@@ -29,11 +29,16 @@ with sync_playwright() as p:
     ok('guide has a computer page',st()['n']==4,st());key('End');ok('End',at(3));g.screenshot(path=tempfile.gettempdir()+'/desk-guide.png');home();ok('Home',at(0))
     # wheel
     g.mouse.move(600,400);g.mouse.wheel(0,100);ok('one notch, one page',at(1));g.mouse.wheel(0,-100);ok('notch back',at(0));W(300)
-    g.evaluate(WHEEL,[[100,100],50]);ok('two quick notches, two pages',at(2));W(300);home()
+    g.evaluate(WHEEL,[[100,100],70]);ok('two quick notches, two pages',at(2));W(300);home()
     g.evaluate(WHEEL,[[2,6,14,30,45,60,66,50,40,30,22,16,11,8,5,3,2,1,1],16]);ok('touchpad run with its tail, one page',at(1))
-    g.evaluate(WHEEL,[[-4,-20,-40,-30,-9],16]);ok('turning back at once',at(0));W(300)
+    g.evaluate(WHEEL,[[-4,-20,-40,-30,-20,-9],16]);ok('turning back at once',at(0));W(300)
     g.evaluate(WHEEL,[[1,2,3,2],16]);ok('a tiny touch of the touchpad does nothing',at(0));W(300)
-    g.mouse.click(600,400,button='middle');ok('wheel click, next page',at(1) and st()['st']==0);home()
+    g.mouse.click(600,400,button='middle');ok('wheel click does nothing',at(0) and st()['st']==0)
+    long=[3,10,25,50,80,120,150,140,120,100,90,80,70,60,50,45,40,35,30,26,22,18,15,12,10,8,7,6,5,4,3,2,2,1,1,1]
+    g.evaluate(WHEEL,[long,16]);ok('strong touchpad swipe, one page',at(1));W(300);g.evaluate(WHEEL,[[120,140,160,150,100,80,60,40,20,10,5],16]);ok('touchpad swipe that starts at full speed, one page',at(2));W(300)
+    g.evaluate(WHEEL,[[100]*12,15]);ok('older touchpad that imitates a wheel, one page',at(3));W(300);home()
+    g.evaluate(WHEEL,[[5,20,40,60,40,-1,30,50,30,-2,20,60,10],16]);ok('uneven swipe, one page',at(1));W(300);home()
+    g.evaluate(WHEEL,[[5,20,40,60,40,30,20,10,5,2,1],120]);ok('slow, thin stream, one page',at(1));W(300);home()
     g.click('#moreB');g.click('#swB');key('Escape');W(200);g.mouse.move(600,400);g.mouse.wheel(0,100);ok('switched off, wheel does nothing',at(0));g.click('#moreB');g.click('#swB');key('Escape');W(300)
     # keys
     for k,i in[('ArrowDown',1),('PageDown',2),('Space',3),('Shift+Space',2),('ArrowUp',1),('ArrowLeft',0)]:key(k);ok(k,at(i))
@@ -44,7 +49,7 @@ with sync_playwright() as p:
     # mouse ink
     drag(300);drag(500);ok('mouse writes',st()['st']==2);key('Control+z');ok('Ctrl+Z',st()['st']==1);key('Control+y');ok('Ctrl+Y',st()['st']==2)
     fa('ظ','KeyZ',True);ok('Ctrl+Z on the Persian layout',st()['st']==1);key('Control+y')
-    drag(500,'right');ok('right button erases, tool stays',st()['st']==1 and st()['tool']=='pen',st());drag(500);ok('left writes again',st()['st']==2)
+    g.mouse.click(550,503,button='right');ok('right click or two-finger tap on ink erases nothing',st()['st']==2);drag(500,'right');ok('right button erases, tool stays',st()['st']==1 and st()['tool']=='pen',st());drag(500);ok('left writes again',st()['st']==2)
     g.mouse.move(450,600);g.mouse.down();g.mouse.move(500,600);g.mouse.wheel(0,100);ok('wheel while writing does nothing',at(0));g.mouse.up();ok('that stroke is kept',st()['st']==3);W(300)
     # pen: side button in the middle of a stroke
     n=st()['st'];g.evaluate(EV,['pointerdown','pen',9,450,200,0,1]);[g.evaluate(EV,['pointermove','pen',9,450+i*8,200,-1,1]) for i in range(1,12)]
