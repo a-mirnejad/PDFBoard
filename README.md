@@ -32,6 +32,7 @@ It runs on iPad, iPhone, Android tablets and phones, and in the browser on a com
 - Save it to Photos or Gallery, or as a file on a computer.
 
 **On a computer**
+- Add PDFs by dropping them on the window, or copy the file and press Ctrl+V.
 - Write with the mouse. Hold the right button to erase without changing the tool.
 - One notch of the wheel, or one swipe on a touchpad, turns one page.
 - In full screen, move to the top edge for the tools.
@@ -103,12 +104,14 @@ Which Pencil fits which iPad ([Apple's list](https://support.apple.com/en-us/108
 | Tools | P pen, H highlighter, L pointer, E eraser |
 | Record, stop | R |
 | Full screen | F, and Esc to leave |
+| Add a PDF | Drop it on the window, or copy the file and press Ctrl+V |
 | Undo, redo | Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z |
 
 On a Mac, use Command in place of Ctrl for zoom keys, undo and redo. The keys also work while the keyboard is set to Persian. Turn off "Swipe or wheel turns pages" in the menu if the wheel gets in the way.
 
 ### Known limits
 
+- On an iPad or iPhone, only the installed app can appear in the Share panel of a PDF. [Safari does not offer this to web apps](https://bugs.webkit.org/show_bug.cgi?id=194593); there, save the file to Files and use Open PDF.
 - Video is MP4 on iPad and iPhone. On Android it is MP4 where the device can make it in hardware, otherwise WebM at up to 1280 pixels. The app tries the formats once and remembers the first that works.
 - PDFs with a password do not open. Make an unlocked copy first.
 - Files and ink are kept on one device and do not sync. Deleting the app deletes them, so export what matters.

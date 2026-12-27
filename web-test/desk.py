@@ -67,6 +67,17 @@ with sync_playwright() as p:
     key('f');W(500);key('r');W(2500);ok('R records in full screen',st()['rec']);g.mouse.move(600,2);W(100);g.click('#recB');W(2500);ok('stopped with the mouse from the top edge',not st()['rec'] and g.is_visible('#clip'));ok('save text',g.inner_text('#vSaveT')=='Save video' and not g.is_visible('#vHow'))
     with g.expect_download() as d:g.click('#vSave')
     ok('video downloads',d.value.suggested_filename.endswith(('.mp4','.webm')),d.value.suggested_filename);key('r');W(300);ok('R does nothing over the finished video',not st()['rec'])
+    # adding files: a real drop and a real paste of files
+    pdf=os.path.join(HERE,'t.pdf');g=page(user_agent=WIN);st=lambda:g.evaluate('__t.s');docs=lambda:g.evaluate("document.querySelectorAll('#docs .card').length")
+    cdp=g.context.new_cdp_session(g);data={'items':[],'files':[pdf],'dragOperationsMask':1}
+    for t in('dragEnter','dragOver'):cdp.send('Input.dispatchDragEvent',{'type':t,'x':600,'y':400,'data':data})
+    g.wait_for_timeout(80);ok('a hint while dragging','dropping' in g.evaluate('document.body.className'));g.screenshot(path=tempfile.gettempdir()+'/desk-drop.png')
+    cdp.send('Input.dispatchDragEvent',{'type':'drop','x':600,'y':400,'data':data});g.wait_for_timeout(1500);ok('dropped PDF opens',st()['n']==5 and not st()['home'] and 'dropping' not in g.evaluate('document.body.className'),st())
+    g.click('#filesB');g.wait_for_timeout(600);c0=docs()
+    PASTE='''async([l])=>{const d=new DataTransfer();for(const[n,t]of l)d.items.add(new File([t==='application/pdf'?await(await fetch('/'+n).catch(()=>0))?.blob?.()||'':'x'],n,{type:t}));document.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))}'''
+    g.route('**/x.pdf',lambda r:r.fulfill(path=pdf,content_type='application/pdf'));g.route('**/y.pdf',lambda r:r.fulfill(path=pdf,content_type='application/pdf'))
+    g.evaluate(PASTE,[[['x.pdf','application/pdf'],['y.pdf','application/pdf']]]);g.wait_for_timeout(2000);ok('two pasted PDFs, the last is open',g.inner_text('#docN')=='y' and st()['n']==5);g.click('#filesB');g.wait_for_timeout(600);ok('both are in the list',docs()==c0+2,(c0,docs()))
+    g.evaluate(PASTE,[[['a.png','image/png']]]);g.wait_for_timeout(300);ok('a picture is refused with a message','Only PDF' in g.inner_text('#toast') and st()['home'])
     # a touch laptop
     g=page(user_agent=WIN,has_touch=True);g.evaluate("Object.defineProperty(navigator,'maxTouchPoints',{value:10});navigator.canShare=()=>true;navigator.share=async()=>{window.shared=1};0")
     g.click('#moreB')
