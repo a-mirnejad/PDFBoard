@@ -1,0 +1,13 @@
+27.2
+CON media false true
+CON media true true
+CON Service Worker registration blocked by Playwright
+ERR ResizeObserver loop completed with undelivered notifications.
+own microphone in place True
+CON mic given suspended
+recording True Recording. Microphone: MediaStreamAudioDestinationNode
+video/mp4
+raw ['ftyp', 'moov', 'moof', 'mdat', 'moof', 'mdat', 'moof', 'mdat', 'moof', 'mdat', 'moof', 'mdat', 'moof', 'mdat', 'moof', 'mdat']
+tidy ['ftyp', 'moov', 'mdat']
+plays ['', 7, 1920]
+ALL PASSED
