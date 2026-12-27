@@ -33,11 +33,13 @@ final class AppTests: XCTestCase {
         app.launch()
         expect("PDF opened from outside", "\"home\":false", wait: 25)
         expect("secure page with a microphone", "secure:true mic:true")
+        expect("the page is drawn", "\"shown\":0", wait: 60); sleep(5) // a slow simulator shows it later than the page thinks
         shot("20-app")
         let right = at(0.7, 0.6), left = at(0.3, 0.6)
         at(0.95, 0.6).tap(); expect("tap: next page", "\"cur\":1")
         right.press(forDuration: 0.01, thenDragTo: at(0.3, 0.6), withVelocity: XCUIGestureVelocity(2500), thenHoldForDuration: 0); expect("swipe left: next page", "\"cur\":2")
         left.press(forDuration: 0.01, thenDragTo: at(0.7, 0.6), withVelocity: XCUIGestureVelocity(2500), thenHoldForDuration: 0); expect("swipe right: back", "\"cur\":1")
+        click("Eraser"); click("Touched part"); expect("the second eraser is there", "\"tool\":\"er\""); shot("20b-eraser"); click("Pen")
         click("Full screen"); expect("full screen", "class:full"); sleep(4); shot("21-full")
         at(0.5, 0.55).tap(); expect("tools over the page", "peek")
         click("Record"); expect("recording", "\"rec\":true", wait: 12); sleep(4); shot("22-recording")
