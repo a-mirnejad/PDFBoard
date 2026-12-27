@@ -89,6 +89,12 @@ def finger(x0, y0, x1=None, y1=None, ms=120):
 time.sleep(1.2); c = p.st()['cur']; finger(.9, .5); time.sleep(.6); check('finger tap: next page', p.st()['cur'] == c + 1, str(p.js('__xy')))
 finger(.8, .5, .3, .5); time.sleep(.6); check('swipe left: next page', p.st()['cur'] == c + 2)
 finger(.3, .5, .8, .5); time.sleep(.6); check('swipe right: back', p.st()['cur'] == c + 1); finger(.1, .5); time.sleep(.6); check('finger tap: previous page', p.st()['cur'] == c)
+p.js("window.__ev=[];for(const k of ['pointerdown','pointerup','pointercancel'])addEventListener(k,e=>window.__ev.push([k,e.pointerType,e.button,Math.round(e.clientX),Math.round(e.clientY),window.__t.s.cur,window.__t.s.shown,Math.round(performance.now())]),true)")
+for wait in (0, 0, 0, .6, .6, .6, 2, 2, 2):
+    p.js("document.querySelector('[data-t=pen]').click()"); finger(.9, .5); time.sleep(1); finger(.1, .5); time.sleep(wait)
+    p.js("document.querySelector('[data-t=er]').click();document.querySelector('[data-e=\"1\"]').click()"); n = p.st(); p.js("window.__ev=[]"); pen(.5, .2, .5, .7); time.sleep(.5); m = p.st()
+    print('DIAG', wait, 'before', n['st'], n['cur'], n['shown'], 'after', m['st'], m['cur'], m['shown'], p.js('__ev')); p.js("document.getElementById('undoB').click()"); time.sleep(.3)
+    while p.st()['st'] > 2: p.js("document.getElementById('undoB').click()"); time.sleep(.3)
 p.js("document.querySelector('[data-t=er]').click();document.querySelector('[data-e=\"1\"]').click()"); n = p.st()['st']; pen(.5, .2, .5, .7); time.sleep(.5); check('eraser: only the touched part', p.st()['st'] == n + 2, str(p.st()))
 p.js("document.querySelector('[data-t=pen]').click()"); shot('02-page')
 p.js("document.querySelector('[data-t=laser]').click()"); p.js("document.getElementById('fullB').click()"); time.sleep(4)
