@@ -1,0 +1,75 @@
+"""The web app on a computer: mouse, keyboard, wheel, touchpad, pen buttons, full screen, saving.
+   python3 desk.py [web folder] [chromium path]"""
+import sys,threading,http.server,functools,os,tempfile
+from playwright.sync_api import sync_playwright
+HERE=os.path.dirname(os.path.abspath(__file__));WEB=sys.argv[1] if len(sys.argv)>1 else HERE+'/../web'
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(s,*a):pass
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=WEB));threading.Thread(target=srv.serve_forever,daemon=True).start()
+U=f'http://127.0.0.1:{srv.server_port}/'
+EV='''([t,k,id,x,y,b,bs])=>document.getElementById('stage').dispatchEvent(new PointerEvent(t,{pointerType:k,pointerId:id,clientX:x,clientY:y,width:20,height:20,pressure:.5,button:b,buttons:bs,bubbles:true,cancelable:true}))'''
+WHEEL='''([l,gap])=>new Promise(r=>{let i=0;const f=()=>{if(i>=l.length)return r();document.getElementById('stage').dispatchEvent(new WheelEvent('wheel',{deltaY:l[i++],clientX:600,clientY:400,bubbles:true,cancelable:true}));setTimeout(f,gap)};f()})'''
+WIN='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
+bad=[]
+def ok(n,c,x=''):
+    print('ok ' if c else 'BAD',n,x)
+    if not c:bad.append(n)
+with sync_playwright() as p:
+    a={'args':['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']}
+    if len(sys.argv)>2:a['executable_path']=sys.argv[2]
+    b=p.chromium.launch(**a)
+    def page(**k):
+        c=b.new_context(viewport={'width':1366,'height':768},service_workers='block',**k);g=c.new_page();g.on('pageerror',lambda e:ok('no script error',False,str(e)))
+        g.goto(U);g.wait_for_timeout(800);g.click('#helpB');g.wait_for_timeout(900);return g
+    g=page(user_agent=WIN);st=lambda:g.evaluate('__t.s');W=g.wait_for_timeout;cl=lambda:g.evaluate('document.body.className').split();key=g.keyboard.press
+    def at(i):W(120);return st()['cur']==i
+    def home():key('Home');W(250)
+    def drag(y,button='left',x=450):
+        g.mouse.move(x,y);g.mouse.down(button=button);[g.mouse.move(x+i*8,y+i%3*3) for i in range(1,26)];g.mouse.up(button=button)
+    ok('guide has a computer page',st()['n']==4,st());key('End');ok('End',at(3));g.screenshot(path=tempfile.gettempdir()+'/desk-guide.png');home();ok('Home',at(0))
+    # wheel
+    g.mouse.move(600,400);g.mouse.wheel(0,100);ok('one notch, one page',at(1));g.mouse.wheel(0,-100);ok('notch back',at(0));W(300)
+    g.evaluate(WHEEL,[[100,100],50]);ok('two quick notches, two pages',at(2));W(300);home()
+    g.evaluate(WHEEL,[[2,6,14,30,45,60,66,50,40,30,22,16,11,8,5,3,2,1,1],16]);ok('touchpad run with its tail, one page',at(1))
+    g.evaluate(WHEEL,[[-4,-20,-40,-30,-9],16]);ok('turning back at once',at(0));W(300)
+    g.evaluate(WHEEL,[[1,2,3,2],16]);ok('a tiny touch of the touchpad does nothing',at(0));W(300)
+    g.mouse.click(600,400,button='middle');ok('wheel click, next page',at(1) and st()['st']==0);home()
+    g.click('#moreB');g.click('#swB');key('Escape');W(200);g.mouse.move(600,400);g.mouse.wheel(0,100);ok('switched off, wheel does nothing',at(0));g.click('#moreB');g.click('#swB');key('Escape');W(300)
+    # keys
+    for k,i in[('ArrowDown',1),('PageDown',2),('Space',3),('Shift+Space',2),('ArrowUp',1),('ArrowLeft',0)]:key(k);ok(k,at(i))
+    for k,t in[('h','hl'),('l','laser'),('e','er'),('p','pen')]:key(k);ok('key '+k,st()['tool']==t)
+    fa=lambda ch,code,ctrl:g.evaluate('([k,c,m])=>{dispatchEvent(new KeyboardEvent("keydown",{key:k,code:c,ctrlKey:m,bubbles:true,cancelable:true}))}',[ch,code,ctrl])
+    fa('ث','KeyE',False);ok('Persian layout: eraser key',st()['tool']=='er');fa('ح','KeyP',False);ok('Persian layout: pen key',st()['tool']=='pen')
+    g.click('[data-t=pen]');key('Space');ok('Space after a click on a tool turns the page',at(1));home()
+    # mouse ink
+    drag(300);drag(500);ok('mouse writes',st()['st']==2);key('Control+z');ok('Ctrl+Z',st()['st']==1);key('Control+y');ok('Ctrl+Y',st()['st']==2)
+    fa('ظ','KeyZ',True);ok('Ctrl+Z on the Persian layout',st()['st']==1);key('Control+y')
+    drag(500,'right');ok('right button erases, tool stays',st()['st']==1 and st()['tool']=='pen',st());drag(500);ok('left writes again',st()['st']==2)
+    g.mouse.move(450,600);g.mouse.down();g.mouse.move(500,600);g.mouse.wheel(0,100);ok('wheel while writing does nothing',at(0));g.mouse.up();ok('that stroke is kept',st()['st']==3);W(300)
+    # pen: side button in the middle of a stroke
+    n=st()['st'];g.evaluate(EV,['pointerdown','pen',9,450,200,0,1]);[g.evaluate(EV,['pointermove','pen',9,450+i*8,200,-1,1]) for i in range(1,12)]
+    g.evaluate(EV,['pointermove','pen',9,538,200,2,3]);[g.evaluate(EV,['pointermove','pen',9,538,200+i*10,-1,3]) for i in range(1,12)]
+    g.evaluate(EV,['pointermove','pen',9,538,320,2,1]);[g.evaluate(EV,['pointermove','pen',9,538+i*8,360,-1,1]) for i in range(1,12)];g.evaluate(EV,['pointerup','pen',9,626,360,0,0])
+    ok('pen: writes, side button erases (two strokes on its way), let go writes',st()['st']==n+1-2+1,(n,st()['st']))
+    n=st()['st'];g.evaluate(EV,['pointerdown','pen',9,450,680,5,32]);g.evaluate(EV,['pointermove','pen',9,480,680,-1,0]);g.evaluate(EV,['pointerup','pen',9,480,680,5,0]);ok('a pen that reports its eraser only at the start does not write',st()['st']==n)
+    # zoomed
+    key('Control+=');key('Control+=');W(300);ok('Ctrl and + zoom',st()['z']>1.5);c0=st()['cur'];key('ArrowDown');g.mouse.wheel(0,100);ok('zoomed: down and wheel move the page',at(c0));key('Control+0');ok('Ctrl+0',st()['z']==1);W(300)
+    # full screen
+    key('f');W(700);ok('F opens full screen',cl().count('full')==1 and g.evaluate('!!document.fullscreenElement'))
+    g.mouse.move(600,400);g.mouse.move(600,2);W(100);ok('top edge shows the tools','peek' in cl());g.mouse.move(600,40);W(50);ok('they stay under the mouse','peek' in cl());g.mouse.move(600,500);W(50);ok('they go when it leaves','peek' not in cl())
+    g.evaluate('document.exitFullscreen()');W(500);ok('browser leaves full screen, so does the app','full' not in cl());key('f');W(500);key('f');W(500);ok('F leaves it','full' not in cl() and not g.evaluate('!!document.fullscreenElement'))
+    # recording
+    key('f');W(500);key('r');W(2500);ok('R records in full screen',st()['rec']);g.mouse.move(600,2);W(100);g.click('#recB');W(2500);ok('stopped with the mouse from the top edge',not st()['rec'] and g.is_visible('#clip'));ok('save text',g.inner_text('#vSaveT')=='Save video' and not g.is_visible('#vHow'))
+    with g.expect_download() as d:g.click('#vSave')
+    ok('video downloads',d.value.suggested_filename.endswith(('.mp4','.webm')),d.value.suggested_filename);key('r');W(300);ok('R does nothing over the finished video',not st()['rec'])
+    # a touch laptop
+    g=page(user_agent=WIN,has_touch=True);g.evaluate("Object.defineProperty(navigator,'maxTouchPoints',{value:10});navigator.canShare=()=>true;navigator.share=async()=>{window.shared=1};0")
+    g.click('#moreB')
+    with g.expect_download() as d:g.click('#expB')
+    ok('touch laptop: PDF downloads, no share panel',not g.evaluate('window.shared'));g.touchscreen.tap(1000,400);g.wait_for_timeout(200);ok('touch laptop: tap turns the page',g.evaluate('__t.s.cur')==1)
+    # tablets keep their ways
+    for n,ua in[('iPad','Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15'),('Android','Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36')]:
+        c=b.new_context(viewport={'width':1180,'height':820},service_workers='block',has_touch=True,user_agent=ua);c.add_init_script("Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5})");g=c.new_page();g.goto(U);g.wait_for_timeout(700);g.click('#helpB');g.wait_for_timeout(700)
+        ok(n+' is not taken for a computer',not g.evaluate('DESK') and g.evaluate('__t.s.n')==3 and 'Save to' in g.evaluate("document.getElementById('vSaveT').textContent"))
+    b.close()
+print('FAILED: '+', '.join(bad) if bad else 'ALL PASSED');sys.exit(bool(bad))

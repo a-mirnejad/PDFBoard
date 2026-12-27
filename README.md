@@ -6,7 +6,7 @@
 
 PDF Board is made for recording lessons on a tablet. The next page appears at once with no animation, your palm never disturbs the writing, and the video shows the page alone, never the toolbar.
 
-It runs on iPad, iPhone, Android tablets and phones, and in the browser. Everything stays on your device: there is no account, no server and no tracking.
+It runs on iPad, iPhone, Android tablets and phones, and in the browser on a computer. Everything stays on your device: there is no account, no server and no tracking.
 
 ## Features
 
@@ -29,7 +29,13 @@ It runs on iPad, iPhone, Android tablets and phones, and in the browser. Everyth
 **Recording**
 - The video is built from the page, your ink and the pointer. Toolbars, notifications and the rest of the screen are never in it.
 - With or without sound. Pause and resume.
-- Save it to Photos or Gallery.
+- Save it to Photos or Gallery, or as a file on a computer.
+
+**On a computer**
+- Write with the mouse. Hold the right button to erase without changing the tool.
+- One notch of the wheel, or one swipe on a touchpad, turns one page. A click of the wheel goes to the next page.
+- In full screen, move to the top edge for the tools.
+- Every tool has a key. See [Mouse and keyboard](#mouse-and-keyboard).
 
 **Also**
 - Full screen shows nothing but the page. Swipe up to leave it.
@@ -48,7 +54,7 @@ It runs on iPad, iPhone, Android tablets and phones, and in the browser. Everyth
 | **Android** | Download `PDFBoard-x.y.z.apk` from [Releases](../../releases) and open it. Android asks you to allow installs from that app once. |
 | **iPad or iPhone, simplest** | Use the web app: open it in Safari, then Share > Add to Home Screen. |
 | **iPad or iPhone, as an app** | Build it with Xcode, or sign the IPA from [Releases](../../releases) with your own Apple Account. See [below](#ipad-and-iphone-app). |
-| **Computer** | Open the web app in a browser. |
+| **Computer** | Open the web app in Chrome or Edge. To install it, use the install button in the address bar; it then opens in its own window, and Windows can offer it under Open with for PDF files. |
 
 The web app is the `web` folder. Host it on any HTTPS address; there is nothing to build and no server code. With Cloudflare, `wrangler.jsonc` is ready to use.
 
@@ -58,7 +64,7 @@ The web app is the `web` folder. Host it on any HTTPS address; there is nothing 
 | --- | --- | --- |
 | Android app | Android 10 or later, with an up-to-date Android System WebView | Android 14 (phone size), 15 and 16 (tablet size), in emulators |
 | iPad and iPhone app | iPadOS or iOS 16 or later | iPadOS 26.2 and iOS 18.5, in simulators |
-| Web app | A current Safari, Chrome or Edge. Recording in Safari needs iPadOS 14.3 or later | iPad Air (5th generation) with Apple Pencil (2nd generation); Chromium |
+| Web app | A current Safari, Chrome or Edge. Recording in Safari needs iPadOS 14.3 or later | iPad Air (5th generation) with Apple Pencil (2nd generation); Chrome with a mouse, keyboard and simulated pen |
 
 Emulators have no real pen, palm or hardware video encoder. If you try PDF Board on a device that is not listed here, please [open an issue](../../issues) and say how it went.
 
@@ -83,6 +89,23 @@ Which Pencil fits which iPad ([Apple's list](https://support.apple.com/en-us/108
 | USB-C | All of the above, iPad Pro 11-inch (1st to 4th gen), iPad Pro 12.9-inch (3rd to 6th gen), iPad Air (4th, 5th gen), iPad (10th gen, A16), iPad mini (6th gen), iPhone Duo |
 | 2nd generation | iPad Pro 11-inch (1st to 4th gen), iPad Pro 12.9-inch (3rd to 6th gen), iPad Air (4th, 5th gen), iPad mini (6th gen) |
 | 1st generation | iPad (6th to 10th gen, A16), iPad Air (3rd gen), iPad mini (5th gen), iPad Pro 9.7-inch, 10.5-inch and 12.9-inch (1st, 2nd gen) |
+
+### Mouse and keyboard
+
+| Do | With |
+| --- | --- |
+| Next page | Wheel down, wheel click, Right, Down, Page Down, Space |
+| Previous page | Wheel up, Left, Up, Page Up, Shift+Space |
+| First, last page | Home, End |
+| Erase | Hold the right mouse button, or the pen's side button |
+| Zoom | Ctrl and the wheel, Ctrl and `+` or `-`, Ctrl+0 for the whole page |
+| Move a zoomed page | Wheel, touchpad, Up, Down |
+| Tools | P pen, H highlighter, L pointer, E eraser |
+| Record, stop | R |
+| Full screen | F, and Esc to leave |
+| Undo, redo | Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z |
+
+On a Mac, use Command in place of Ctrl for zoom keys, undo and redo. The keys also work while the keyboard is set to Persian. Turn off "Swipe or wheel turns pages" in the menu if the wheel gets in the way.
 
 ### Known limits
 
@@ -126,7 +149,7 @@ One page, `web/index.html`, is the whole app. The iPad and Android apps contain 
 | `web/` | The app: plain HTML, CSS and JavaScript |
 | `PDFBoard/`, `PDFBoard.xcodeproj` | The iPad and iPhone app, in Swift |
 | `android/` | The Android app, in Java, with no libraries |
-| `web-test/`, `android/test.py` | Tests with real touches in a browser, simulator and emulator |
+| `web-test/`, `android/test.py` | Tests with real touches in a browser, simulator and emulator; `web-test/desk.py` is for the computer |
 | `.github/workflows/` | Runs those tests by hand, and makes a release when a `v*` tag is pushed |
 
 An earlier iPad app written wholly in Swift is kept in the `native-swift` branch and is no longer updated.

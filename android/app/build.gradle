@@ -7,8 +7,8 @@ android {
         applicationId 'io.github.a_mirnejad.pdfboard'
         minSdk 29
         targetSdk 36
-        versionCode 2
-        versionName '1.1.0'
+        versionCode 3
+        versionName '1.2.0'
     }
     // The page itself is the web app in the web folder: one source for the browser, the iPad and Android.
     // src/main/assets has only the Persian typeface, which the web app does not need.
