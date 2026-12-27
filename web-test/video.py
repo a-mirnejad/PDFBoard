@@ -6,7 +6,7 @@ kind,web,out=(sys.argv[1:4]+['chromium','../web','.'][len(sys.argv)-1:])[:3]
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=web));threading.Thread(target=srv.serve_forever,daemon=True).start()
-MIC="""navigator.mediaDevices.getUserMedia=async()=>{const a=new AudioContext(),o=a.createMediaStreamDestination(),n=a.createOscillator(),g=a.createGain();await a.resume();n.frequency.value=220;g.gain.value=0;for(let i=0;i<40;i++){g.gain.setValueAtTime(.006,a.currentTime+i*.5);g.gain.setValueAtTime(0,a.currentTime+i*.5+.3)}n.connect(g);g.connect(o);n.start();window.micCtx=a;return o.stream}"""
+MIC="""{const f=async()=>{try{const a=new AudioContext(),o=a.createMediaStreamDestination(),n=a.createOscillator(),g=a.createGain();a.resume().catch(e=>console.log("resume",e));n.frequency.value=220;g.gain.value=0;for(let i=0;i<40;i++){g.gain.setValueAtTime(.006,a.currentTime+i*.5);g.gain.setValueAtTime(0,a.currentTime+i*.5+.3)}n.connect(g);g.connect(o);n.start();window.micCtx=a;console.log("mic given",a.state);return o.stream}catch(e){console.log("mic failed",e.name,e.message);throw e}};Object.defineProperty(navigator.mediaDevices,"getUserMedia",{value:f,configurable:true,writable:true})}"""
 GET="""async raw=>{await __t.clip.ready;const a=new Uint8Array(await(raw?__t.clip.blob:__t.clip.b).arrayBuffer());let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}"""
 def boxes(d):
     o=0;l=[]
@@ -17,7 +17,7 @@ def boxes(d):
     return l
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'],**({'executable_path':sys.argv[4]} if len(sys.argv)>4 else {})) if kind=='chromium' else p.webkit.launch()
-    print(b.version);c=b.new_context(viewport={'width':1180,'height':820},service_workers='block');c.add_init_script("if(!navigator.mediaDevices)Object.defineProperty(navigator,'mediaDevices',{value:{}});"+MIC)
+    print(b.version);c=b.new_context(viewport={'width':1180,'height':820},service_workers='block');c.add_init_script("console.log('media',!!navigator.mediaDevices,!!window.MediaRecorder);if(!navigator.mediaDevices)Object.defineProperty(navigator,'mediaDevices',{value:{},configurable:true});"+MIC)
     g=c.new_page();g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:print('CON',m.text));g.goto(f'http://127.0.0.1:{srv.server_port}/');W=g.wait_for_timeout;W(900);g.click('#helpB');W(700)
     g.click('#recB');W(1500);print('recording',g.evaluate('__t.s.rec'),g.inner_text('#toast'))
     for k in range(5):
