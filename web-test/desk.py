@@ -38,6 +38,11 @@ with sync_playwright() as p:
     g.evaluate(WHEEL,[long,16]);ok('strong touchpad swipe, one page',at(1));W(300);g.evaluate(WHEEL,[[120,140,160,150,100,80,60,40,20,10,5],16]);ok('touchpad swipe that starts at full speed, one page',at(2));W(300)
     g.evaluate(WHEEL,[[100]*12,15]);ok('older touchpad that imitates a wheel, one page',at(3));W(300);home()
     g.evaluate(WHEEL,[[5,20,40,60,40,-1,30,50,30,-2,20,60,10],16]);ok('uneven swipe, one page',at(1));W(300);home()
+    # swipes one after another: fingers push, lift, the stream runs on by itself, and the next touch cuts it
+    push=[4,12,25,40,55,60,52,40];run=[round(38*.95**i) for i in range(70)]
+    for name,rest in[('quick',18),('calm',45)]:
+        g.evaluate(WHEEL,[push+run[:rest]+push+run[:rest]+push+run,16]);ok(name+' swipes: three, three pages',at(3),st()['cur']);W(400);home()
+    g.evaluate(WHEEL,[push+run,16]);ok('one swipe with its whole tail, one page',at(1),st()['cur']);W(400);home()
     g.evaluate(WHEEL,[[5,20,40,60,40,30,20,10,5,2,1],120]);ok('slow, thin stream, one page',at(1));W(300);home()
     g.click('#moreB');g.click('#swB');key('Escape');W(200);g.mouse.move(600,400);g.mouse.wheel(0,100);ok('switched off, wheel does nothing',at(0));g.click('#moreB');g.click('#swB');key('Escape');W(300)
     # keys
@@ -65,8 +70,16 @@ with sync_playwright() as p:
     g.evaluate('document.exitFullscreen()');W(500);ok('browser leaves full screen, so does the app','full' not in cl());key('f');W(500);key('f');W(500);ok('F leaves it','full' not in cl() and not g.evaluate('!!document.fullscreenElement'))
     # recording
     key('f');W(500);key('r');W(2500);ok('R records in full screen',st()['rec']);g.mouse.move(600,2);W(100);g.click('#recB');W(2500);ok('stopped with the mouse from the top edge',not st()['rec'] and g.is_visible('#clip'));ok('save text',g.inner_text('#vSaveT')=='Save video' and not g.is_visible('#vHow'))
+    key('r');W(300);ok('R does nothing over the finished video',not st()['rec'])
+    toast=lambda:g.inner_text('#toast');shown=lambda:g.is_visible('#clip');n0=st()['st'];g.mouse.click(100,600);W(300);ok('a press outside closes it and writes nothing',not shown() and st()['st']==n0)
+    recs=lambda:g.evaluate("document.querySelectorAll('#recs .card').length");key('Escape');W(500);g.click('#filesB');W(500);ok('closed without saving: stays in Recordings',recs()==1);g.click('#recs .o');W(300);ok('opens from there',shown())
+    g.mouse.click(300,20);W(300);ok('press outside on the first screen only closes it',not shown() and st()['home'])
+    g.click('#recs .o');W(200);g.evaluate("window.showSaveFilePicker=async()=>{throw new DOMException('no','AbortError')};0");g.click('#vSave');W(300);ok('cancelled save keeps the video',shown() and recs()==1 and 'cancelled' in toast())
+    g.evaluate("window.wrote=0;window.showSaveFilePicker=async o=>{window.asked=o.suggestedName;return{createWritable:async()=>({write:async b=>{window.wrote=b.size},close:async()=>{}})}};0");g.click('#vSave');W(500);ok('saved: says so, closes, leaves Recordings',not shown() and recs()==0 and toast()=='Video saved.' and g.evaluate('wrote')>1000,g.evaluate('asked'));g.screenshot(path=tempfile.gettempdir()+'/desk-saved.png')
+    g.click('#docs .o') if g.is_visible('#docs .o') else g.click('#helpB');W(700);key('r');W(1500);key('r');W(1500);g.click('#vDel');W(100);ok('Delete asks once',shown() and 'Delete?' in g.inner_text('#vDel'));g.screenshot(path=tempfile.gettempdir()+'/desk-clip.png');g.click('#vDel');W(400);g.click('#filesB');W(500);ok('deleted video is gone',not shown() and recs()==0)
+    g.click('#helpB');W(600);key('r');W(1500);key('r');W(1500);g.evaluate('window.showSaveFilePicker=undefined;0')
     with g.expect_download() as d:g.click('#vSave')
-    ok('video downloads',d.value.suggested_filename.endswith(('.mp4','.webm')),d.value.suggested_filename);key('r');W(300);ok('R does nothing over the finished video',not st()['rec'])
+    W(300);ok('browser without a save window: downloads, copy is kept',d.value.suggested_filename.endswith(('.mp4','.webm')) and not shown() and 'copy stays' in toast(),d.value.suggested_filename);g.click('#filesB');W(500);ok('that copy is in Recordings',recs()==1)
     # adding files: a real drop and a real paste of files
     pdf=os.path.join(HERE,'t.pdf');g=page(user_agent=WIN);st=lambda:g.evaluate('__t.s');docs=lambda:g.evaluate("document.querySelectorAll('#docs .card').length")
     cdp=g.context.new_cdp_session(g);data={'items':[],'files':[pdf],'dragOperationsMask':1}

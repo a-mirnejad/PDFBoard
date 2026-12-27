@@ -50,7 +50,7 @@ final class AppTests: XCTestCase {
         at(0.5, 0.55).tap(); expect("tools over the page", "peek")
         click("Record"); expect("recording", "\"rec\":true", wait: 12); sleep(4); shot("22-recording")
         click("Stop"); expect("video made", "clip:", wait: 5); sleep(3); print("NOTE " + last()); shot("23-clip")
-        click("Save to Photos"); expect("saved to Photos", "Done. The video", wait: 15); shot("24-saved")
+        click("Save to Photos"); expect("saved to Photos", "Video saved.", wait: 15); shot("24-saved")
         app.terminate()
         app.launchArguments = ["-report"]
         app.launch(); expect("starts again", "\"home\":true", wait: 20); sleep(3); shot("25-files")

@@ -29,7 +29,7 @@ It runs on iPad, iPhone, Android tablets and phones, and in the browser on a com
 **Recording**
 - The video is built from the page, your ink and the pointer. Toolbars, notifications and the rest of the screen are never in it.
 - With or without sound. Pause and resume.
-- Save it to Photos or Gallery, or as a file on a computer.
+- Save it to Photos or Gallery, or as a file on a computer. A video that is not saved waits in Recordings on the first screen.
 
 **On a computer**
 - Add PDFs by dropping them on the window, or copy the file and press Ctrl+V.
