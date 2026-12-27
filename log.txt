@@ -1,0 +1,56 @@
+Performing Streamed Install
+Success
+Android 15 Physical size: 2560x1600 Physical density: 320
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)
+Result: Bundle[{}]
+Mozilla/5.0 (Linux; Android 15; Android SDK built for x86_64 Build/AE3A.240806.019; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Safari/537.36
+ok   page starts, secure 
+ok   asks for the language on the first start 
+ok   Persian after touching it 
+formats mp4 avc1.640028,mp4a.40.2 false | mp4 avc1.42E01F,mp4a.40.2 false | mp4 avc1.640028,opus false | mp4 avc1.42E01F,opus false | mp4 vp9,opus false | webm h264 true | webm vp8 true | webm vp9 true
+Starting: Intent { act=android.intent.action.VIEW dat=content://media/... typ=application/pdf flg=0x1 cmp=io.github.a_mirnejad.pdfboard.test/io.github.a_mirnejad.pdfboard.MainActivity }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: io.github.a_mirnejad.pdfboard.test/io.github.a_mirnejad.pdfboard.MainActivity
+TotalTime: 0
+WaitTime: 10
+Complete
+{'home': False, 'z': 1, 'rec': False, 'cur': 0, 'shown': 0, 'n': 5, 'st': 0, 'laser': 0, 'tool': 'pen'}
+ok   PDF opened from another app 
+web view starts at 0 24 [200, 476, 'touch', 1, 0, 0]
+ok   stylus writes {'home': False, 'z': 1, 'rec': False, 'cur': 0, 'shown': 0, 'n': 5, 'st': 2, 'laser': 0, 'tool': 'pen'}[514, 412, 'pen', 1, 0, 0]
+ok   finger tap: next page [808, 412, 'touch', 1, 0, 0]
+ok   swipe left: next page 
+ok   swipe right: back 
+ok   finger tap: previous page 
+ok   eraser: only the touched part {'home': False, 'z': 1, 'rec': False, 'cur': 0, 'shown': 0, 'n': 5, 'st': 4, 'laser': 0, 'tool': 'er'}
+ok   full screen covers the display [1280, 800] [1280, 800]
+microphone answers | mHdmiCecVolumeControlEnabled=false
+  mic mute FromSwitch=false FromRestrictions=false FromApi=false from system=false
+Events log: dynamic policy events (logged when command received by AudioService)
+probes [['video/webm;codecs=h264,opus', 1920, 0, 'error UnknownError', 662], ['video/webm;codecs=h264,opus', 1280, 0, 'error UnknownError', 136], ['video/webm;codecs=vp8,opus', 1280, 52406, '', 553]]
+chosen video/webm;codecs=vp8,opus
+ok   recording runs در حال ضبط با صدا.
+host clock 8 s, page clock 7.678 button پایان ۰۰:۰۹
+ok   video made [215187, 'video/webm'] در حال آماده کردن ویدیو…
+ویدیو ذخیره شد.
+total 224
+-rwxrwx--- 1 u0_a129 media_rw 221402 2026-12-27 17:37 lesson 17.37.webm
+ok   video in the gallery folder 
+duration in the gallery (ms): Row: 0 duration=9636, mime_type=video/webm, width=904, height=1280
+ok   back leaves full screen 
+ذخیره شد: پوشه‌ی PDF Board در دانلودها.
+total 12
+-rwxrwx--- 1 u0_a129 media_rw 5740 2026-12-27 17:37 lesson.pdf
+ok   PDF saved in Downloads 
+ok   back goes to the file list 
+ok   still Persian after a restart, without asking 
+ok   files are kept after a restart 1 of 1
+ok   a saved video is not kept in the app 0
+ok   no exception in the app 
+ALL PASSED
+stream|codec_name=vp8|width=904|height=1280|nb_read_frames=116
+stream|codec_name=opus|nb_read_frames=160
+format|duration=9.636000
